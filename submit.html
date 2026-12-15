@@ -27,6 +27,8 @@ a{color:inherit}
 .nav a{text-decoration:none;color:#d6c6e8;padding:6px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.chip{min-height:40px;padding:0 14px;border-radius:999px;background:transparent;color:inherit;border:1px solid var(--line);font-weight:600;font-size:14px}.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#241232}
 details.adv{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:0 14px}details.adv summary{cursor:pointer;font-weight:600;min-height:46px;display:flex;align-items:center;gap:10px;list-style:none}details.adv summary::-webkit-details-marker{display:none}.chev{margin-left:auto;width:10px;height:10px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg) translateY(-3px);transition:transform .15s}details.adv[open] .chev{transform:rotate(225deg) translateY(-3px)}details.adv[open]{padding-bottom:14px}
+.sum strong small.or{display:block;font:500 14px/1.4 Inter,sans-serif;color:var(--mute);margin-top:4px}
+.tbl td.rm{width:44px;padding:4px}.x{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:transparent;border:1px solid var(--line);color:var(--mute);font-size:15px}.x:hover{border-color:var(--warn);color:var(--warn)}
 .warnbox{color:var(--warn);font-size:15px;margin-top:10px}.nav a:hover,.nav a[aria-current]{color:var(--gold)}
 header{background:radial-gradient(ellipse at 20% 0,#4b2470 0,#2a1640 60%,#1a0d2c 100%);color:#f6eefc}
 header h1{font-size:clamp(32px,5.5vw,48px);margin:0;color:#fff}
@@ -254,12 +256,12 @@ function renderTotals(){
  const w=wantTotal();$('wantTot').textContent=money(w);
  if(want.length){const lo=t.lo*TRADE_LO-w,hi=t.hi*TRADE_HI-w;
   if(!sell){$('balLbl').textContent='Add your own cards to trade';$('balance').textContent=money(w)}
-  else if(hi<0){$('balLbl').textContent='Your cards are short by about';$('balance').textContent=range(-hi,-lo)}
-  else if(lo>0){$('balLbl').textContent='Left over for you about';$('balance').textContent=range(lo,hi)}
+  else if(hi<0){$('balLbl').textContent='Your cards are short by about';$('balance').innerHTML=`${range(-hi,-lo)}<small class="or">add more cards, or pay the difference</small>`}
+  else if(lo>0){$('balLbl').textContent='Cash or trade left over, about';$('balance').innerHTML=`${range(lo/TRADE_LO,hi/TRADE_HI)} cash<small class="or">or ${range(lo,hi)} in more trade</small>`}
   else{$('balLbl').textContent='Estimated balance';$('balance').textContent='About even'}}}
 function renderWant(){
  $('noWant').hidden=!!want.length;$('hasWant').hidden=!want.length;
- $('wantTbl').tBodies[0].innerHTML=want.map((w,i)=>`<tr><td><select data-w="${i}" aria-label="Quantity">${Array.from({length:Math.max(1,w.max||1)},(_,n)=>`<option${n+1===w.qty?' selected':''}>${n+1}</option>`).join('')}</select></td><td>${esc(w.n)} <small class="hide-sm">${esc(w.sn||w.s)} #${esc(w.cn)}${w.f?' · foil':''}${w.t&&w.t!=='Regular'?' · '+esc(w.t):''} · ${esc(w.c)}</small></td><td class="num">${money(w.p*w.qty)}</td><td><button type="button" class="mini ghost" data-rm="${i}" aria-label="Remove ${esc(w.n)}">Remove</button></td></tr>`).join('');
+ $('wantTbl').tBodies[0].innerHTML=want.map((w,i)=>`<tr><td><select data-w="${i}" aria-label="Quantity">${Array.from({length:Math.max(1,w.max||1)},(_,n)=>`<option${n+1===w.qty?' selected':''}>${n+1}</option>`).join('')}</select></td><td>${esc(w.n)} <small class="hide-sm">${esc(w.sn||w.s)} #${esc(w.cn)}${w.f?' · foil':''}${w.t&&w.t!=='Regular'?' · '+esc(w.t):''} · ${esc(w.c)}</small></td><td class="num">${money(w.p*w.qty)}</td><td class="rm"><button type="button" class="x" data-rm="${i}" aria-label="Remove ${esc(w.n)}" title="Remove">✕</button></td></tr>`).join('');
  renderTotals()}
 
 $('sellTbl').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;sell.cards[i].cond=e.target.value;save('sjd_sell',sell);renderSell()});
