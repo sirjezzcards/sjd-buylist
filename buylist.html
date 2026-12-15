@@ -26,6 +26,11 @@ button:focus-visible,label:focus-within{outline:3px solid var(--gold);outline-of
 header{background:var(--deep);color:#f3ecff}
 header h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.05;text-wrap:balance}
 header p{margin:10px 0 0;color:#cbbbe6;max-width:60ch}
+.keyfacts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;color:#e3d7f5;font-size:15px}
+.keyfacts li{position:relative;padding-left:22px}.keyfacts li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.keyfacts b{color:#fff}.keyfacts a{color:var(--gold)}
+.howbtn{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0 18px;border-radius:999px;border:1.5px solid var(--gold);color:var(--gold);font-weight:600;text-decoration:none}
+.howbtn:hover{background:var(--gold);color:#241232}
 .or{display:flex;align-items:center;gap:12px;color:#cbbbe6;font-size:14px;margin:18px 0 12px}.or::before,.or::after{content:"";flex:1;border-top:1px solid #57388a}
 .paste textarea{width:100%;min-height:150px;font:15px/1.45 ui-monospace,Consolas,monospace;padding:12px;border-radius:12px;border:1px solid #57388a;background:#3a2160;color:#f3ecff;resize:vertical}
 .paste textarea::placeholder{color:#a996c9}.paste textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -51,7 +56,14 @@ header p{margin:10px 0 0;color:#cbbbe6;max-width:60ch}
 </div></nav>
 <header class="band"><div class="wrap">
 <h1>Sell your cards to SJD Cards</h1>
-<p>Upload a ManaBox CSV or paste a Moxfield list to get an instant offer range. Prices assume Near Mint, and trading for our cards gets you 10% more. Minimum submission $200. We only buy English cards, with <a href="how-it-works.html#english" style="color:var(--gold)">a very small number of exceptions</a>. <a href="how-it-works.html" style="color:var(--gold)">How it works</a></p>
+<p class="intro">Upload a ManaBox CSV or paste a Moxfield list for an instant offer range.</p>
+<ul class="keyfacts">
+ <li>Prices assume Near Mint, and we grade every card</li>
+ <li>Trade for our cards and get <b>10% more</b></li>
+ <li>Minimum submission <b>$200</b></li>
+ <li>English cards only, with <a href="how-it-works.html#english">a few exceptions</a></li>
+</ul>
+<a class="howbtn" href="how-it-works.html">How it works &rarr;</a>
 <label class="drop" id="drop"><input type="file" id="csvFile" accept=".csv,text/csv">Upload ManaBox CSV<small>Tap to choose a file, or drag it here</small></label>
 <div class="or">or paste a Moxfield list</div>
 <div class="paste"><label for="txt" class="lbl" style="color:#cbbbe6;display:block;margin-bottom:6px">Moxfield plain text export</label>
