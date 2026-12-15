@@ -80,6 +80,7 @@ button:disabled{opacity:.5;cursor:default}
 .hp{position:absolute;left:-9999px}
 footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px}
 </style>
+<script>try{const r=new URLSearchParams(location.search).get('ref');if(r)localStorage.setItem('sjd_ref',r.trim().slice(0,40))}catch(e){}</script>
 </head>
 <body>
 <nav class="nav" aria-label="Main"><div class="wrap">
@@ -167,6 +168,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
   <div><label class="f" for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
   <div><label class="f" for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
   <div><label class="f" for="phone">Phone <small>(optional)</small></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
+  <div><label class="f" for="ref">Referral code <small>(optional)</small></label><input type="text" id="ref" name="ref" maxlength="40" autocomplete="off" placeholder="e.g. a friend's name or code"></div>
   <div><label class="f" for="where">Suburb or town</label><input type="text" id="where" name="where" autocomplete="address-level2" placeholder="e.g. Glenelg" required></div>
   <div><label class="f" for="state">State or territory</label><select id="state" name="state" autocomplete="address-level1" required>
    <option value="">Choose…</option>
@@ -276,7 +278,7 @@ function replyBy(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-AU',{t
  const d=new Date(Date.UTC(+p.year,+p.month-1,+p.day,12));let n=0;while(n<2){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w!==0&&w!==6)n++}
  return{long:d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),short:d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})}}
 function buildText(ref,F,rb){const t=totals(),L=[];
- L.push(`REPLY BY: ${rb.long} (2 business days)`,'',`Reference: ${ref}`,`Name: ${F.name}`,`Email: ${F.email}`,`Phone: ${F.phone||'-'}`,`Location: ${F.where}, ${F.state}`,`Wants: ${F.payout}`,`Delivery: ${F.delivery}`,'');
+ L.push(`REPLY BY: ${rb.long} (2 business days)`,'',`Reference: ${ref}`,`Name: ${F.name}`,`Email: ${F.email}`,`Phone: ${F.phone||'-'}`,`Location: ${F.where}, ${F.state}`,`Referral code: ${F.ref||'-'}`,`Wants: ${F.payout}`,`Delivery: ${F.delivery}`,'');
  if(sell){const nc=sell.cards.reduce((a,c)=>a+c.qty,0)+(sell.missed||[]).reduce((a,c)=>a+c.qty,0);
   L.push(`YOUR CARDS: ${nc} cards from ${sell.source||'list'}`,`Played share: ${playedLabel()}`,`Cash estimate: ${range(t.lo,t.hi)}${t.manual?' + damaged cards by hand':''}`,`Trade estimate: ${range(t.lo*TRADE_LO,t.hi*TRADE_HI)}`,'');
   L.push('--- CARDS CSV (copy from the next line down to END CSV into a .csv file) ---');
@@ -296,7 +298,7 @@ function buildText(ref,F,rb){const t=totals(),L=[];
 let lastText='';
 $('form').addEventListener('submit',async e=>{e.preventDefault();$('err').textContent='';
  const F=Object.fromEntries(new FormData($('form')).entries());
- for(const k of ['name','email','phone','where','state','notes','extra'])F[k]=(F[k]||'').trim();
+ for(const k of ['name','email','phone','where','state','ref','notes','extra'])F[k]=(F[k]||'').trim();
  if(!F.name||!F.email||!F.where||!F.state){$('err').textContent='Please fill in your name, email, suburb, and state or territory.';return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(F.email)){$('err').textContent='Please check your email address.';$('email').focus();return}
  if(!sell&&!F.extra&&!want.length){$('err').textContent='Add your cards from the price calculator, describe them under "Anything else", or add cards from our inventory.';return}
@@ -309,7 +311,7 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();$('err').textCo
  $('sendBtn').disabled=true;$('sending').textContent='Sending…';
  try{const t=totals();
   const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-   body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:`Reply by ${rb.short} | ${ref}: ${F.payout}, ${sell?range(t.lo,t.hi):'no list'}${want.length?', wants '+want.length+' card'+(want.length>1?'s':''):''}`,from_name:'SJD Cards website',name:F.name,email:F.email,replyto:F.email,message:lastText,botcheck:''})});
+   body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:`Reply by ${rb.short} | ${ref}${F.ref?' | REF '+F.ref:''}: ${F.payout}, ${sell?range(t.lo,t.hi):'no list'}${want.length?', wants '+want.length+' card'+(want.length>1?'s':''):''}`,from_name:'SJD Cards website',name:F.name,email:F.email,replyto:F.email,message:lastText,botcheck:''})});
   const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw new Error(j.message||'send failed');
   save('sjd_sell',null);save('sjd_want',null);
   $('form').hidden=true;$('done').hidden=false;$('refOut').textContent=ref;$('rbOut').textContent=rb.long;window.scrollTo(0,0)}
@@ -317,6 +319,7 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();$('err').textCo
  finally{$('sendBtn').disabled=false;$('sending').textContent=''}});
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(lastText);$('copyMsg').textContent='Copied.'}catch(e){$('copyMsg').textContent='Your browser blocked copying.'}};
 
+try{const r=new URLSearchParams(location.search).get('ref')||localStorage.getItem('sjd_ref');if(r)$('ref').value=r}catch(e){}
 renderSell();renderWant();
 }
 </script>
