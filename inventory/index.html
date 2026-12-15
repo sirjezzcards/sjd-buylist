@@ -137,6 +137,7 @@ const st={q:'',set:'',cond:'',sort:'pd',foil:false,col:new Set()};
 $('colors').innerHTML=COLORS.map(([k,c,n])=>`<button data-c="${k}" aria-pressed="false" aria-label="${n}" title="${n}"><span class="pip" style="background:${c}"></span></button>`).join('');
 const money=p=>'$'+p.toFixed(2);
 function pic(c){
+  if(c.img)return `background-image:url('${c.img}');background-size:contain;background-position:center`;
   if(!c.i)return '';
   const [s,x,y]=c.i,r=rows[s];
   return `background-image:url(s${s}.jpg);background-size:1000% ${r*100}%;background-position:${x/9*100}% ${r>1?y/(r-1)*100:0}%`;
