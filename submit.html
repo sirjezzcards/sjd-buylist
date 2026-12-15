@@ -69,7 +69,7 @@ button:disabled{opacity:.5;cursor:default}
 .sum div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .sum div.main{border-color:var(--gold);background:light-dark(#fdf8ec,#2a1d38)}
 .sum p{margin:0;font-size:13px;color:var(--mute)}.sum strong{font-family:Cinzel,serif;font-size:22px;display:block;margin-top:2px}
-.empty{color:var(--mute);font-size:15px;margin:0}
+.empty{color:var(--mute);font-size:15px;margin:0}.wbtn{margin-top:14px;width:100%}@media(min-width:600px){.wbtn{width:auto}}
 .miss{margin-top:14px;font-size:14px;color:var(--mute)}
 .check{display:flex;gap:12px;align-items:flex-start;font-size:15px}
 .check input{width:20px;height:20px;margin-top:3px;accent-color:var(--gold);flex:none}
@@ -145,9 +145,10 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
 
 <section class="card">
  <h2><span class="n">3</span>Cards you want from us</h2>
- <div id="noWant"><p class="empty">None added. Browse the <a href="inventory/">inventory</a> and press "Add to trade" on any card you'd like.</p></div>
+ <div id="noWant"><p class="empty">Want some of our cards as part of the trade? Search our inventory, tap "Add to trade" on anything you like, then come back here. Your submission is saved.</p><a class="btn wbtn" href="inventory/">Search our inventory →</a></div>
  <div id="hasWant" hidden>
   <div class="scroll"><table class="tbl" id="wantTbl"><thead><tr><th>Qty</th><th>Card</th><th class="num">Price</th><th></th></tr></thead><tbody></tbody></table></div>
+  <a class="btn ghost wbtn" href="inventory/">+ Add more cards</a>
   <div class="sum">
    <div><p>Cards you want</p><strong id="wantTot">$0.00</strong></div>
    <div class="main"><p id="balLbl">Estimated balance</p><strong id="balance">$0.00</strong></div>
