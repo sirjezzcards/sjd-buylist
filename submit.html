@@ -196,7 +196,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
  <p class="hint" style="margin:0">Your reference number is</p>
  <div class="ref" id="refOut"></div>
  <ol>
-  <li>We'll check your list and email you, usually within 2 business days.</li>
+  <li>We'll check your list and email you by <b id="rbOut">within 2 business days</b>.</li>
   <li>Our email confirms your offer and tells you where to send your cards, or arranges a meet-up.</li>
   <li>Please don't post anything until then, and include your reference number when you do.</li>
  </ol>
@@ -266,14 +266,27 @@ $('wantTbl').addEventListener('change',e=>{const i=e.target.dataset.w;if(i==null
 $('wantTbl').addEventListener('click',e=>{const i=e.target.dataset.rm;if(i==null)return;want.splice(+i,1);save('sjd_want',want);renderWant()});
 
 function makeRef(){const d=new Date(),y=String(d.getFullYear()).slice(2),m=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<4;i++)r+=a[Math.floor(Math.random()*a.length)];return`SJD-${y}${m}${dd}-${r}`}
-function buildText(ref,F){const t=totals(),L=[];
- L.push(`Reference: ${ref}`,`Name: ${F.name}`,`Email: ${F.email}`,`Phone: ${F.phone||'-'}`,`Location: ${F.where}, ${F.state}`,`Wants: ${F.payout}`,`Delivery: ${F.delivery}`,'');
- if(sell){L.push(`YOUR CARDS (${sell.source||'list'}) - ${sell.cards.reduce((a,c)=>a+c.qty,0)} cards`,`Played share: ${playedLabel()}`,`Cash estimate: ${range(t.lo,t.hi)}${t.manual?' + damaged cards by hand':''}`,`Trade estimate: ${range(t.lo*TRADE_LO,t.hi*TRADE_HI)}`,'');
-  for(const c of sell.cards){const f=condF(c.cond);L.push(`${c.qty}x ${c.name} [${c.set}${c.cn?' #'+c.cn:''}]${c.foil?' '+c.foil:''} | ${c.cond||'NM'} | CK ${c.ck!=null?money(c.ck):'-'} | ${c.cond==='DMG'?'by hand':range(c.lo*c.qty*f,c.hi*c.qty*f)}${c.manual?' | '+c.g:''}`)}
-  if(sell.missed&&sell.missed.length){L.push('','NOT MATCHED (price by hand):');sell.missed.forEach(c=>L.push(`${c.qty}x ${c.name} [${c.set}${c.cn?' #'+c.cn:''}]${c.foil?' '+c.foil:''}`))}
-  L.push('')}else L.push('YOUR CARDS: no calculator list','');
+const csvq=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const csvRow=a=>a.map(csvq).join(',');
+const n2=v=>v==null?'':(Math.round(v*100)/100).toFixed(2);
+function replyBy(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Adelaide',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ const d=new Date(Date.UTC(+p.year,+p.month-1,+p.day,12));let n=0;while(n<2){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w!==0&&w!==6)n++}
+ return{long:d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),short:d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})}}
+function buildText(ref,F,rb){const t=totals(),L=[];
+ L.push(`REPLY BY: ${rb.long} (2 business days)`,'',`Reference: ${ref}`,`Name: ${F.name}`,`Email: ${F.email}`,`Phone: ${F.phone||'-'}`,`Location: ${F.where}, ${F.state}`,`Wants: ${F.payout}`,`Delivery: ${F.delivery}`,'');
+ if(sell){const nc=sell.cards.reduce((a,c)=>a+c.qty,0)+(sell.missed||[]).reduce((a,c)=>a+c.qty,0);
+  L.push(`YOUR CARDS: ${nc} cards from ${sell.source||'list'}`,`Played share: ${playedLabel()}`,`Cash estimate: ${range(t.lo,t.hi)}${t.manual?' + damaged cards by hand':''}`,`Trade estimate: ${range(t.lo*TRADE_LO,t.hi*TRADE_HI)}`,'');
+  L.push('--- CARDS CSV (copy from the next line down to END CSV into a .csv file) ---');
+  L.push(csvRow(['Quantity','Name','Set code','Collector number','Foil','Condition','CK price each','Offer low each','Offer high each','Offer low total','Offer high total','Status']));
+  for(const c of sell.cards){const f=condF(c.cond),dm=c.cond==='DMG';
+   L.push(csvRow([c.qty,c.name,c.set,c.cn,c.foil,c.cond&&c.cond!=='NM'?c.cond:'NM (assumed)',n2(c.ck),dm?'':n2(c.lo*f),dm?'':n2(c.hi*f),dm?'':n2(c.lo*f*c.qty),dm?'':n2(c.hi*f*c.qty),dm?'Damaged - price by hand':c.manual?'Manual review: '+c.g:'Priced']))}
+  for(const c of sell.missed||[])L.push(csvRow([c.qty,c.name,c.set,c.cn,c.foil,'NM (assumed)','','','','','','Not matched - price by hand']));
+  L.push('--- END CSV ---','')}else L.push('YOUR CARDS: no calculator list','');
  if(F.extra)L.push('ANYTHING ELSE:',F.extra,'');
- if(want.length){L.push(`CARDS WANTED FROM INVENTORY - ${money(wantTotal())}`);want.forEach(w=>L.push(`${w.qty}x ${w.n} [${w.s} #${w.cn}]${w.f?' foil':''}${w.t&&w.t!=='Regular'?' '+w.t:''} | ${w.c} | ${money(w.p)} each`));L.push('')}
+ if(want.length){L.push(`CARDS WANTED FROM INVENTORY: ${want.reduce((a,w)=>a+w.qty,0)} card(s), ${money(wantTotal())}`,'','--- WANTED CSV ---');
+  L.push(csvRow(['Quantity','Name','Set code','Set name','Collector number','Foil','Treatment','Condition','Price each','Total']));
+  want.forEach(w=>L.push(csvRow([w.qty,w.n,w.s,w.sn,w.cn,w.f?'foil':'',w.t,w.c,n2(w.p),n2(w.p*w.qty)])));
+  L.push('--- END CSV ---','')}
  if(F.notes)L.push('NOTES:',F.notes);
  return L.join('\n')}
 
@@ -288,15 +301,15 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();$('err').textCo
  if(sell&&totals().hi<MIN&&!F.extra){$('err').textContent=`Our minimum submission is $${MIN}. Add more cards, or describe any others under "Anything else".`;return}
  if(!$('agree').checked){$('err').textContent='Please tick the box to confirm you understand how offers work.';return}
  if(F.botcheck)return;
- const ref=makeRef();lastText=buildText(ref,F);
+ const ref=makeRef(),rb=replyBy();lastText=buildText(ref,F,rb);
  if(!WEB3FORMS_KEY){$('err').textContent='Online submissions aren\'t switched on yet. Copy your submission below and message us instead.';$('fallback').hidden=false;return}
  $('sendBtn').disabled=true;$('sending').textContent='Sending…';
  try{const t=totals();
   const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-   body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:`Card submission ${ref}: ${F.payout}, ${sell?range(t.lo,t.hi):'no list'}${want.length?', wants '+want.length+' cards':''}`,from_name:'SJD Cards website',name:F.name,email:F.email,replyto:F.email,message:lastText,botcheck:''})});
+   body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:`Reply by ${rb.short} | ${ref}: ${F.payout}, ${sell?range(t.lo,t.hi):'no list'}${want.length?', wants '+want.length+' card'+(want.length>1?'s':''):''}`,from_name:'SJD Cards website',name:F.name,email:F.email,replyto:F.email,message:lastText,botcheck:''})});
   const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw new Error(j.message||'send failed');
   save('sjd_sell',null);save('sjd_want',null);
-  $('form').hidden=true;$('done').hidden=false;$('refOut').textContent=ref;window.scrollTo(0,0)}
+  $('form').hidden=true;$('done').hidden=false;$('refOut').textContent=ref;$('rbOut').textContent=rb.long;window.scrollTo(0,0)}
  catch(err){$('err').textContent='Sorry, that didn\'t send. Please try again, or copy your submission and message us.';$('fallback').hidden=false}
  finally{$('sendBtn').disabled=false;$('sending').textContent=''}});
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(lastText);$('copyMsg').textContent='Copied.'}catch(e){$('copyMsg').textContent='Your browser blocked copying.'}};
