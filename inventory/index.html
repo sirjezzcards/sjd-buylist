@@ -155,7 +155,7 @@ function render(){
   $('grid').innerHTML=items.length?items.map(c=>`<article class="card${c.f?' foil':''}">
 <div class="pic" style="${pic(c)}" role="img" aria-label="${esc(c.n)}">${c.f?'<span class="badge">FOIL</span>':''}${c.rl?'<span class="badge rl">RESERVED</span>':''}</div>
 <h2>${esc(c.n)}</h2>
-<div class="meta">${esc(c.sn||c.s)} · #${esc(c.cn)}${c.t&&c.t!=='Regular'?' · '+esc(c.t):''}<br>${esc(c.c)}${c.l!=='English'?' · '+esc(c.l):''}</div>
+<div class="meta">${esc(c.sn||c.s)}${c.cn?" · #"+esc(c.cn):""}${c.t&&c.t!=='Regular'?' · '+esc(c.t):''}<br>${esc(c.c)}${c.l!=='English'?' · '+esc(c.l):''}</div>
 <div class="foot"><span class="price">${money(c.p)}</span><span class="qty">${c.q} in stock</span></div>
 <button class="add" type="button" data-k="${esc(c.k)}" aria-pressed="${want.has(c.k)}">${want.has(c.k)?'In trade ✓':'Add to trade'}</button>
 </article>`).join(''):'<p class="empty">No cards match. Try clearing a filter.</p>';
@@ -166,7 +166,7 @@ function render(){
 const go=d=>{page+=d;render();$('grid').scrollIntoView({block:'start'})};
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;toggle(b.dataset.k);const on=want.has(b.dataset.k);b.setAttribute('aria-pressed',on);b.textContent=on?'In trade ✓':'Add to trade'});
 $('trayCopy').onclick=async()=>{const w=[...want.values()],n=w.reduce((a,x)=>a+x.qty,0),v=w.reduce((a,x)=>a+x.p*x.qty,0);
- const L=[`SJD Cards want list: ${n} card${n===1?'':'s'}, ${money(v)}`,...w.map(x=>`${x.qty}x ${x.n} [${x.s} #${x.cn}]${x.f?' foil':''}${x.t&&!/^(Regular|Foil)$/.test(x.t)?' '+x.t:''} - ${x.c} - ${money(x.p)}`),'','Trade with SJD Cards: https://sirjezzcards.com.au/inventory/'];
+ const L=[`SJD Cards want list: ${n} card${n===1?'':'s'}, ${money(v)}`,...w.map(x=>`${x.qty}x ${x.n} [${x.s}${x.cn?" #"+x.cn:""}]${x.f?' foil':''}${x.t&&!/^(Regular|Foil)$/.test(x.t)?' '+x.t:''} - ${x.c} - ${money(x.p)}`),'','Trade with SJD Cards: https://sirjezzcards.com.au/inventory/'];
  const b=$('trayCopy');try{await navigator.clipboard.writeText(L.join('\n'));b.textContent='Copied ✓'}catch(e){b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy list',1800)};
 $('trayClr').onclick=()=>{want.clear();lsSet([]);tray();render()};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
