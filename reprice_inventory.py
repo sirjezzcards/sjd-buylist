@@ -2,10 +2,12 @@
 Regular cards (incl. foil, borderless, surge etc): CK x 1.15.
 Special cards (Secret Lair, Reserved List, Retro Artifacts schematics,
 Kaladesh Inventions, Amonkhet Invocations, Expeditions, Special Guests,
-serialized): CK x 1.25. Cards with no CK price keep their current price."""
+serialized): CK x 1.25. Played cards take 10% off per condition step
+(SP/LP -10%, MP -20%, HP -30%, Damaged -40%). Cards with no CK price keep their current price."""
 import json, sys
 
 REGULAR, SPECIAL = 1.15, 1.25
+COND = {"NM": 1.0, "SP/LP": 0.9, "LP": 0.9, "SP": 0.9, "MP": 0.8, "HP": 0.7, "DMG": 0.6, "Damaged": 0.6}
 SPECIAL_SETS = {"sld", "slp", "slc", "slu", "slx", "mps", "mp2", "exp", "zne", "spg"}
 
 def is_special(c):
@@ -36,7 +38,7 @@ for c in inv["cards"]:
                 price = sf[k]
                 break
     if price:
-        c["p"] = round(price * (SPECIAL if is_special(c) else REGULAR), 2)
+        c["p"] = round(price * (SPECIAL if is_special(c) else REGULAR) * COND.get(c.get("c", "NM"), 1.0), 2)
         c["sp"] = is_special(c)
         done += 1
     else:
