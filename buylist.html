@@ -30,6 +30,7 @@ header p{margin:10px 0 0;color:#cbbbe6;max-width:60ch}
 .keyfacts li{position:relative;padding-left:22px}.keyfacts li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
 .keyfacts b{color:#fff}.keyfacts a{color:var(--gold)}
 .howbtn{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0 18px;border-radius:999px;border:1.5px solid var(--gold);color:var(--gold);font-weight:600;text-decoration:none}
+.condbtn{margin-top:4px;margin-bottom:6px;min-height:40px;font-size:15px}
 .howbtn:hover{background:var(--gold);color:#241232}
 .or{display:flex;align-items:center;gap:12px;color:#cbbbe6;font-size:14px;margin:18px 0 12px}.or::before,.or::after{content:"";flex:1;border-top:1px solid #57388a}
 .paste textarea{width:100%;min-height:150px;font:15px/1.45 ui-monospace,Consolas,monospace;padding:12px;border-radius:12px;border:1px solid #57388a;background:#3a2160;color:#f3ecff;resize:vertical}
@@ -119,7 +120,7 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
     <button type="button" class="chip" data-p="0" aria-pressed="true">All Near Mint</button><button type="button" class="chip" data-p="0.1" aria-pressed="false">About 10%</button><button type="button" class="chip" data-p="0.25" aria-pressed="false">About 25%</button><button type="button" class="chip" data-p="0.5" aria-pressed="false">About half</button><button type="button" class="chip" data-p="0.85" aria-pressed="false">Most of it</button>
    </div>
    <p class="adj" id="adj" hidden></p>
-   <p class="condnote">Played cards take 10% off that card's offer per condition step. The adjusted estimate assumes played cards average Lightly to Moderately Played. <a href="how-it-works.html#condition">Condition guide</a></p>
+   <p class="condnote">Played cards take 10% off that card's offer per condition step. The adjusted estimate assumes played cards average Lightly to Moderately Played.</p><a class="howbtn condbtn" href="how-it-works.html#condition">Condition guide &rarr;</a>
   </div>
   <div class="miss" id="miss" hidden><p class="lbl">Cards we'll price by hand</p><p class="empty">These couldn't be matched automatically and aren't included in the offer above.</p><ul id="missList"></ul></div>
   <div class="upd" id="upd"></div>
