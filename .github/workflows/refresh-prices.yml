@@ -17,8 +17,10 @@ jobs:
         run: curl -sSfL --retry 3 -A "SJDCardsBuylist/1.0" -o pricelist.json https://api.cardkingdom.com/api/v2/pricelist
       - name: Build ck-prices.json
         run: python3 build_prices.py pricelist.json ck-prices.json
+      - name: Re-price the inventory (CK x1.15, special cards x1.25)
+        run: python3 reprice_inventory.py inventory/cards.json ck-prices.json
       - name: Save the new prices
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: Refresh Card Kingdom prices
-          file_pattern: ck-prices.json
+          file_pattern: ck-prices.json inventory/cards.json
