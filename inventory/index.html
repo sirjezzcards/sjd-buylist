@@ -162,7 +162,9 @@ $('colors').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=
 $('reset').onclick=()=>{Object.assign(st,{q:'',set:'',cond:'',sort:'pd',foil:false});st.col.clear();$('q').value='';for(const k of ['set','cond'])$(k).value='';$('sort').value='pd';
   document.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'));apply()};
 fetch('cards.json').then(r=>r.json()).then(d=>{
-  if(d.updated){const t=new Date(d.updated);if(!isNaN(t))$('upd').textContent='Stock and prices last updated '+t.toLocaleString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Australia/Adelaide'})+' (Adelaide time). Very occasionally a card may have just sold.'}
+  {const f=t=>t.toLocaleString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Australia/Adelaide'}),st=d.updated?new Date(d.updated):null,pr=d.prices_updated?new Date(d.prices_updated.replace(' ','T')+'Z'):null;
+   const parts=[];if(st&&!isNaN(st))parts.push('Stock last updated '+f(st));if(pr&&!isNaN(pr))parts.push('prices updated '+pr.toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'Australia/Adelaide'}));
+   if(parts.length)$('upd').textContent=parts.join(', ')+' (Adelaide time). Very occasionally a card may have just sold.'}
   all=d.cards;all.forEach(c=>c.k=[c.n,c.s,c.cn,c.t,c.f?1:0,c.c,c.l].join('|'));
   {const ks=new Set(all.map(c=>c.k));for(const k of [...want.keys()])if(!ks.has(k))want.delete(k);lsSet([...want.values()]);tray()}
   for(const c of all)if(c.i)rows[c.i[0]]=Math.max(rows[c.i[0]]||0,c.i[2]+1);
