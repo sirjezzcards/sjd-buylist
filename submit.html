@@ -20,7 +20,11 @@ a{color:inherit}
 .nav{background:#1a0d2c;color:#e9dcff;font-size:15px}
 .nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px);max-width:none}
 .nav .brand{font-family:Cinzel,serif;font-weight:700;font-size:18px;text-decoration:none;color:#fff;margin-right:auto}
-.nav a{text-decoration:none;color:#d6c6e8;padding:6px 0}.nav a:hover,.nav a[aria-current]{color:var(--gold)}
+.nav .brand{display:inline-flex;align-items:center;gap:10px}.nav .brand img{width:34px;height:34px;border-radius:50%}
+.nav a{text-decoration:none;color:#d6c6e8;padding:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.chip{min-height:40px;padding:0 14px;border-radius:999px;background:transparent;color:inherit;border:1px solid var(--line);font-weight:600;font-size:14px}.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#241232}
+details.adv{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:0 14px}details.adv summary{cursor:pointer;font-weight:600;min-height:46px;display:flex;align-items:center}details.adv[open]{padding-bottom:14px}
+.warnbox{color:var(--warn);font-size:15px;margin-top:10px}.nav a:hover,.nav a[aria-current]{color:var(--gold)}
 header{background:radial-gradient(ellipse at 20% 0,#4b2470 0,#2a1640 60%,#1a0d2c 100%);color:#f6eefc}
 header h1{font-size:clamp(32px,5.5vw,48px);margin:0;color:#fff}
 header p{color:#d6c6e8;max-width:62ch;margin:10px 0 0}
@@ -76,7 +80,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
 </head>
 <body>
 <nav class="nav" aria-label="Main"><div class="wrap">
-<a class="brand" href="/">SJD Cards</a>
+<a class="brand" href="/"><img src="/img/bossdog-head.png" alt="">SJD Cards</a>
 <a href="buylist.html">Price my cards</a>
 <a href="inventory/">Inventory</a>
 <a href="how-it-works.html">How it works</a>
@@ -93,10 +97,10 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
 
 <section class="card">
  <h2><span class="n">1</span>What would you like?</h2>
- <p class="hint">Trading for cards from our inventory gets you 10–20% more than cash.</p>
+ <p class="hint">Trading for cards from our inventory gets you 10% more than cash. Minimum submission $200.</p>
  <div class="opts">
   <label class="opt"><input type="radio" name="payout" value="Cash" checked><b>Cash</b><span>Bank transfer or PayID after we check your cards</span></label>
-  <label class="opt"><input type="radio" name="payout" value="Trade"><b>Trade</b><span>Cards from our inventory, 10–20% extra value</span></label>
+  <label class="opt"><input type="radio" name="payout" value="Trade"><b>Trade</b><span>Cards from our inventory, 10% extra value</span></label>
   <label class="opt"><input type="radio" name="payout" value="Not sure / mix"><b>Not sure / mix</b><span>Show me both, or part cash, part trade</span></label>
  </div>
 </section>
@@ -107,17 +111,25 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
   <p class="hint">No list from the price calculator yet. <a href="buylist.html">Price your cards first</a> for the quickest offer, or paste or describe your cards below.</p>
  </div>
  <div id="hasList" hidden>
-  <p class="hint">From <b id="srcName"></b>. The estimate assumes Near Mint, so set the condition of any cards that aren't. Each step down takes 10% off that card's offer.</p>
+  <p class="hint">From <b id="srcName"></b>. We grade every card ourselves when they arrive, so you don't need to. To see a more realistic estimate, tell us roughly how much isn't Near Mint.</p>
+  <div class="chips" role="radiogroup" aria-label="Share of played cards">
+   <button type="button" class="chip" data-p="0" aria-pressed="true">All Near Mint</button><button type="button" class="chip" data-p="0.1" aria-pressed="false">About 10%</button><button type="button" class="chip" data-p="0.25" aria-pressed="false">About 25%</button><button type="button" class="chip" data-p="0.5" aria-pressed="false">About half</button><button type="button" class="chip" data-p="0.85" aria-pressed="false">Most of it</button><button type="button" class="chip" data-p="-1" aria-pressed="false">Not sure</button>
+  </div>
+  <p class="miss" style="margin-top:4px">Played cards take 10% off that card's offer per condition step. The estimate assumes they average Lightly to Moderately Played.</p>
+  <details class="adv" id="adv"><summary>Know the condition of specific cards? (optional)</summary>
   <div class="bar">
    <label>Set all to <select id="allCond"><option value="">Choose…</option></select></label>
    <button type="button" class="mini ghost" id="clearList">Remove this list</button>
   </div>
   <div class="scroll"><table class="tbl" id="sellTbl"><thead><tr><th>Qty</th><th>Card</th><th>Condition</th><th class="num">Estimate</th></tr></thead><tbody></tbody></table></div>
+  <p class="miss" id="advNote">If you set conditions here, we use them instead of the rough share above.</p>
+  </details>
   <p class="miss" id="missNote" hidden></p>
   <div class="sum">
    <div class="main"><p>Cash estimate</p><strong id="cashEst">$0.00</strong></div>
-   <div><p>Trade estimate (+10–20%)</p><strong id="tradeEst">$0.00</strong></div>
+   <div><p>Trade estimate (+10%)</p><strong id="tradeEst">$0.00</strong></div>
   </div>
+  <p class="warnbox" id="minWarn" hidden></p>
  </div>
  <div style="margin-top:16px">
   <label class="f" for="extra">Anything else? <small>Cards not in your list, a description of a collection, non-English, signed or graded cards</small></label>
@@ -134,15 +146,15 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
    <div><p>Cards you want</p><strong id="wantTot">$0.00</strong></div>
    <div class="main"><p id="balLbl">Estimated balance</p><strong id="balance">$0.00</strong></div>
   </div>
-  <p class="miss">Inventory cards are valued at the listed price. Stock can change, so we'll confirm availability in our reply.</p>
+  <p class="miss">Inventory cards are trade only and valued at the listed price. Stock and prices are updated regularly, and very occasionally a card may have just sold. We'll confirm availability in our reply.</p>
  </div>
 </section>
 
 <section class="card">
  <h2><span class="n">4</span>Getting the cards to us</h2>
  <div class="opts">
-  <label class="opt"><input type="radio" name="delivery" value="Post" checked><b>Post</b><span>You post your cards after we confirm. You pay postage, and tracked is recommended.</span></label>
-  <label class="opt"><input type="radio" name="delivery" value="In person"><b>In person</b><span>We'll arrange a time and place by email</span></label>
+  <label class="opt"><input type="radio" name="delivery" value="Post" checked><b>Post</b><span>Post within 5 days of our confirmation. You pay postage, and tracked is recommended.</span></label>
+  <label class="opt"><input type="radio" name="delivery" value="In person"><b>In person</b><span>Southern Adelaide. We'll arrange a time and place by email</span></label>
  </div>
 </section>
 
@@ -159,7 +171,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
 </section>
 
 <section class="card">
- <label class="check"><input type="checkbox" id="agree" required><span>I understand this is an estimate based on Near Mint prices, the final offer is confirmed after my cards are checked, and I'll wait for SJD Cards to reply before posting anything.</span></label>
+ <label class="check"><input type="checkbox" id="agree" required><span>I understand this is an estimate based on Near Mint prices, SJD Cards grades every card and confirms the final offer after checking them, and I'll wait for SJD Cards to reply before posting anything.</span></label>
  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
  <div class="actions" style="margin-top:16px"><button type="submit" id="sendBtn">Submit for review</button><span id="sending" class="empty"></span></div>
  <div class="err" id="err" role="alert"></div>
@@ -186,7 +198,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
 /* SETTINGS: paste the Web3Forms access key between the quotes. */
 const WEB3FORMS_KEY='11866368-400d-4652-ae7d-91ee3a34c6a1';
 const CONDS=[['NM','NM / VG',1],['LP','SP / LP',.9],['MP','MP',.8],['HP','HP',.7],['DMG','Damaged (case by case)',0]];
-const TRADE_LO=1.10,TRADE_HI=1.20;
+const TRADE_LO=1.10,TRADE_HI=1.10,PLAY_CUT=0.15,MIN=200;
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -205,22 +217,27 @@ else if(want.length&&!sell)document.querySelector('input[name=payout][value=Trad
 $('allCond').insertAdjacentHTML('beforeend',CONDS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join(''));
 const condSel=(i,v)=>`<select data-i="${i}" aria-label="Condition">${CONDS.map(c=>`<option value="${c[0]}"${c[0]===v?' selected':''}>${c[0]==='DMG'?'Damaged':c[1]}</option>`).join('')}</select>`;
 
-function totals(){let lo=0,hi=0,manual=0;if(sell)for(const c of sell.cards){const f=condF(c.cond);if(c.cond==='DMG'){manual+=c.qty;continue}lo+=c.lo*c.qty*f;hi+=c.hi*c.qty*f}return{lo,hi,manual}}
+const custom=()=>sell&&sell.cards.some(c=>c.cond&&c.cond!=='NM');
+const share=()=>sell&&sell.played>0&&!custom()?sell.played:0;
+function totals(){let lo=0,hi=0,manual=0;if(sell)for(const c of sell.cards){const f=condF(c.cond);if(c.cond==='DMG'){manual+=c.qty;continue}lo+=c.lo*c.qty*f;hi+=c.hi*c.qty*f}const g=1-share()*PLAY_CUT;return{lo:lo*g,hi:hi*g,manual}}
+function playedLabel(){if(custom())return'Set per card';const p=sell&&sell.played;return p==null||p===0?'All Near Mint':p<0?'Not sure':p===0.85?'Most of it played':p===0.5?'About half played':'About '+Math.round(p*100)+'% played'}
 function wantTotal(){return want.reduce((a,w)=>a+w.p*w.qty,0)}
 
 function renderSell(){
  $('noList').hidden=!!sell;$('hasList').hidden=!sell;if(!sell)return;
  $('srcName').textContent=sell.source||'your list';
+ document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.p===(sell.played??0))));
  $('sellTbl').tBodies[0].innerHTML=sell.cards.map((c,i)=>`<tr><td>${c.qty}</td><td>${esc(c.name)} <small class="hide-sm">${esc(c.set)}${c.cn?' #'+esc(c.cn):''}${c.foil?' · '+esc(c.foil):''}${c.manual?' · manual review':''}</small></td><td>${condSel(i,c.cond||'NM')}</td><td class="num">${c.cond==='DMG'?'<small>by hand</small>':range(c.lo*c.qty*condF(c.cond),c.hi*c.qty*condF(c.cond))}</td></tr>`).join('');
  const m=sell.missed||[];$('missNote').hidden=!m.length;$('missNote').textContent=m.length?`Plus ${m.reduce((a,c)=>a+c.qty,0)} card${m.length>1?'s':''} we'll price by hand: ${m.slice(0,8).map(c=>c.qty+'× '+c.name).join(', ')}${m.length>8?'…':''}`:'';
  renderTotals()}
 function renderTotals(){
  const t=totals();
- if(sell){$('cashEst').textContent=range(t.lo,t.hi)+(t.manual?' +':'');$('tradeEst').textContent=range(t.lo*TRADE_LO,t.hi*TRADE_HI)+(t.manual?' +':'')}
+ if(sell){$('cashEst').textContent=range(t.lo,t.hi)+(t.manual?' +':'');$('tradeEst').textContent=range(t.lo*TRADE_LO,t.hi*TRADE_HI)+(t.manual?' +':'');
+  const under=t.hi<MIN;$('minWarn').hidden=!under;$('minWarn').textContent=under?`Our minimum is $${MIN}. Add more cards, or describe any others under "Anything else" and we'll take a look.`:''}
  const w=wantTotal();$('wantTot').textContent=money(w);
  if(want.length){const lo=t.lo*TRADE_LO-w,hi=t.hi*TRADE_HI-w;
-  if(!sell){$('balLbl').textContent='You would pay';$('balance').textContent=money(w)}
-  else if(hi<0){$('balLbl').textContent='You would pay about';$('balance').textContent=range(-hi,-lo)}
+  if(!sell){$('balLbl').textContent='Add your own cards to trade';$('balance').textContent=money(w)}
+  else if(hi<0){$('balLbl').textContent='Your cards are short by about';$('balance').textContent=range(-hi,-lo)}
   else if(lo>0){$('balLbl').textContent='Left over for you about';$('balance').textContent=range(lo,hi)}
   else{$('balLbl').textContent='Estimated balance';$('balance').textContent='About even'}}}
 function renderWant(){
@@ -229,6 +246,7 @@ function renderWant(){
  renderTotals()}
 
 $('sellTbl').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;sell.cards[i].cond=e.target.value;save('sjd_sell',sell);renderSell()});
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(!sell)return;sell.played=+b.dataset.p;save('sjd_sell',sell);renderSell()});
 $('allCond').onchange=e=>{if(!e.target.value)return;sell.cards.forEach(c=>c.cond=e.target.value);save('sjd_sell',sell);e.target.value='';renderSell()};
 $('clearList').onclick=()=>{if(!confirmClear())return;sell=null;save('sjd_sell',null);renderSell();renderTotals()};
 function confirmClear(){const b=$('clearList');if(b.dataset.armed){return true}b.dataset.armed=1;b.textContent='Press again to remove';setTimeout(()=>{delete b.dataset.armed;b.textContent='Remove this list'},3000);return false}
@@ -238,7 +256,7 @@ $('wantTbl').addEventListener('click',e=>{const i=e.target.dataset.rm;if(i==null
 function makeRef(){const d=new Date(),y=String(d.getFullYear()).slice(2),m=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<4;i++)r+=a[Math.floor(Math.random()*a.length)];return`SJD-${y}${m}${dd}-${r}`}
 function buildText(ref,F){const t=totals(),L=[];
  L.push(`Reference: ${ref}`,`Name: ${F.name}`,`Email: ${F.email}`,`Phone: ${F.phone||'-'}`,`Location: ${F.where}`,`Wants: ${F.payout}`,`Delivery: ${F.delivery}`,'');
- if(sell){L.push(`YOUR CARDS (${sell.source||'list'}) - ${sell.cards.reduce((a,c)=>a+c.qty,0)} cards`,`Cash estimate: ${range(t.lo,t.hi)}${t.manual?' + damaged cards by hand':''}`,`Trade estimate: ${range(t.lo*TRADE_LO,t.hi*TRADE_HI)}`,'');
+ if(sell){L.push(`YOUR CARDS (${sell.source||'list'}) - ${sell.cards.reduce((a,c)=>a+c.qty,0)} cards`,`Played share: ${playedLabel()}`,`Cash estimate: ${range(t.lo,t.hi)}${t.manual?' + damaged cards by hand':''}`,`Trade estimate: ${range(t.lo*TRADE_LO,t.hi*TRADE_HI)}`,'');
   for(const c of sell.cards){const f=condF(c.cond);L.push(`${c.qty}x ${c.name} [${c.set}${c.cn?' #'+c.cn:''}]${c.foil?' '+c.foil:''} | ${c.cond||'NM'} | CK ${c.ck!=null?money(c.ck):'-'} | ${c.cond==='DMG'?'by hand':range(c.lo*c.qty*f,c.hi*c.qty*f)}${c.manual?' | '+c.g:''}`)}
   if(sell.missed&&sell.missed.length){L.push('','NOT MATCHED (price by hand):');sell.missed.forEach(c=>L.push(`${c.qty}x ${c.name} [${c.set}${c.cn?' #'+c.cn:''}]${c.foil?' '+c.foil:''}`))}
   L.push('')}else L.push('YOUR CARDS: no calculator list','');
@@ -254,6 +272,8 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();$('err').textCo
  if(!F.name||!F.email||!F.where){$('err').textContent='Please fill in your name, email, and suburb and state.';return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(F.email)){$('err').textContent='Please check your email address.';$('email').focus();return}
  if(!sell&&!F.extra&&!want.length){$('err').textContent='Add your cards from the price calculator, describe them under "Anything else", or add cards from our inventory.';return}
+ if(want.length&&!sell&&!F.extra){$('err').textContent='Inventory cards are available as trades only. Add your own cards from the price calculator, or describe them under "Anything else".';return}
+ if(sell&&totals().hi<MIN&&!F.extra){$('err').textContent=`Our minimum submission is $${MIN}. Add more cards, or describe any others under "Anything else".`;return}
  if(!$('agree').checked){$('err').textContent='Please tick the box to confirm you understand how offers work.';return}
  if(F.botcheck)return;
  const ref=makeRef();lastText=buildText(ref,F);
