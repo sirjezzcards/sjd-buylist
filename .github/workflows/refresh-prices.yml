@@ -1,0 +1,24 @@
+name: Refresh Card Kingdom prices
+
+on:
+  schedule:
+    - cron: "17 16 * * *"   # daily, about 2:47am Adelaide time
+  workflow_dispatch:         # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Card Kingdom price list
+        run: curl -sSfL --retry 3 -A "SJDCardsBuylist/1.0" -o pricelist.json https://api.cardkingdom.com/api/v2/pricelist
+      - name: Build ck-prices.json
+        run: python3 build_prices.py pricelist.json ck-prices.json
+      - name: Save the new prices
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: Refresh Card Kingdom prices
+          file_pattern: ck-prices.json
