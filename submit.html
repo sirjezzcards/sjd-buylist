@@ -26,7 +26,7 @@ a{color:inherit}
 .nav .brand{display:inline-flex;align-items:center;gap:10px}.nav .brand img{width:34px;height:34px;border-radius:50%}
 .nav a{text-decoration:none;color:#d6c6e8;padding:6px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.chip{min-height:40px;padding:0 14px;border-radius:999px;background:transparent;color:inherit;border:1px solid var(--line);font-weight:600;font-size:14px}.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#241232}
-details.adv{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:0 14px}details.adv summary{cursor:pointer;font-weight:600;min-height:46px;display:flex;align-items:center}details.adv[open]{padding-bottom:14px}
+details.adv{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:0 14px}details.adv summary{cursor:pointer;font-weight:600;min-height:46px;display:flex;align-items:center;gap:10px;list-style:none}details.adv summary::-webkit-details-marker{display:none}.chev{margin-left:auto;width:10px;height:10px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg) translateY(-3px);transition:transform .15s}details.adv[open] .chev{transform:rotate(225deg) translateY(-3px)}details.adv[open]{padding-bottom:14px}
 .warnbox{color:var(--warn);font-size:15px;margin-top:10px}.nav a:hover,.nav a[aria-current]{color:var(--gold)}
 header{background:radial-gradient(ellipse at 20% 0,#4b2470 0,#2a1640 60%,#1a0d2c 100%);color:#f6eefc}
 header h1{font-size:clamp(32px,5.5vw,48px);margin:0;color:#fff}
@@ -120,7 +120,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
    <button type="button" class="chip" data-p="0" aria-pressed="true">All Near Mint</button><button type="button" class="chip" data-p="0.1" aria-pressed="false">About 10%</button><button type="button" class="chip" data-p="0.25" aria-pressed="false">About 25%</button><button type="button" class="chip" data-p="0.5" aria-pressed="false">About half</button><button type="button" class="chip" data-p="0.85" aria-pressed="false">Most of it</button><button type="button" class="chip" data-p="-1" aria-pressed="false">Not sure</button>
   </div>
   <p class="miss" style="margin-top:4px">Played cards take 10% off that card's offer per condition step. The estimate assumes they average Lightly to Moderately Played.</p>
-  <details class="adv" id="adv"><summary>Know the condition of specific cards? (optional)</summary>
+  <details class="adv" id="adv"><summary>Set condition of cards individually <span class="chev" aria-hidden="true"></span></summary>
   <div class="bar">
    <label>Set all to <select id="allCond"><option value="">Choose…</option></select></label>
    <button type="button" class="mini ghost" id="clearList">Remove this list</button>
@@ -130,8 +130,8 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
   </details>
   <p class="miss" id="missNote" hidden></p>
   <div class="sum">
-   <div class="main"><p>Cash estimate</p><strong id="cashEst">$0.00</strong></div>
-   <div><p>Trade estimate (+10%)</p><strong id="tradeEst">$0.00</strong></div>
+   <div id="cashBox"><p>Cash estimate</p><strong id="cashEst">$0.00</strong></div>
+   <div id="tradeBox"><p>Trade estimate (+10%)</p><strong id="tradeEst">$0.00</strong></div>
   </div>
   <p class="warnbox" id="minWarn" hidden></p>
  </div>
@@ -320,6 +320,8 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();$('err').textCo
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(lastText);$('copyMsg').textContent='Copied.'}catch(e){$('copyMsg').textContent='Your browser blocked copying.'}};
 
 try{const r=new URLSearchParams(location.search).get('ref')||localStorage.getItem('sjd_ref');if(r)$('ref').value=r}catch(e){}
+function markPay(){const v=(document.querySelector('input[name=payout]:checked')||{}).value;$('cashBox').classList.toggle('main',v==='Cash'||v==='Not sure / mix');$('tradeBox').classList.toggle('main',v==='Trade'||v==='Not sure / mix')}
+document.querySelectorAll('input[name=payout]').forEach(r=>r.addEventListener('change',markPay));markPay();
 renderSell();renderWant();
 }
 </script>
