@@ -129,7 +129,7 @@ function tray(){const n=[...want.values()].reduce((a,w)=>a+w.qty,0),v=[...want.v
  $('tray').hidden=!n;
  let hasList=false;try{hasList=!!localStorage.getItem('sjd_sell')}catch(e){}
  $('trayGo').innerHTML=hasList?'Back to submission &rarr;':'Request trade &rarr;';
- $('trayNote').textContent=hasList?'':'Your picks are saved. Add your own cards next';$('trayN').textContent=n;$('trayS').textContent=n===1?'':'s';$('trayV').textContent=money(v)}
+ $('trayNote').textContent=hasList?'Your submission is kept while you browse':'Your picks are saved. Add your own cards next';$('trayN').textContent=n;$('trayS').textContent=n===1?'':'s';$('trayV').textContent=money(v)}
 function toggle(k){const c=all.find(x=>x.k===k);if(!c)return;
  if(want.has(k))want.delete(k);else want.set(k,{k,n:c.n,s:c.s,sn:c.sn,cn:c.cn,t:c.t,f:c.f,c:c.c,l:c.l,p:c.p,max:all.filter(x=>x.k===k).reduce((a,x)=>a+x.q,0),qty:1});
  lsSet([...want.values()]);tray()}
