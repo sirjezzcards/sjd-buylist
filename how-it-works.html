@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How selling and trading works | SJD Cards</title>
+<meta name="description" content="How to sell or trade your Magic: The Gathering cards with SJD Cards: pricing, condition, posting, payment and trade value.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f0fa,#140c22);--panel:light-dark(#fff,#1f1433);--ink:light-dark(#1d1430,#efe9fa);--mute:light-dark(#62577a,#b3a6cc);--line:light-dark(#ddd3ec,#3a2b55);--deep:#2b1748;--gold:#e0b44c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1}
+a{color:inherit}
+.wrap{max-width:900px;margin:0 auto}
+.band{padding:clamp(28px,4.5vw,56px) max(5vw,16px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* nav */
+.nav{background:#1a0d2c;color:#e9dcff;font-size:15px}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px);max-width:none}
+.nav .brand{font-family:Cinzel,serif;font-weight:700;font-size:18px;text-decoration:none;color:#fff;margin-right:auto}
+.nav a{text-decoration:none;color:#d6c6e8;padding:6px 0}.nav a:hover,.nav a[aria-current]{color:var(--gold)}
+
+header{background:radial-gradient(ellipse at 20% 0,#4b2470 0,#2a1640 60%,#1a0d2c 100%);color:#f6eefc}
+header h1{font-size:clamp(34px,6vw,54px);margin:0;color:#fff}
+header p{color:#d6c6e8;max-width:60ch;margin:12px 0 0;font-size:clamp(16px,2vw,18px)}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
+.path{background:#ffffff10;border:1px solid #ffffff2a;border-radius:16px;padding:20px 22px}
+.path h2{margin:0 0 6px;font-size:24px;color:#fff}.path p{margin:0;color:#d6c6e8;font-size:15px}
+.path .tag{display:inline-block;margin-top:12px;background:var(--gold);color:#2a1640;font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px}
+.path.alt .tag{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
+
+h2.sec{font-size:clamp(26px,3.8vw,34px);margin:0 0 8px}
+.lead{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps li::before{content:counter(s);font-family:Cinzel,serif;font-weight:700;font-size:22px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:var(--gold)}
+.steps h3{font-family:Inter,sans-serif;font-size:17px;margin:2px 0 4px}.steps p{margin:0;color:var(--mute);font-size:15px}
+
+table.cond{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+.cond th,.cond td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.cond th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);background:light-dark(#f8f4fd,#25183a)}
+.cond tr:last-child td{border-bottom:0}
+.cond td:first-child{font-weight:600;white-space:nowrap}
+.cond td.pay{font-family:Cinzel,serif;font-weight:700;font-size:18px;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:600px){.cond thead{display:none}.cond tr{display:grid;grid-template-columns:1fr auto;padding:10px 0;border-bottom:1px solid var(--line)}.cond td{border:0;padding:4px 14px}.cond td:nth-child(3){grid-column:1/-1}}
+
+.pack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.pack div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.pack h3{font-family:Inter,sans-serif;font-size:16px;margin:0 0 6px}.pack p,.pack ul{margin:0;color:var(--mute);font-size:15px}.pack ul{padding-left:18px}
+
+.faq h3{font-size:20px;margin:30px 0 10px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.faq summary{cursor:pointer;font-weight:600;min-height:50px;display:flex;align-items:center;padding:10px 18px;list-style:none;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--gold);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p,.faq details ul{margin:0;padding:0 18px 14px;color:var(--mute)}
+.faq details ul{padding-left:38px}
+
+.cta{background:var(--deep);color:#f3ecff;text-align:center}
+.cta h2{color:#fff;margin:0 0 8px;font-size:clamp(26px,4vw,36px)}.cta p{color:#cbbbe6;margin:0 0 20px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--gold);color:#241232}
+.btn.ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
+footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="wrap">
+<a class="brand" href="/">SJD Cards</a>
+<a href="buylist.html">Price my cards</a>
+<a href="inventory/">Inventory</a>
+<a href="how-it-works.html" aria-current="page">How it works</a>
+<a href="submit.html">Submit</a>
+</div></nav>
+
+<header class="band"><div class="wrap">
+<h1>Sell or trade your cards</h1>
+<p>Get an instant estimate from our price calculator, submit your list for review, and we'll confirm your offer before you send anything.</p>
+<div class="paths">
+ <div class="path"><h2>Sell for cash</h2><p>Paid by bank transfer or PayID once we've checked your cards.</p><span class="tag">Calculator price</span></div>
+ <div class="path alt"><h2>Trade for our cards</h2><p>Swap your cards for singles from our inventory and get more for them.</p><span class="tag">10–20% extra value</span></div>
+</div>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2 class="sec" id="steps">How it works</h2>
+<p class="lead">Six steps from list to payment. Please don't post anything until we've replied to your submission.</p>
+<ol class="steps">
+ <li><div><h3>Price your cards</h3><p>Upload a ManaBox CSV or paste a Moxfield list into the <a href="buylist.html">price calculator</a>. It shows an offer range based on Card Kingdom prices, assuming Near Mint condition.</p></div></li>
+ <li><div><h3>Submit for review</h3><p>Press <b>Submit for review</b> under your offer. Choose cash or trade, set the condition of any cards that aren't Near Mint, and add any cards from our <a href="inventory/">inventory</a> you'd like in a trade. You'll get a reference number.</p></div></li>
+ <li><div><h3>We confirm your offer</h3><p>We check your list and reply by email, usually within 2 business days, with your confirmed offer and where to send your cards. Cards marked for manual review (high value, promos, Reserved List) are priced here.</p></div></li>
+ <li><div><h3>Send or bring your cards</h3><p>Post your cards within 7 days of our reply, packed as described below, or arrange a time to hand them over in person. Include your reference number.</p></div></li>
+ <li><div><h3>We check your cards</h3><p>We match every card to your list and check its condition, usually within 5 business days of receiving them. If anything differs from your list, we'll email you an updated offer before going ahead.</p></div></li>
+ <li><div><h3>Get paid or get your cards</h3><p>Once you accept the final offer, cash is paid by bank transfer or PayID within 2 business days. For trades, we send or hand over your new cards.</p></div></li>
+</ol>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2 class="sec" id="condition">Condition guide</h2>
+<p class="lead">The calculator assumes every card is Near Mint. Each step down in condition takes 10% off that card's offer (not off the Card Kingdom price). Look at the back as well as the front, and check foils under a bright light.</p>
+<table class="cond">
+<thead><tr><th>Condition</th><th>Offer for that card</th><th>What it looks like</th></tr></thead>
+<tbody>
+<tr><td>NM / VG<br><small>Near Mint / Very Good</small></td><td class="pay">Full offer</td><td>Looks unplayed or close to it. At most a tiny white speck on an edge or corner. No scratches, scuffs, bends or clouding.</td></tr>
+<tr><td>SP / LP<br><small>Slightly / Lightly Played</small></td><td class="pay">Offer less 10%</td><td>Light wear you notice on a closer look: a little edge or corner whitening, a few light scratches or scuffs. No creases.</td></tr>
+<tr><td>MP<br><small>Moderately Played</small></td><td class="pay">Offer less 20%</td><td>Wear you can see straight away: border and corner whitening, scuffing, light clouding on foils, or a minor bend. Still fine to play in a sleeve.</td></tr>
+<tr><td>HP<br><small>Heavily Played</small></td><td class="pay">Offer less 30%</td><td>Lots of wear: heavy whitening, deep scratches, creases, or a bend. Still recognisable and playable in a sleeve.</td></tr>
+<tr><td>Damaged</td><td class="pay">Case by case</td><td>Tears, water damage, writing, heavy creases or bends, peeling foil, or ink damage. We'll make an offer after seeing it, or return it.</td></tr>
+</tbody>
+</table>
+<p class="note">Example: if the calculator offers $10.00 for a card in Near Mint, the same card in Moderately Played gets $8.00. Not sure about a card? Choose the lower grade. If we think a card is in better condition than you said, we'll pay the higher amount.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2 class="sec" id="posting">Packing and posting</h2>
+<p class="lead">You pay postage and the cards are your responsibility until they reach us, so pack well and use tracked post for anything valuable.</p>
+<div class="pack">
+ <div><h3>Sort and sleeve</h3><ul><li>Put cards in the same order as your submission</li><li>Penny sleeves for anything over $5</li><li>Toploaders for cards over $20</li></ul></div>
+ <div><h3>Pack firmly</h3><ul><li>Team bag or tape stacks so they can't slide</li><li>A card box or rigid mailer, never a plain envelope for bigger lots</li><li>No binders or loose cards</li></ul></div>
+ <div><h3>Label it</h3><ul><li>Put a note inside with your name and reference number</li><li>Use the address from our confirmation email</li><li>Only send cards on your submission</li></ul></div>
+ <div><h3>Choose your postage</h3><ul><li>Australia Post tracked for offers over $50</li><li>Keep your tracking number until you're paid</li><li>Big collections: talk to us first</li></ul></div>
+</div>
+</div></section>
+
+<section class="band faq" style="padding-top:0"><div class="wrap">
+<h2 class="sec" id="faq">Frequently asked questions</h2>
+
+<h3>Pricing and offers</h3>
+<details><summary>How is my offer worked out?</summary><p>We start from Card Kingdom's current retail price for each card and pay a share of it that depends on the card's value: higher-value cards get a bigger share. Lower-value cards under $1 are bought at a flat bulk rate. Prices update every night.</p></details>
+<details><summary>Why is my offer a range?</summary><p>The range covers things we can only judge once we see the cards: demand, how many we already have, and small condition differences. Your confirmed offer will normally land inside the range for Near Mint cards.</p></details>
+<details><summary>Is the calculator price guaranteed?</summary><p>No. It's an instant estimate. Your offer is confirmed by email after we review your submission, and finalised once we've checked the cards themselves.</p></details>
+<details><summary>Some cards say "manual review". What does that mean?</summary><p>Cards worth $99 or more, promos over $25, Reserved List cards and the original dual lands are priced by hand. We'll include them in your confirmed offer.</p></details>
+<details><summary>Some of my cards couldn't be priced. What happens to them?</summary><p>Cards the calculator couldn't match are still sent through with your submission. We'll price them by hand, or tell you if we can't use them.</p></details>
+<details><summary>How long is my offer valid for?</summary><p>Prices are held for 7 days from our confirmation email. If your cards are posted after that, we may re-check prices against the current market.</p></details>
+<details><summary>Is there a minimum?</summary><p>There's no minimum, but for small lots under about $10 it's usually easier to trade or sell in person than to pay for postage.</p></details>
+<details><summary>Can I negotiate?</summary><p>Our prices follow the market, so we don't usually haggle on individual cards. For large or high-value collections, get in touch and we'll talk.</p></details>
+
+<h3>Condition</h3>
+<details><summary>What condition do my cards need to be in?</summary><p>We buy all conditions. Near Mint gets the full offer for that card. Each step down takes 10% off that card's offer: Lightly Played is the offer less 10%, Moderately Played less 20%, and Heavily Played less 30%. Damaged cards are case by case. See the condition guide above.</p></details>
+<details><summary>What if you grade my cards differently?</summary><p>We'll email you a revised offer showing what changed. You can accept it, or ask for those cards back. You pay return postage for cards you ask back.</p></details>
+<details><summary>How do I tell what condition my card is?</summary><p>Look at the front and back under a bright light, and tilt foils to spot scratches and clouding. Check the edges and corners for white wear. If in doubt, pick the lower grade.</p></details>
+
+<h3>Sending your cards</h3>
+<details><summary>Where do I send my cards?</summary><p>The postal address is in your confirmation email. Please wait for that email before posting anything.</p></details>
+<details><summary>Can I bring my cards in person?</summary><p>Yes. Choose "In person" on the submission form and we'll arrange a time and place by email. We check the cards together, and you can be paid or swap cards on the spot.</p></details>
+<details><summary>Who pays for postage?</summary><p>You do. Cards are your responsibility until they reach us, so we recommend Australia Post tracked postage, and insurance for high-value lots.</p></details>
+<details><summary>Should I take my cards out of sleeves?</summary><p>No need. Penny sleeves are fine and help protect them. Toploaders are best for cards over $20. Please don't send binders or deck boxes.</p></details>
+<details><summary>What if I send cards that weren't on my list?</summary><p>We'll contact you. We can make an offer on them, or return them at your cost.</p></details>
+<details><summary>How long does checking take?</summary><p>Usually within 5 business days of your cards arriving. Big collections can take longer, and we'll tell you if so.</p></details>
+
+<h3>Payment</h3>
+<details><summary>How and when do I get paid?</summary><p>By bank transfer or PayID, within 2 business days of you accepting the final offer. We never pay before receiving and checking the cards.</p></details>
+<details><summary>Can I be paid in cash?</summary><p>For in-person handovers, cash may be possible. Mention it in your notes and we'll confirm.</p></details>
+<details><summary>Can I take part cash, part trade?</summary><p>Yes. Choose "Not sure / mix" on the form and tell us in the notes how you'd like to split it.</p></details>
+
+<h3>Trading</h3>
+<details><summary>How does trading work?</summary><p>Your cards are worth 10–20% more when you take our cards instead of cash. Add the cards you want from our <a href="inventory/">inventory</a> using "Add to trade", then submit them together with your list. We'll confirm the trade, including any difference to pay either way.</p></details>
+<details><summary>How are your inventory cards valued in a trade?</summary><p>At the price shown on the inventory page. Your cards are valued at the calculator price plus the trade bonus.</p></details>
+<details><summary>Can I buy cards from your inventory without trading?</summary><p>The inventory is mainly for trades, but you can ask. Add the cards to a trade request with no cards of your own and tell us in the notes.</p></details>
+<details><summary>What if a card I want is gone?</summary><p>Stock changes often. If a card is no longer available, we'll let you know and you can choose a replacement or take the value in cash.</p></details>
+<details><summary>How do I get my trade cards?</summary><p>In person, or we post them to you. The return postage will be confirmed in your offer.</p></details>
+
+<h3>Other questions</h3>
+<details><summary>Do you buy non-English cards?</summary><p>Yes, case by case. Most are priced like the English version unless the language changes the value. Mark them in your notes.</p></details>
+<details><summary>Do you buy signed, altered or misprinted cards?</summary><p>We'll look at them by hand. Signatures and alters usually reduce the value unless they're by the original artist, so they're often priced as played.</p></details>
+<details><summary>Do you buy graded (slabbed) cards?</summary><p>Sometimes. Send us the details in your notes and we'll make an offer separately.</p></details>
+<details><summary>Do you buy bulk and sealed product?</summary><p>Bulk is welcome: rares and mythics under $1 are 25c each, and commons and uncommons are 1.5c each. For sealed product, get in touch first.</p></details>
+<details><summary>What about fakes and proxies?</summary><p>We check every card. Counterfeits and proxies aren't accepted and will be returned at your cost.</p></details>
+<details><summary>How do I export my collection from ManaBox?</summary><p>In ManaBox, open the binder or list you want to sell and use its export option to save a CSV file. Then upload that file to the price calculator. From Moxfield, export your deck or collection as plain text and paste it in.</p></details>
+<details><summary>Can I cancel?</summary><p>Yes, any time before you post your cards. After that, we'll return them, and you pay the return postage.</p></details>
+<details><summary>What do you do with my details?</summary><p>We only use them to handle your submission and pay you. We never share them.</p></details>
+</div></section>
+
+<section class="band cta"><div class="wrap">
+<h2>Ready to see what your cards are worth?</h2>
+<p>It takes about a minute with a ManaBox or Moxfield export.</p>
+<div class="btns"><a class="btn" href="buylist.html">Price my cards</a><a class="btn ghost" href="inventory/">Browse inventory</a></div>
+</div></section>
+<footer>SJD Cards · Magic: The Gathering singles</footer>
+</body>
+</html>

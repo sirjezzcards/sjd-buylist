@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Submit your cards | SJD Cards</title>
+<meta name="description" content="Submit your Magic: The Gathering cards to SJD Cards for a confirmed cash or trade offer.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f0fa,#140c22);--panel:light-dark(#fff,#1f1433);--ink:light-dark(#1d1430,#efe9fa);--mute:light-dark(#62577a,#b3a6cc);--line:light-dark(#ddd3ec,#3a2b55);--deep:#2b1748;--gold:#e0b44c;--warn:light-dark(#a8461c,#ff9a6b);--ok:light-dark(#1f7a4d,#7fe3b0);--field:light-dark(#faf8fd,#170e27)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cinzel,Georgia,serif;line-height:1.1}
+a{color:inherit}
+.wrap{max-width:900px;margin:0 auto}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nav{background:#1a0d2c;color:#e9dcff;font-size:15px}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px);max-width:none}
+.nav .brand{font-family:Cinzel,serif;font-weight:700;font-size:18px;text-decoration:none;color:#fff;margin-right:auto}
+.nav a{text-decoration:none;color:#d6c6e8;padding:6px 0}.nav a:hover,.nav a[aria-current]{color:var(--gold)}
+header{background:radial-gradient(ellipse at 20% 0,#4b2470 0,#2a1640 60%,#1a0d2c 100%);color:#f6eefc}
+header h1{font-size:clamp(32px,5.5vw,48px);margin:0;color:#fff}
+header p{color:#d6c6e8;max-width:62ch;margin:10px 0 0}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);margin-bottom:18px}
+.card h2{font-size:22px;margin:0 0 4px;display:flex;align-items:center;gap:12px}
+.card h2 .n{font-size:16px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:var(--gold);flex:none}
+.hint{color:var(--mute);font-size:15px;margin:0 0 16px}
+label.f{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+label.f small{font-weight:400;color:var(--mute)}
+input[type=text],input[type=email],input[type=tel],textarea,select{font:inherit;font-size:16px;color:inherit;width:100%;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--field)}
+textarea{min-height:110px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px 16px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.opt{position:relative;display:block;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px 14px 46px;cursor:pointer;background:var(--field)}
+.opt input{position:absolute;left:16px;top:17px;width:20px;height:20px;accent-color:var(--gold)}
+.opt b{display:block}.opt span{font-size:14px;color:var(--mute)}
+.opt:has(input:checked){border-color:var(--gold);background:light-dark(#fdf8ec,#2a1d38)}
+button,.btn{font:inherit;font-weight:600;min-height:46px;padding:0 20px;border-radius:10px;border:1px solid var(--gold);background:var(--gold);color:#241232;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.ghost,.btn.ghost{background:transparent;color:inherit;border-color:var(--line)}
+button.mini{min-height:36px;padding:0 12px;font-size:14px}
+button:disabled{opacity:.5;cursor:default}
+
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);text-align:left;padding:8px 8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.num,.tbl th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl select{min-height:38px;padding:4px 8px;width:auto}
+.tbl small{color:var(--mute)}
+.scroll{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.scroll .tbl th{position:sticky;top:0;background:var(--panel)}
+@media(max-width:620px){.tbl .hide-sm{display:none}}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+.bar label{font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.bar select{width:auto;min-height:38px;padding:4px 8px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:16px}
+.sum div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sum div.main{border-color:var(--gold);background:light-dark(#fdf8ec,#2a1d38)}
+.sum p{margin:0;font-size:13px;color:var(--mute)}.sum strong{font-family:Cinzel,serif;font-size:22px;display:block;margin-top:2px}
+.empty{color:var(--mute);font-size:15px;margin:0}
+.miss{margin-top:14px;font-size:14px;color:var(--mute)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--gold);flex:none}
+.err{color:var(--warn);font-size:15px;margin-top:10px}
+.ok{color:var(--ok)}
+.done{text-align:center}
+.done .ref{font-family:Cinzel,serif;font-size:clamp(30px,6vw,44px);margin:10px 0;color:var(--gold)}
+.done ol{text-align:left;max-width:520px;margin:18px auto;color:var(--mute)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.hp{position:absolute;left:-9999px}
+footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="wrap">
+<a class="brand" href="/">SJD Cards</a>
+<a href="buylist.html">Price my cards</a>
+<a href="inventory/">Inventory</a>
+<a href="how-it-works.html">How it works</a>
+<a href="submit.html" aria-current="page">Submit</a>
+</div></nav>
+
+<header class="band"><div class="wrap">
+<h1>Submit your cards</h1>
+<p>Send us your list for a confirmed offer. Nothing is final until we've checked your cards, and please don't post anything until we've replied. <a href="how-it-works.html" style="color:var(--gold)">How it works</a></p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<form id="form" novalidate>
+
+<section class="card">
+ <h2><span class="n">1</span>What would you like?</h2>
+ <p class="hint">Trading for cards from our inventory gets you 10–20% more than cash.</p>
+ <div class="opts">
+  <label class="opt"><input type="radio" name="payout" value="Cash" checked><b>Cash</b><span>Bank transfer or PayID after we check your cards</span></label>
+  <label class="opt"><input type="radio" name="payout" value="Trade"><b>Trade</b><span>Cards from our inventory, 10–20% extra value</span></label>
+  <label class="opt"><input type="radio" name="payout" value="Not sure / mix"><b>Not sure / mix</b><span>Show me both, or part cash, part trade</span></label>
+ </div>
+</section>
+
+<section class="card">
+ <h2><span class="n">2</span>Your cards</h2>
+ <div id="noList">
+  <p class="hint">No list from the price calculator yet. <a href="buylist.html">Price your cards first</a> for the quickest offer, or paste or describe your cards below.</p>
+ </div>
+ <div id="hasList" hidden>
+  <p class="hint">From <b id="srcName"></b>. The estimate assumes Near Mint, so set the condition of any cards that aren't. Each step down takes 10% off that card's offer.</p>
+  <div class="bar">
+   <label>Set all to <select id="allCond"><option value="">Choose…</option></select></label>
+   <button type="button" class="mini ghost" id="clearList">Remove this list</button>
+  </div>
+  <div class="scroll"><table class="tbl" id="sellTbl"><thead><tr><th>Qty</th><th>Card</th><th>Condition</th><th class="num">Estimate</th></tr></thead><tbody></tbody></table></div>
+  <p class="miss" id="missNote" hidden></p>
+  <div class="sum">
+   <div class="main"><p>Cash estimate</p><strong id="cashEst">$0.00</strong></div>
+   <div><p>Trade estimate (+10–20%)</p><strong id="tradeEst">$0.00</strong></div>
+  </div>
+ </div>
+ <div style="margin-top:16px">
+  <label class="f" for="extra">Anything else? <small>Cards not in your list, a description of a collection, non-English, signed or graded cards</small></label>
+  <textarea id="extra" name="extra" placeholder="e.g. a box of about 2,000 commons and uncommons, plus 3 Japanese foils"></textarea>
+ </div>
+</section>
+
+<section class="card">
+ <h2><span class="n">3</span>Cards you want from us</h2>
+ <div id="noWant"><p class="empty">None added. Browse the <a href="inventory/">inventory</a> and press "Add to trade" on any card you'd like.</p></div>
+ <div id="hasWant" hidden>
+  <div class="scroll"><table class="tbl" id="wantTbl"><thead><tr><th>Qty</th><th>Card</th><th class="num">Price</th><th></th></tr></thead><tbody></tbody></table></div>
+  <div class="sum">
+   <div><p>Cards you want</p><strong id="wantTot">$0.00</strong></div>
+   <div class="main"><p id="balLbl">Estimated balance</p><strong id="balance">$0.00</strong></div>
+  </div>
+  <p class="miss">Inventory cards are valued at the listed price. Stock can change, so we'll confirm availability in our reply.</p>
+ </div>
+</section>
+
+<section class="card">
+ <h2><span class="n">4</span>Getting the cards to us</h2>
+ <div class="opts">
+  <label class="opt"><input type="radio" name="delivery" value="Post" checked><b>Post</b><span>You post your cards after we confirm. You pay postage, and tracked is recommended.</span></label>
+  <label class="opt"><input type="radio" name="delivery" value="In person"><b>In person</b><span>We'll arrange a time and place by email</span></label>
+ </div>
+</section>
+
+<section class="card">
+ <h2><span class="n">5</span>Your details</h2>
+ <div class="grid2">
+  <div><label class="f" for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
+  <div><label class="f" for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+  <div><label class="f" for="phone">Phone <small>(optional)</small></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
+  <div><label class="f" for="where">Suburb and state</label><input type="text" id="where" name="where" autocomplete="address-level2" placeholder="e.g. Glenelg, SA" required></div>
+ </div>
+ <div style="margin-top:14px"><label class="f" for="notes">Notes <small>(optional)</small></label><textarea id="notes" name="notes" placeholder="Anything we should know, how you'd like to split cash and trade, best times to meet"></textarea></div>
+ <p class="hint" style="margin:12px 0 0">We'll ask for your bank details by email only once you've accepted a cash offer. Please don't put them here.</p>
+</section>
+
+<section class="card">
+ <label class="check"><input type="checkbox" id="agree" required><span>I understand this is an estimate based on Near Mint prices, the final offer is confirmed after my cards are checked, and I'll wait for SJD Cards to reply before posting anything.</span></label>
+ <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+ <div class="actions" style="margin-top:16px"><button type="submit" id="sendBtn">Submit for review</button><span id="sending" class="empty"></span></div>
+ <div class="err" id="err" role="alert"></div>
+ <div id="fallback" hidden class="actions"><button type="button" class="ghost" id="copyBtn">Copy my submission</button><span class="empty" id="copyMsg"></span></div>
+</section>
+</form>
+
+<section class="card done" id="done" hidden>
+ <h2 style="justify-content:center">Thanks, we've got it</h2>
+ <p class="hint" style="margin:0">Your reference number is</p>
+ <div class="ref" id="refOut"></div>
+ <ol>
+  <li>We'll check your list and email you, usually within 2 business days.</li>
+  <li>Our email confirms your offer and tells you where to send your cards, or arranges a meet-up.</li>
+  <li>Please don't post anything until then, and include your reference number when you do.</li>
+ </ol>
+ <div class="actions" style="justify-content:center"><a class="btn" href="how-it-works.html">Read how it works</a><a class="btn ghost" href="/">Back to home</a></div>
+</section>
+</div></main>
+<footer>SJD Cards · Magic: The Gathering singles</footer>
+
+<script>
+{
+/* SETTINGS: paste the Web3Forms access key between the quotes. */
+const WEB3FORMS_KEY='11866368-400d-4652-ae7d-91ee3a34c6a1';
+const CONDS=[['NM','NM / VG',1],['LP','SP / LP',.9],['MP','MP',.8],['HP','HP',.7],['DMG','Damaged (case by case)',0]];
+const TRADE_LO=1.10,TRADE_HI=1.20;
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>'$'+(Math.round(v*100)/100).toFixed(2);
+const range=(a,b)=>Math.abs(a-b)<0.005?money(a):money(a)+' – '+money(b);
+const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const save=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const condF=k=>(CONDS.find(c=>c[0]===k)||CONDS[0])[2];
+const condL=k=>(CONDS.find(c=>c[0]===k)||CONDS[0])[1];
+
+let sell=load('sjd_sell'),want=load('sjd_want')||[];
+const p=new URLSearchParams(location.search);
+if(p.get('mode')==='trade')document.querySelector('input[name=payout][value=Trade]').checked=true;
+else if(want.length&&!sell)document.querySelector('input[name=payout][value=Trade]').checked=true;
+
+$('allCond').insertAdjacentHTML('beforeend',CONDS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join(''));
+const condSel=(i,v)=>`<select data-i="${i}" aria-label="Condition">${CONDS.map(c=>`<option value="${c[0]}"${c[0]===v?' selected':''}>${c[0]==='DMG'?'Damaged':c[1]}</option>`).join('')}</select>`;
+
+function totals(){let lo=0,hi=0,manual=0;if(sell)for(const c of sell.cards){const f=condF(c.cond);if(c.cond==='DMG'){manual+=c.qty;continue}lo+=c.lo*c.qty*f;hi+=c.hi*c.qty*f}return{lo,hi,manual}}
+function wantTotal(){return want.reduce((a,w)=>a+w.p*w.qty,0)}
+
+function renderSell(){
+ $('noList').hidden=!!sell;$('hasList').hidden=!sell;if(!sell)return;
+ $('srcName').textContent=sell.source||'your list';
+ $('sellTbl').tBodies[0].innerHTML=sell.cards.map((c,i)=>`<tr><td>${c.qty}</td><td>${esc(c.name)} <small class="hide-sm">${esc(c.set)}${c.cn?' #'+esc(c.cn):''}${c.foil?' · '+esc(c.foil):''}${c.manual?' · manual review':''}</small></td><td>${condSel(i,c.cond||'NM')}</td><td class="num">${c.cond==='DMG'?'<small>by hand</small>':range(c.lo*c.qty*condF(c.cond),c.hi*c.qty*condF(c.cond))}</td></tr>`).join('');
+ const m=sell.missed||[];$('missNote').hidden=!m.length;$('missNote').textContent=m.length?`Plus ${m.reduce((a,c)=>a+c.qty,0)} card${m.length>1?'s':''} we'll price by hand: ${m.slice(0,8).map(c=>c.qty+'× '+c.name).join(', ')}${m.length>8?'…':''}`:'';
+ renderTotals()}
+function renderTotals(){
+ const t=totals();
+ if(sell){$('cashEst').textContent=range(t.lo,t.hi)+(t.manual?' +':'');$('tradeEst').textContent=range(t.lo*TRADE_LO,t.hi*TRADE_HI)+(t.manual?' +':'')}
+ const w=wantTotal();$('wantTot').textContent=money(w);
+ if(want.length){const lo=t.lo*TRADE_LO-w,hi=t.hi*TRADE_HI-w;
+  if(!sell){$('balLbl').textContent='You would pay';$('balance').textContent=money(w)}
+  else if(hi<0){$('balLbl').textContent='You would pay about';$('balance').textContent=range(-hi,-lo)}
+  else if(lo>0){$('balLbl').textContent='Left over for you about';$('balance').textContent=range(lo,hi)}
+  else{$('balLbl').textContent='Estimated balance';$('balance').textContent='About even'}}}
+function renderWant(){
+ $('noWant').hidden=!!want.length;$('hasWant').hidden=!want.length;
+ $('wantTbl').tBodies[0].innerHTML=want.map((w,i)=>`<tr><td><select data-w="${i}" aria-label="Quantity">${Array.from({length:Math.max(1,w.max||1)},(_,n)=>`<option${n+1===w.qty?' selected':''}>${n+1}</option>`).join('')}</select></td><td>${esc(w.n)} <small class="hide-sm">${esc(w.sn||w.s)} #${esc(w.cn)}${w.f?' · foil':''}${w.t&&w.t!=='Regular'?' · '+esc(w.t):''} · ${esc(w.c)}</small></td><td class="num">${money(w.p*w.qty)}</td><td><button type="button" class="mini ghost" data-rm="${i}" aria-label="Remove ${esc(w.n)}">Remove</button></td></tr>`).join('');
+ renderTotals()}
+
+$('sellTbl').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;sell.cards[i].cond=e.target.value;save('sjd_sell',sell);renderSell()});
+$('allCond').onchange=e=>{if(!e.target.value)return;sell.cards.forEach(c=>c.cond=e.target.value);save('sjd_sell',sell);e.target.value='';renderSell()};
+$('clearList').onclick=()=>{if(!confirmClear())return;sell=null;save('sjd_sell',null);renderSell();renderTotals()};
+function confirmClear(){const b=$('clearList');if(b.dataset.armed){return true}b.dataset.armed=1;b.textContent='Press again to remove';setTimeout(()=>{delete b.dataset.armed;b.textContent='Remove this list'},3000);return false}
+$('wantTbl').addEventListener('change',e=>{const i=e.target.dataset.w;if(i==null)return;want[i].qty=+e.target.value;save('sjd_want',want);renderWant()});
+$('wantTbl').addEventListener('click',e=>{const i=e.target.dataset.rm;if(i==null)return;want.splice(+i,1);save('sjd_want',want);renderWant()});
+
+function makeRef(){const d=new Date(),y=String(d.getFullYear()).slice(2),m=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<4;i++)r+=a[Math.floor(Math.random()*a.length)];return`SJD-${y}${m}${dd}-${r}`}
+function buildText(ref,F){const t=totals(),L=[];
+ L.push(`Reference: ${ref}`,`Name: ${F.name}`,`Email: ${F.email}`,`Phone: ${F.phone||'-'}`,`Location: ${F.where}`,`Wants: ${F.payout}`,`Delivery: ${F.delivery}`,'');
+ if(sell){L.push(`YOUR CARDS (${sell.source||'list'}) - ${sell.cards.reduce((a,c)=>a+c.qty,0)} cards`,`Cash estimate: ${range(t.lo,t.hi)}${t.manual?' + damaged cards by hand':''}`,`Trade estimate: ${range(t.lo*TRADE_LO,t.hi*TRADE_HI)}`,'');
+  for(const c of sell.cards){const f=condF(c.cond);L.push(`${c.qty}x ${c.name} [${c.set}${c.cn?' #'+c.cn:''}]${c.foil?' '+c.foil:''} | ${c.cond||'NM'} | CK ${c.ck!=null?money(c.ck):'-'} | ${c.cond==='DMG'?'by hand':range(c.lo*c.qty*f,c.hi*c.qty*f)}${c.manual?' | '+c.g:''}`)}
+  if(sell.missed&&sell.missed.length){L.push('','NOT MATCHED (price by hand):');sell.missed.forEach(c=>L.push(`${c.qty}x ${c.name} [${c.set}${c.cn?' #'+c.cn:''}]${c.foil?' '+c.foil:''}`))}
+  L.push('')}else L.push('YOUR CARDS: no calculator list','');
+ if(F.extra)L.push('ANYTHING ELSE:',F.extra,'');
+ if(want.length){L.push(`CARDS WANTED FROM INVENTORY - ${money(wantTotal())}`);want.forEach(w=>L.push(`${w.qty}x ${w.n} [${w.s} #${w.cn}]${w.f?' foil':''}${w.t&&w.t!=='Regular'?' '+w.t:''} | ${w.c} | ${money(w.p)} each`));L.push('')}
+ if(F.notes)L.push('NOTES:',F.notes);
+ return L.join('\n')}
+
+let lastText='';
+$('form').addEventListener('submit',async e=>{e.preventDefault();$('err').textContent='';
+ const F=Object.fromEntries(new FormData($('form')).entries());
+ for(const k of ['name','email','phone','where','notes','extra'])F[k]=(F[k]||'').trim();
+ if(!F.name||!F.email||!F.where){$('err').textContent='Please fill in your name, email, and suburb and state.';return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(F.email)){$('err').textContent='Please check your email address.';$('email').focus();return}
+ if(!sell&&!F.extra&&!want.length){$('err').textContent='Add your cards from the price calculator, describe them under "Anything else", or add cards from our inventory.';return}
+ if(!$('agree').checked){$('err').textContent='Please tick the box to confirm you understand how offers work.';return}
+ if(F.botcheck)return;
+ const ref=makeRef();lastText=buildText(ref,F);
+ if(!WEB3FORMS_KEY){$('err').textContent='Online submissions aren\'t switched on yet. Copy your submission below and message us instead.';$('fallback').hidden=false;return}
+ $('sendBtn').disabled=true;$('sending').textContent='Sending…';
+ try{const t=totals();
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:`Card submission ${ref}: ${F.payout}, ${sell?range(t.lo,t.hi):'no list'}${want.length?', wants '+want.length+' cards':''}`,from_name:'SJD Cards website',name:F.name,email:F.email,replyto:F.email,message:lastText,botcheck:''})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw new Error(j.message||'send failed');
+  save('sjd_sell',null);save('sjd_want',null);
+  $('form').hidden=true;$('done').hidden=false;$('refOut').textContent=ref;window.scrollTo(0,0)}
+ catch(err){$('err').textContent='Sorry, that didn\'t send. Please try again, or copy your submission and message us.';$('fallback').hidden=false}
+ finally{$('sendBtn').disabled=false;$('sending').textContent=''}});
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(lastText);$('copyMsg').textContent='Copied.'}catch(e){$('copyMsg').textContent='Your browser blocked copying.'}};
+
+renderSell();renderWant();
+}
+</script>
+</body>
+</html>

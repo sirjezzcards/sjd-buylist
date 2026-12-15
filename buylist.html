@@ -31,10 +31,22 @@ header p{margin:10px 0 0;color:#cbbbe6;max-width:60ch}
 .drop.on{border-color:var(--gold);background:#4a2b78}.drop input{position:absolute;opacity:0;width:1px;height:1px}
 .stat{font-size:14px;color:#cbbbe6;margin-top:10px}.stat.ok{color:#7fe3b0}.stat.bad{color:#ffab85}
 </style>
+<style>
+.nav{background:#1a0d2c;color:#e9dcff;font-size:15px}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px);max-width:none}
+.nav .brand{font-family:Cinzel,serif;font-weight:700;font-size:18px;text-decoration:none;color:#fff;margin-right:auto}
+.nav a{text-decoration:none;color:#d6c6e8;padding:6px 0}.nav a:hover,.nav a[aria-current]{color:var(--gold)}
+</style>
+<nav class="nav" aria-label="Main"><div class="wrap">
+<a class="brand" href="/">SJD Cards</a>
+<a href="buylist.html" aria-current="page">Price my cards</a>
+<a href="inventory/">Inventory</a>
+<a href="how-it-works.html">How it works</a>
+<a href="submit.html">Submit</a>
+</div></nav>
 <header class="band"><div class="wrap">
-<a href="/" style="display:inline-block;margin-bottom:10px;color:#d6c6e8;font-size:14px;text-decoration:none">&larr; SJD Cards home</a>
 <h1>Sell your cards to SJD Cards</h1>
-<p>Upload a ManaBox CSV or paste a Moxfield list to get an instant offer range.</p>
+<p>Upload a ManaBox CSV or paste a Moxfield list to get an instant offer range. Prices assume Near Mint, and trading for our cards gets you 10–20% more. <a href="how-it-works.html" style="color:var(--gold)">How it works</a></p>
 <label class="drop" id="drop"><input type="file" id="csvFile" accept=".csv,text/csv">Upload ManaBox CSV<small>Tap to choose a file, or drag it here</small></label>
 <div class="or">or paste a Moxfield list</div>
 <div class="paste"><label for="txt" class="lbl" style="color:#cbbbe6;display:block;margin-bottom:6px">Moxfield plain text export</label>
@@ -63,6 +75,9 @@ header p{margin:10px 0 0;color:#cbbbe6;max-width:60ch}
 .bar small{color:var(--mute)}
 @media(max-width:480px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar>span:nth-child(2){grid-column:1/-1;grid-row:2}}
 .empty{color:var(--mute);font-size:15px}
+.tradeline{font-size:16px;margin:0 0 10px;padding:8px 12px;border-radius:10px;background:light-dark(#fdf8ec,#2a1d38);border:1px solid var(--gold);display:inline-block}.tradeline b{font-family:Cinzel,Georgia,serif;font-size:19px}
+.condnote{font-size:14px;color:var(--mute);margin-top:10px}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
 .upd{font-size:13px;color:var(--mute);margin-top:14px}
 .miss{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}.miss ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:15px}.miss li{display:flex;gap:10px;align-items:baseline}.miss li b{min-width:2.5em;text-align:right;font-variant-numeric:tabular-nums}.miss li small{color:var(--mute)}.miss p.empty{margin:4px 0 0;font-size:14px}
@@ -71,6 +86,7 @@ header p{margin:10px 0 0;color:#cbbbe6;max-width:60ch}
  <div class="ticket">
   <p class="lbl">Your total offer</p>
   <div class="hero" id="total">$0.00</div>
+  <div class="tradeline" id="tradeLine" hidden></div>
   <div class="facts" id="facts"><span>Upload a CSV to see your offer.</span></div>
   <div class="tots">
    <div class="tot"><p class="lbl">Priced cards ($5 and up)</p><div class="big" id="dTotal">$0.00</div><div class="sub" id="dSub">&nbsp;</div></div>
@@ -79,7 +95,8 @@ header p{margin:10px 0 0;color:#cbbbe6;max-width:60ch}
   <div class="warnline" id="warn"></div>
   <div class="split"><p class="lbl">Where the money is</p>
    <div class="bars" id="bars"><div class="empty">Your breakdown shows here.</div></div></div>
-  <div class="acts"><button id="copyBtn">Copy my offer</button><span class="empty" id="actMsg"></span></div>
+  <div class="acts"><button id="submitBtn">Submit for review</button><button id="copyBtn" class="ghost">Copy my offer</button><span class="empty" id="actMsg"></span></div>
+  <p class="condnote">Offer assumes Near Mint. Played cards get less: 10% off that card's offer for Lightly Played, 20% for Moderately Played, 30% for Heavily Played. You can set conditions when you submit. <a href="how-it-works.html#condition">Condition guide</a></p>
   <div class="miss" id="miss" hidden><p class="lbl">Cards we'll price by hand</p><p class="empty">These couldn't be matched automatically and aren't included in the offer above.</p><ul id="missList"></ul></div>
   <div class="upd" id="upd"></div>
  </div>
@@ -97,13 +114,13 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
 </style>
 <section class="band faq" style="padding-top:0"><div class="wrap">
  <h2>Frequently asked questions</h2>
- <!-- FAQ: edit each question and answer below. Copy a <details> block to add another. -->
- <details><summary>How is my offer worked out?</summary><p>Add your answer here.</p></details>
- <details><summary>How do I export my collection from ManaBox?</summary><p>Add your answer here.</p></details>
- <details><summary>What condition do my cards need to be in?</summary><p>Add your answer here.</p></details>
- <details><summary>How do I send my cards?</summary><p>Add your answer here.</p></details>
- <details><summary>How and when do I get paid?</summary><p>Add your answer here.</p></details>
- <details><summary>Why is my offer a range?</summary><p>Add your answer here.</p></details>
+ <details><summary>How is my offer worked out?</summary><p>We start from Card Kingdom's current retail price for each card and pay a share of it that depends on the card's value, with higher-value cards getting a bigger share. Cards under $1 are bought at a flat bulk rate. Prices update every night.</p></details>
+ <details><summary>What happens when I press Submit for review?</summary><p>Your list goes to a short form where you choose cash or trade, set the condition of any cards that aren't Near Mint, and add your details. We reply by email, usually within 2 business days, with your confirmed offer. Please don't post anything until then.</p></details>
+ <details><summary>What condition do my cards need to be in?</summary><p>Any condition. Near Mint gets the full offer, and each step down takes 10% off that card's offer: Lightly Played less 10%, Moderately Played less 20%, Heavily Played less 30%. Damaged cards are case by case.</p></details>
+ <details><summary>How and when do I get paid?</summary><p>By bank transfer or PayID within 2 business days of accepting your final offer, after we've received and checked your cards.</p></details>
+ <details><summary>Can I trade instead?</summary><p>Yes. Your cards are worth 10–20% more as trade for singles from our <a href="inventory/">inventory</a>. Add the cards you want with "Add to trade" and submit them with your list.</p></details>
+ <details><summary>Why is my offer a range?</summary><p>The range covers demand, our current stock and small condition differences we can only judge in hand. Your confirmed offer will normally land inside it for Near Mint cards.</p></details>
+ <p style="margin-top:14px"><a href="how-it-works.html" style="font-weight:600">Read the full guide and FAQ &rarr;</a></p>
 </div></section>
 <footer>SJD Cards</footer>
 
@@ -171,6 +188,7 @@ function render(){if(!cards.length){return}
  if(!idx){$('warn').textContent='Prices are still loading…';return}
  const R=last=calc();
  $('total').textContent=range(R.lo,R.hi);
+ $('tradeLine').hidden=!(R.hi>0);$('tradeLine').innerHTML=`Trade value: <b>${range(R.lo*1.1,R.hi*1.2)}</b> in our cards`;
  $('dTotal').textContent=range(R.D.lo,R.D.hi);$('bTotal').textContent=range(R.B.lo,R.B.hi);
  $('dSub').innerHTML=R.D.q?`<b>${pct(R)}</b> of ${money(R.ck)} Card Kingdom value · ${R.D.q.toLocaleString()} card${R.D.q>1?'s':''}`:'No cards $5 and up.';
  $('bSub').textContent=R.B.q?`${R.B.q.toLocaleString()} card${R.B.q>1?'s':''}`:'No lower valued cards.';
@@ -184,6 +202,13 @@ async function loadCSV(file){try{const list=readManabox(await file.text());if(!l
 const D=$('drop');$('csvFile').onchange=e=>{e.target.files[0]&&loadCSV(e.target.files[0]);e.target.value=''};
 D.addEventListener('dragover',e=>{e.preventDefault();D.classList.add('on')});D.addEventListener('dragleave',()=>D.classList.remove('on'));
 D.addEventListener('drop',e=>{e.preventDefault();D.classList.remove('on');e.dataTransfer.files[0]&&loadCSV(e.dataTransfer.files[0])});
+$('submitBtn').onclick=()=>{if(!last||!cards.length){$('actMsg').textContent='Upload a CSV or paste a list first.';return}
+ const MAN=new Set(GROUPS.slice(0,4)),out=[],missed=[];
+ for(const c of cards){const p=c.src==='text'?c.ck:lookup(c,idx),r=priceCard(p,c,S);const base={qty:c.qty,name:c.name,set:c.set||c.code||'',cn:c.cn||'',foil:c.foilType||''};
+  if(!r){missed.push(base);continue}out.push({...base,ck:p,lo:r.lo,hi:r.hi,g:r.g,manual:MAN.has(r.g),cond:'NM'})}
+ out.sort((a,b)=>b.hi-a.hi);
+ try{localStorage.setItem('sjd_sell',JSON.stringify({source:fileName,at:new Date().toISOString(),cards:out,missed}))}catch(e){$('actMsg').textContent='Your browser blocked saving the list. Try another browser.';return}
+ location.href='submit.html'};
 $('copyBtn').onclick=async()=>{if(!last){$('actMsg').textContent='Upload a CSV first.';return}
  const L=[`SJD Cards offer: ${range(last.lo,last.hi)}`,`${fileName} · ${last.q} cards`,'',`Priced cards ($5+): ${range(last.D.lo,last.D.hi)}${last.ck?` (${pct(last)} of ${money(last.ck)} Card Kingdom value)`:''}`,`Lower valued cards (under $5): ${range(last.B.lo,last.B.hi)}`,''];GROUPS.filter(g=>last.by[g]).forEach(g=>L.push(`${g} (×${last.by[g].q}): ${range(last.by[g].lo,last.by[g].hi)}`));if(last.missed.length){L.push('','To be priced by hand:');last.missed.forEach(c=>L.push(`${c.qty}x ${c.name} (${c.set}${c.cn?' #'+c.cn:''})${c.foilType?' '+c.foilType:''}`))}
  try{await navigator.clipboard.writeText(L.join('\n'));$('actMsg').textContent='Copied.'}catch(e){$('actMsg').textContent='Copy was blocked by your browser.'}};
