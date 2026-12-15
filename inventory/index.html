@@ -28,10 +28,29 @@ header p{margin:8px 0 0;color:#d6c6e8;max-width:60ch}
 .stats b{display:block;font-family:Cinzel,serif;font-size:28px;color:var(--gold);line-height:1.1}
 .stats span{font-size:14px;color:#cdbbe0}
 </style>
+<style>
+.nav{background:#1a0d2c;color:#e9dcff;font-size:15px}
+.nav .navw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+.nav .brand{font-family:Cinzel,serif;font-weight:700;font-size:18px;text-decoration:none;color:#fff;margin-right:auto}
+.nav a{text-decoration:none;color:#d6c6e8;padding:6px 0}.nav a:hover,.nav a[aria-current]{color:var(--gold)}
+.add{margin-top:8px;min-height:36px;width:100%;border-radius:8px;border:1px solid var(--line);background:var(--bg);font:600 13px Inter,sans-serif;cursor:pointer;color:inherit}
+.add[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1640}
+.tray{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;background:#2a1640;color:#fff;border:1px solid var(--gold);border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 8px 30px #0006;max-width:calc(100% - 24px)}
+.tray b{font-family:Cinzel,serif}
+.tray a{background:var(--gold);color:#2a1640;font-weight:600;text-decoration:none;border-radius:999px;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center}
+.tray button{background:none;border:0;color:#cdbbe0;font:14px Inter,sans-serif;cursor:pointer;min-height:44px;padding:0 6px}
+main{padding-bottom:100px}
+</style>
+<nav class="nav" aria-label="Main"><div class="navw">
+<a class="brand" href="/">SJD Cards</a>
+<a href="../buylist.html">Price my cards</a>
+<a href="./" aria-current="page">Inventory</a>
+<a href="../how-it-works.html">How it works</a>
+<a href="../submit.html">Submit</a>
+</div></nav>
 <header><div class="wrap">
-<a href="/" style="display:inline-block;margin-bottom:10px;color:#d6c6e8;font-size:14px;text-decoration:none">&larr; SJD Cards home</a>
 <h1>SJD Cards inventory</h1>
-<p>Magic: The Gathering singles in stock. Search, filter and browse every card.</p>
+<p>Magic: The Gathering singles in stock. Press "Add to trade" on cards you want, then send them with your own cards for a trade. Trading gets you 10–20% more for your cards. <a href="../how-it-works.html" style="color:var(--gold)">How it works</a></p>
 <div class="stats"><div><b id="stCards">…</b><span>cards in stock</span></div><div><b id="stSets">…</b><span>sets</span></div><div><b id="stFoil">…</b><span>foils</span></div></div>
 </div></header>
 
@@ -85,12 +104,21 @@ main{padding:20px 16px 40px}
 <div class="pager"><button id="prev">Previous</button><span id="pg"></span><button id="next">Next</button></div>
 </div></main>
 
+<div class="tray" id="tray" hidden role="region" aria-label="Trade request"><span><b id="trayN">0</b> card<span id="trayS">s</span> for trade · <b id="trayV">$0.00</b></span><button id="trayClr" type="button">Clear</button><a href="../submit.html?mode=trade">Request trade &rarr;</a></div>
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const COLORS=[['W','#f8f1d8','White'],['U','#3d7fd1','Blue'],['B','#2b2230','Black'],['R','#d8322a','Red'],['G','#2f8a4c','Green'],['C','#b9b0a4','Colourless']];
 const PER=96;let all=[],rows={},view=[],page=0;
+const lsGet=()=>{try{return JSON.parse(localStorage.getItem('sjd_want')||'[]')}catch(e){return[]}};
+const lsSet=v=>{try{v.length?localStorage.setItem('sjd_want',JSON.stringify(v)):localStorage.removeItem('sjd_want')}catch(e){}};
+let wl=lsGet();const want=new Map(wl.map(w=>[w.k,w]));
+function tray(){const n=[...want.values()].reduce((a,w)=>a+w.qty,0),v=[...want.values()].reduce((a,w)=>a+w.p*w.qty,0);
+ $('tray').hidden=!n;$('trayN').textContent=n;$('trayS').textContent=n===1?'':'s';$('trayV').textContent=money(v)}
+function toggle(k){const c=all.find(x=>x.k===k);if(!c)return;
+ if(want.has(k))want.delete(k);else want.set(k,{k,n:c.n,s:c.s,sn:c.sn,cn:c.cn,t:c.t,f:c.f,c:c.c,l:c.l,p:c.p,max:all.filter(x=>x.k===k).reduce((a,x)=>a+x.q,0),qty:1});
+ lsSet([...want.values()]);tray()}
 const st={q:'',set:'',cond:'',sort:'pd',foil:false,col:new Set()};
 $('colors').innerHTML=COLORS.map(([k,c,n])=>`<button data-c="${k}" aria-pressed="false" aria-label="${n}" title="${n}"><span class="pip" style="background:${c}"></span></button>`).join('');
 const money=p=>'$'+p.toFixed(2);
@@ -114,12 +142,15 @@ function render(){
 <h2>${esc(c.n)}</h2>
 <div class="meta">${esc(c.sn||c.s)} · #${esc(c.cn)}${c.t&&c.t!=='Regular'?' · '+esc(c.t):''}<br>${esc(c.c)}${c.l!=='English'?' · '+esc(c.l):''}</div>
 <div class="foot"><span class="price">${money(c.p)}</span><span class="qty">${c.q} in stock</span></div>
+<button class="add" type="button" data-k="${esc(c.k)}" aria-pressed="${want.has(c.k)}">${want.has(c.k)?'In trade ✓':'Add to trade'}</button>
 </article>`).join(''):'<p class="empty">No cards match. Try clearing a filter.</p>';
   $('count').textContent=`${view.length.toLocaleString()} listings`;
   $('pg').textContent=`Page ${page+1} of ${pages}`;
   $('prev').disabled=page===0;$('next').disabled=page>=pages-1;
 }
 const go=d=>{page+=d;render();$('grid').scrollIntoView({block:'start'})};
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;toggle(b.dataset.k);const on=want.has(b.dataset.k);b.setAttribute('aria-pressed',on);b.textContent=on?'In trade ✓':'Add to trade'});
+$('trayClr').onclick=()=>{want.clear();lsSet([]);tray();render()};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 $('q').oninput=e=>{st.q=e.target.value;apply()};
 for(const k of ['set','cond','sort'])$(k).onchange=e=>{st[k]=e.target.value;apply()};
@@ -128,7 +159,8 @@ $('colors').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=
 $('reset').onclick=()=>{Object.assign(st,{q:'',set:'',cond:'',sort:'pd',foil:false});st.col.clear();$('q').value='';for(const k of ['set','cond'])$(k).value='';$('sort').value='pd';
   document.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'));apply()};
 fetch('cards.json').then(r=>r.json()).then(d=>{
-  all=d.cards;
+  all=d.cards;all.forEach(c=>c.k=[c.n,c.s,c.cn,c.t,c.f?1:0,c.c,c.l].join('|'));
+  {const ks=new Set(all.map(c=>c.k));for(const k of [...want.keys()])if(!ks.has(k))want.delete(k);lsSet([...want.values()]);tray()}
   for(const c of all)if(c.i)rows[c.i[0]]=Math.max(rows[c.i[0]]||0,c.i[2]+1);
   const sets=new Map();for(const c of all)sets.set(c.s,c.sn||c.s);
   $('set').insertAdjacentHTML('beforeend',[...sets].sort((a,b)=>a[1].localeCompare(b[1])).map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join(''));
