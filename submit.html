@@ -164,7 +164,19 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
   <div><label class="f" for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
   <div><label class="f" for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
   <div><label class="f" for="phone">Phone <small>(optional)</small></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
-  <div><label class="f" for="where">Suburb and state</label><input type="text" id="where" name="where" autocomplete="address-level2" placeholder="e.g. Glenelg, SA" required></div>
+  <div><label class="f" for="where">Suburb or town</label><input type="text" id="where" name="where" autocomplete="address-level2" placeholder="e.g. Glenelg" required></div>
+  <div><label class="f" for="state">State or territory</label><select id="state" name="state" autocomplete="address-level1" required>
+   <option value="">Choose…</option>
+   <option value="SA">South Australia</option>
+   <option value="ACT">Australian Capital Territory</option>
+   <option value="NSW">New South Wales</option>
+   <option value="NT">Northern Territory</option>
+   <option value="QLD">Queensland</option>
+   <option value="TAS">Tasmania</option>
+   <option value="VIC">Victoria</option>
+   <option value="WA">Western Australia</option>
+   <option value="New Zealand">New Zealand</option>
+  </select></div>
  </div>
  <div style="margin-top:14px"><label class="f" for="notes">Notes <small>(optional)</small></label><textarea id="notes" name="notes" placeholder="Anything we should know, how you'd like to split cash and trade, best times to meet"></textarea></div>
  <p class="hint" style="margin:12px 0 0">We'll ask for your bank details by email only once you've accepted a cash offer. Please don't put them here.</p>
@@ -255,7 +267,7 @@ $('wantTbl').addEventListener('click',e=>{const i=e.target.dataset.rm;if(i==null
 
 function makeRef(){const d=new Date(),y=String(d.getFullYear()).slice(2),m=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<4;i++)r+=a[Math.floor(Math.random()*a.length)];return`SJD-${y}${m}${dd}-${r}`}
 function buildText(ref,F){const t=totals(),L=[];
- L.push(`Reference: ${ref}`,`Name: ${F.name}`,`Email: ${F.email}`,`Phone: ${F.phone||'-'}`,`Location: ${F.where}`,`Wants: ${F.payout}`,`Delivery: ${F.delivery}`,'');
+ L.push(`Reference: ${ref}`,`Name: ${F.name}`,`Email: ${F.email}`,`Phone: ${F.phone||'-'}`,`Location: ${F.where}, ${F.state}`,`Wants: ${F.payout}`,`Delivery: ${F.delivery}`,'');
  if(sell){L.push(`YOUR CARDS (${sell.source||'list'}) - ${sell.cards.reduce((a,c)=>a+c.qty,0)} cards`,`Played share: ${playedLabel()}`,`Cash estimate: ${range(t.lo,t.hi)}${t.manual?' + damaged cards by hand':''}`,`Trade estimate: ${range(t.lo*TRADE_LO,t.hi*TRADE_HI)}`,'');
   for(const c of sell.cards){const f=condF(c.cond);L.push(`${c.qty}x ${c.name} [${c.set}${c.cn?' #'+c.cn:''}]${c.foil?' '+c.foil:''} | ${c.cond||'NM'} | CK ${c.ck!=null?money(c.ck):'-'} | ${c.cond==='DMG'?'by hand':range(c.lo*c.qty*f,c.hi*c.qty*f)}${c.manual?' | '+c.g:''}`)}
   if(sell.missed&&sell.missed.length){L.push('','NOT MATCHED (price by hand):');sell.missed.forEach(c=>L.push(`${c.qty}x ${c.name} [${c.set}${c.cn?' #'+c.cn:''}]${c.foil?' '+c.foil:''}`))}
@@ -268,8 +280,8 @@ function buildText(ref,F){const t=totals(),L=[];
 let lastText='';
 $('form').addEventListener('submit',async e=>{e.preventDefault();$('err').textContent='';
  const F=Object.fromEntries(new FormData($('form')).entries());
- for(const k of ['name','email','phone','where','notes','extra'])F[k]=(F[k]||'').trim();
- if(!F.name||!F.email||!F.where){$('err').textContent='Please fill in your name, email, and suburb and state.';return}
+ for(const k of ['name','email','phone','where','state','notes','extra'])F[k]=(F[k]||'').trim();
+ if(!F.name||!F.email||!F.where||!F.state){$('err').textContent='Please fill in your name, email, suburb, and state or territory.';return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(F.email)){$('err').textContent='Please check your email address.';$('email').focus();return}
  if(!sell&&!F.extra&&!want.length){$('err').textContent='Add your cards from the price calculator, describe them under "Anything else", or add cards from our inventory.';return}
  if(want.length&&!sell&&!F.extra){$('err').textContent='Inventory cards are available as trades only. Add your own cards from the price calculator, or describe them under "Anything else".';return}
