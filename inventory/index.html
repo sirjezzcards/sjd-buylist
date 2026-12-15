@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SJD Cards inventory</title>
+<meta name="claude:search" content="A browsable catalogue of Magic: The Gathering single cards in stock, shown as a grid of card pictures with set, condition, quantity and price. Visitors search by name, filter by set, colour, foil and condition, and sort by name or price. Dark purple card-shop look, like a binder or storefront catalogue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3eef9,#170f22);--panel:light-dark(#ffffff,#22172f);--ink:light-dark(#1d1428,#f1eaf8);--mute:light-dark(#6b5c7c,#b3a3c6);--line:light-dark(#ddd0ec,#3a2b4d);--deep:#2a1640;--gold:#e8b53e;--red:#d8322a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:radial-gradient(ellipse at 20% 0,#4b2470 0,#2a1640 55%,#160b22 100%);color:#f6eefc;padding:36px 16px 28px}
+.wrap{max-width:1240px;margin:0 auto}
+header h1{font-size:clamp(32px,6vw,52px);color:#fff}
+header p{margin:8px 0 0;color:#d6c6e8;max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:18px}
+.stats b{display:block;font-family:Cinzel,serif;font-size:28px;color:var(--gold);line-height:1.1}
+.stats span{font-size:14px;color:#cdbbe0}
+</style>
+<header><div class="wrap">
+<a href="/" style="display:inline-block;margin-bottom:10px;color:#d6c6e8;font-size:14px;text-decoration:none">&larr; SJD Cards home</a>
+<h1>SJD Cards inventory</h1>
+<p>Magic: The Gathering singles in stock. Search, filter and browse every card.</p>
+<div class="stats"><div><b id="stCards">…</b><span>cards in stock</span></div><div><b id="stSets">…</b><span>sets</span></div><div><b id="stFoil">…</b><span>foils</span></div></div>
+</div></header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:12px 16px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl input,.ctl select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px}
+.ctl input[type=search]{flex:1 1 220px}
+.ctl select{flex:0 1 auto;max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:22px;background:var(--bg);padding:0 12px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.chips .pip{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;border:1px solid #0004}
+.count{font-size:14px;color:var(--mute);margin-top:8px}
+@media(max-width:600px){.bar{position:static}}
+</style>
+<div class="bar"><div class="wrap">
+<div class="ctl">
+<input type="search" id="q" placeholder="Search card name or type" aria-label="Search cards">
+<select id="set" aria-label="Set"><option value="">All sets</option></select>
+<select id="cond" aria-label="Condition"><option value="">Any condition</option><option>NM</option><option>SP/LP</option><option>MP</option><option>HP</option></select>
+<select id="sort" aria-label="Sort"><option value="pd">Price high–low</option><option value="n">Name A–Z</option><option value="pa">Price low–high</option><option value="s">Set</option></select>
+</div>
+<div class="ctl" style="margin-top:8px">
+<div class="chips" id="colors"></div>
+<div class="chips"><button id="foil" aria-pressed="false">Foil only</button><button id="reset">Clear</button></div>
+</div>
+<div class="count" id="count"></div>
+</div></div>
+
+<style>
+main{padding:20px 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column}
+.pic{position:relative;aspect-ratio:146/204;border-radius:8px;background-color:#2a1640;background-repeat:no-repeat;overflow:hidden}
+.foil .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,#fff0 30%,#ffffff40 45%,#9ef3ff30 55%,#fff0 70%);mix-blend-mode:screen}
+.badge{position:absolute;top:4px;right:4px;z-index:1;background:var(--gold);color:#2a1640;font:700 10px/1 Inter,sans-serif;padding:4px 6px;border-radius:4px}
+.badge.rl{left:4px;right:auto;background:var(--red);color:#fff}
+.card h2{font:600 13px/1.25 Inter,sans-serif;margin:8px 0 2px}
+.meta{font-size:12px;color:var(--mute);line-height:1.35}
+.foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:8px}
+.price{font-family:Cinzel,serif;font-weight:700;font-size:16px}
+.qty{font-size:12px;color:var(--mute)}
+.pager{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:24px}
+.pager button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.pager button:disabled{opacity:.4;cursor:default}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+</style>
+<main><div class="wrap">
+<div class="grid" id="grid"><p class="empty" id="loading">Loading cards…</p></div>
+<div class="pager"><button id="prev">Previous</button><span id="pg"></span><button id="next">Next</button></div>
+</div></main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const COLORS=[['W','#f8f1d8','White'],['U','#3d7fd1','Blue'],['B','#2b2230','Black'],['R','#d8322a','Red'],['G','#2f8a4c','Green'],['C','#b9b0a4','Colourless']];
+const PER=96;let all=[],rows={},view=[],page=0;
+const st={q:'',set:'',cond:'',sort:'pd',foil:false,col:new Set()};
+$('colors').innerHTML=COLORS.map(([k,c,n])=>`<button data-c="${k}" aria-pressed="false" aria-label="${n}" title="${n}"><span class="pip" style="background:${c}"></span></button>`).join('');
+const money=p=>'$'+p.toFixed(2);
+function pic(c){
+  if(!c.i)return '';
+  const [s,x,y]=c.i,r=rows[s];
+  return `background-image:url(s${s}.jpg);background-size:1000% ${r*100}%;background-position:${x/9*100}% ${r>1?y/(r-1)*100:0}%`;
+}
+function apply(){
+  const q=st.q.toLowerCase();
+  view=all.filter(c=>(!q||c.n.toLowerCase().includes(q)||c.ty.toLowerCase().includes(q))&&(!st.set||c.s===st.set)&&(!st.cond||c.c===st.cond)&&(!st.foil||c.f)&&
+    (!st.col.size||[...st.col].some(k=>k==='C'?!c.ci:c.ci.includes(k))));
+  const by={n:(a,b)=>a.n.localeCompare(b.n),pd:(a,b)=>b.p-a.p,pa:(a,b)=>a.p-b.p,s:(a,b)=>a.sn.localeCompare(b.sn)||(parseInt(a.cn)||0)-(parseInt(b.cn)||0)}[st.sort];
+  view.sort(by);page=0;render();
+}
+function render(){
+  const pages=Math.max(1,Math.ceil(view.length/PER));
+  const items=view.slice(page*PER,page*PER+PER);
+  $('grid').innerHTML=items.length?items.map(c=>`<article class="card${c.f?' foil':''}">
+<div class="pic" style="${pic(c)}" role="img" aria-label="${esc(c.n)}">${c.f?'<span class="badge">FOIL</span>':''}${c.rl?'<span class="badge rl">RESERVED</span>':''}</div>
+<h2>${esc(c.n)}</h2>
+<div class="meta">${esc(c.sn||c.s)} · #${esc(c.cn)}${c.t&&c.t!=='Regular'?' · '+esc(c.t):''}<br>${esc(c.c)}${c.l!=='English'?' · '+esc(c.l):''}</div>
+<div class="foot"><span class="price">${money(c.p)}</span><span class="qty">${c.q} in stock</span></div>
+</article>`).join(''):'<p class="empty">No cards match. Try clearing a filter.</p>';
+  $('count').textContent=`${view.length.toLocaleString()} listings`;
+  $('pg').textContent=`Page ${page+1} of ${pages}`;
+  $('prev').disabled=page===0;$('next').disabled=page>=pages-1;
+}
+const go=d=>{page+=d;render();$('grid').scrollIntoView({block:'start'})};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('q').oninput=e=>{st.q=e.target.value;apply()};
+for(const k of ['set','cond','sort'])$(k).onchange=e=>{st[k]=e.target.value;apply()};
+$('foil').onclick=e=>{st.foil=!st.foil;e.currentTarget.setAttribute('aria-pressed',st.foil);apply()};
+$('colors').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.c;st.col.has(k)?st.col.delete(k):st.col.add(k);b.setAttribute('aria-pressed',st.col.has(k));apply()};
+$('reset').onclick=()=>{Object.assign(st,{q:'',set:'',cond:'',sort:'pd',foil:false});st.col.clear();$('q').value='';for(const k of ['set','cond'])$(k).value='';$('sort').value='pd';
+  document.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'));apply()};
+fetch('cards.json').then(r=>r.json()).then(d=>{
+  all=d.cards;
+  for(const c of all)if(c.i)rows[c.i[0]]=Math.max(rows[c.i[0]]||0,c.i[2]+1);
+  const sets=new Map();for(const c of all)sets.set(c.s,c.sn||c.s);
+  $('set').insertAdjacentHTML('beforeend',[...sets].sort((a,b)=>a[1].localeCompare(b[1])).map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join(''));
+  $('stCards').textContent=all.reduce((a,c)=>a+c.q,0).toLocaleString();
+  $('stSets').textContent=sets.size.toLocaleString();
+  $('stFoil').textContent=all.filter(c=>c.f).reduce((a,c)=>a+c.q,0).toLocaleString();
+  apply();
+}).catch(()=>{$('grid').innerHTML='<p class="empty">Couldn’t load the card list.</p>'});
+}
+</script>
+</body>
+</html>
