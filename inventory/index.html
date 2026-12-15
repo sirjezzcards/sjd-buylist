@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){var t="dark";try{t=localStorage.getItem("sjd_theme")||"dark"}catch(e){}document.documentElement.dataset.theme=t})()</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -12,13 +13,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3eef9,#170f22);--panel:light-dark(#ffffff,#22172f);--ink:light-dark(#1d1428,#f1eaf8);--mute:light-dark(#6b5c7c,#b3a3c6);--line:light-dark(#ddd0ec,#3a2b4d);--deep:#2a1640;--gold:#e8b53e;--red:#d8322a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
 button,select,input{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:1px solid #ffffff38;background:transparent;color:#e9dcff;cursor:pointer;display:grid;place-items:center;box-shadow:none}button.themebtn:hover{border-color:#e8b53e;color:#e8b53e;background:transparent}button.themebtn svg{width:18px;height:18px}:root[data-theme=dark] .ico-moon,:root[data-theme=light] .ico-sun{display:none}
 </style>
 <script>try{const r=new URLSearchParams(location.search).get('ref');if(r)localStorage.setItem('sjd_ref',r.trim().slice(0,40))}catch(e){}</script>
 </head>
@@ -57,7 +60,9 @@ main{padding-bottom:100px}
 <a href="./" aria-current="page">Inventory</a>
 <a href="../how-it-works.html">How it works</a>
 <a href="../submit.html">Submit</a>
+<button class="themebtn" type="button" id="themeBtn" title="Switch light / dark"><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
 </div></nav>
+<script>(function(){var b=document.getElementById("themeBtn"),r=document.documentElement;function lab(){b.setAttribute("aria-label",r.dataset.theme==="dark"?"Switch to light mode":"Switch to dark mode")}lab();b.onclick=function(){r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("sjd_theme",r.dataset.theme)}catch(e){}lab()}})()</script>
 <header><div class="wrap">
 <h1>SJD Cards inventory</h1>
 <p>Magic: The Gathering singles available for trade. Press "Add to trade" on cards you want (or use "Copy list" to share them as a want list), then submit them with your own cards. Trading gets you 10% more for your cards. Cards can't be bought outright through this site. <a href="../how-it-works.html" style="color:var(--gold)">How it works</a></p>
