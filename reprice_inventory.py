@@ -3,12 +3,23 @@ Regular cards (incl. foil, borderless, surge etc): CK x 1.15.
 Special cards (Secret Lair, Reserved List, Retro Artifacts schematics,
 Kaladesh Inventions, Amonkhet Invocations, Expeditions, Special Guests,
 serialized): CK x 1.25. Played cards take 10% off per condition step
-(SP/LP -10%, MP -20%, HP -30%, Damaged -40%). Cards with no CK price keep their current price."""
-import json, sys
+(SP/LP -10%, MP -20%, HP -30%, Damaged -40%). Prices are rounded to a whole
+dollar or 50c: under $10 up to the next 50c; $10+ down, unless within 10c
+of the next step up. Minimum $1.00.
+Cards with no CK price keep their current price."""
+import json, math, sys
 
 REGULAR, SPECIAL = 1.15, 1.25
 COND = {"NM": 1.0, "SP/LP": 0.9, "LP": 0.9, "SP": 0.9, "MP": 0.8, "HP": 0.7, "DMG": 0.6, "Damaged": 0.6}
 SPECIAL_SETS = {"sld", "slp", "slc", "slu", "slx", "mps", "mp2", "exp", "zne", "spg"}
+
+def nice(v):
+    if v < 10:                             # under $10: round up to the next 50c
+        return max(1.0, math.ceil(v * 2 - 1e-9) / 2)
+    steps = int(v * 2 + 1e-9)              # $10+: whole 50c steps below the price
+    if (steps + 1) / 2 - v <= 0.10:        # close to the next step: round up
+        steps += 1
+    return max(1.0, steps / 2)
 
 def is_special(c):
     s, cn = c.get("s", "").lower(), str(c.get("cn", ""))
@@ -38,7 +49,7 @@ for c in inv["cards"]:
                 price = sf[k]
                 break
     if price:
-        c["p"] = round(price * (SPECIAL if is_special(c) else REGULAR) * COND.get(c.get("c", "NM"), 1.0), 2)
+        c["p"] = nice(price * (SPECIAL if is_special(c) else REGULAR) * COND.get(c.get("c", "NM"), 1.0))
         c["sp"] = is_special(c)
         done += 1
     else:
