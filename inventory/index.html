@@ -41,14 +41,14 @@ header p{margin:8px 0 0;color:#d6c6e8;max-width:60ch}
 .updated{margin:10px 0 0;font-size:14px;color:#cdbbe0}.nav a:hover,.nav a[aria-current]{color:var(--gold)}
 .add{margin-top:8px;min-height:36px;width:100%;border-radius:8px;border:1px solid var(--line);background:var(--bg);font:600 13px Inter,sans-serif;cursor:pointer;color:inherit}
 .add[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1640}
-.tray{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;background:#2a1640;color:#fff;border:1px solid var(--gold);border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 8px 30px #0006;max-width:calc(100% - 24px)}
+.tray{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;background:#2a1640;color:#fff;border:1px solid var(--gold);border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 8px 30px #0006;max-width:calc(100% - 24px);width:max-content}
 .tray[hidden]{display:none!important}
 .tray>span{white-space:nowrap}
-@media(max-width:600px){.tray{left:8px;right:8px;bottom:8px;transform:none;max-width:none;border-radius:16px;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;padding:8px 10px}.tray>span{flex:1 0 100%;font-size:14px;text-align:center}.tray button{padding:0 6px;min-height:40px}.tray a{white-space:nowrap;padding:8px 16px;min-height:40px;margin-left:auto}}
+@media(max-width:600px){.tray{left:8px;right:8px;bottom:8px;transform:none;max-width:none;border-radius:16px;width:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}.tray>span{grid-column:1/-1;font-size:15px;text-align:center}.tray button{min-height:40px;width:100%}.tray a{grid-column:1/-1;justify-content:center;min-height:44px}.tray small{grid-column:1/-1;margin:0}}
 .tray b{font-family:Cinzel,serif}
 .tray small{flex:1 0 100%;text-align:center;font-size:12px;color:#cdbbe0;margin-top:-2px}.tray small:empty{display:none}
 .tray a{background:var(--gold);color:#2a1640;font-weight:600;text-decoration:none;border-radius:999px;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center}
-.tray button{background:none;border:0;color:#cdbbe0;font:14px Inter,sans-serif;cursor:pointer;min-height:44px;padding:0 6px}
+.tray button{background:none;border:1px solid #5a4378;border-radius:999px;color:#e6dcf2;font:500 14px Inter,sans-serif;cursor:pointer;min-height:40px;padding:0 16px}.tray button:hover{border-color:var(--gold);color:#fff}
 main{padding-bottom:100px}
 </style>
 <nav class="nav" aria-label="Main"><div class="navw">
@@ -129,7 +129,7 @@ function tray(){const n=[...want.values()].reduce((a,w)=>a+w.qty,0),v=[...want.v
  $('tray').hidden=!n;
  let hasList=false;try{hasList=!!localStorage.getItem('sjd_sell')}catch(e){}
  $('trayGo').innerHTML=hasList?'Back to submission &rarr;':'Request trade &rarr;';
- $('trayNote').textContent=hasList?'Your list and picks are saved':'Your picks are saved. Add your own cards next';$('trayN').textContent=n;$('trayS').textContent=n===1?'':'s';$('trayV').textContent=money(v)}
+ $('trayNote').textContent=hasList?'':'Your picks are saved. Add your own cards next';$('trayN').textContent=n;$('trayS').textContent=n===1?'':'s';$('trayV').textContent=money(v)}
 function toggle(k){const c=all.find(x=>x.k===k);if(!c)return;
  if(want.has(k))want.delete(k);else want.set(k,{k,n:c.n,s:c.s,sn:c.sn,cn:c.cn,t:c.t,f:c.f,c:c.c,l:c.l,p:c.p,max:all.filter(x=>x.k===k).reduce((a,x)=>a+x.q,0),qty:1});
  lsSet([...want.values()]);tray()}
