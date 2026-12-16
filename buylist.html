@@ -92,7 +92,9 @@ header p{margin:10px 0 0;color:#cbbbe6;max-width:60ch}
 .facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--mute)}.facts b{color:var(--ink)}
 .warnline{color:var(--warn);font-size:15px;margin-top:8px}.warnline:empty{display:none}
 .split{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
-.brk{margin-top:16px;border-top:1px solid var(--line);padding-top:6px}.brk>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--gold);list-style:none}.brk>summary::-webkit-details-marker{display:none}.brk>summary::after{content:"▾"}.brk[open]>summary::after{content:"▴"}.brk[open]>summary{font-size:0}.brk[open]>summary::before{content:"Hide breakdown";font-size:16px}
+.offers{display:grid;gap:10px;margin:8px 0 4px}.orow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;border:1px solid var(--line)}.orow span{color:var(--mute)}.orow small{font-size:13px}.orow b{font-family:Cinzel,Georgia,serif;font-size:clamp(24px,6vw,36px);line-height:1.1}.orow.trade{border-color:var(--gold)}
+.brkbtn{margin-top:14px;min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font-weight:600;font-size:16px;cursor:pointer}
+.brk{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
 .lownote{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.05);border-left:3px solid var(--gold);font-size:15px;color:var(--mute)}.lownote b{color:var(--ink)}
 .bars{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .bar{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
@@ -110,20 +112,25 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 </style>
 <section class="band"><div class="wrap">
  <div class="ticket">
-  <p class="lbl">Your total offer</p>
-  <div class="hero" id="total">$0</div>
-  <div class="tradeline" id="tradeLine" hidden></div>
-  <div class="facts" id="facts"><span>Upload a CSV to see your offer.</span></div>
+  <p class="lbl">Your offer</p>
+  <div class="offers">
+   <div class="orow"><span>Cash offer</span><b id="total">$0</b></div>
+   <div class="orow trade"><span>Trade offer <small>(+10% in our cards)</small></span><b id="tradeVal">$0</b></div>
+  </div>
   <p class="lownote" id="lowNote" hidden></p>
-  <div class="warnline" id="warn"></div>
-  <details class="brk" id="brk"><summary>Show breakdown</summary>
+  <p class="facts" id="facts0">Upload a CSV to see your offer.</p>
+  <button type="button" class="brkbtn" id="brkBtn" aria-expanded="false" aria-controls="brk" hidden>Show breakdown ▾</button>
+  <div class="brk" id="brk" hidden>
+  <div class="facts" id="facts"></div>
   <div class="tots">
    <div class="tot"><p class="lbl">Priced cards ($5 and up)</p><div class="big" id="dTotal">$0</div><div class="sub" id="dSub">&nbsp;</div></div>
    <div class="tot"><p class="lbl">Lower valued cards (under $5)</p><div class="big" id="bTotal">$0</div><div class="sub" id="bSub">&nbsp;</div></div>
   </div>
   <div class="split"><p class="lbl">Where the money is</p>
    <div class="bars" id="bars"><div class="empty">Your breakdown shows here.</div></div></div>
-  </details>
+  <div class="warnline" id="warn"></div>
+  <div class="miss" id="miss" hidden><p class="lbl">Cards we'll price by hand</p><p class="empty">These couldn't be matched automatically and aren't included in the offer above.</p><ul id="missList"></ul></div>
+  </div>
   <div class="acts"><button id="submitBtn">Submit for review</button><button id="copyBtn" class="ghost">Copy my offer</button><span class="empty" id="actMsg"></span></div>
   <div class="played" id="played"><p class="lbl">We grade every card ourselves. Roughly how much of your collection isn't Near Mint?</p>
    <div class="chips" role="radiogroup" aria-label="Share of played cards">
@@ -132,7 +139,6 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
    <p class="adj" id="adj" hidden></p>
    <p class="condnote">Played cards take 10% off that card's offer per condition step. The adjusted estimate assumes played cards average Lightly to Moderately Played.</p><a class="howbtn condbtn" href="how-it-works.html#condition">Condition guide &rarr;</a>
   </div>
-  <div class="miss" id="miss" hidden><p class="lbl">Cards we'll price by hand</p><p class="empty">These couldn't be matched automatically and aren't included in the offer above.</p><ul id="missList"></ul></div>
   <div class="upd" id="upd"></div>
  </div>
 </div></section>
@@ -231,16 +237,17 @@ function calc(){let lo=0,hi=0,q=0,miss=0,missQ=0,rl=0,ck=0,ckAll=0,ckLow=0,ckMid
  const r2=v=>Math.round(v*100)/100;return{lo:r2(lo),hi:r2(hi),q,miss,missQ,rl,by,missed,D,B,ck,ckAll,ckLow,ckMid,qLow}}
 const pct=R=>{if(!R.ck)return'';const a=Math.round(R.D.lo/R.ck*100),b=Math.round(R.D.hi/R.ck*100);return a===b?a+'%':a+'–'+b+'%'};
 const range=(lo,hi)=>money(lo)===money(hi)?money(lo):money(lo)+' – '+money(hi);
+document.addEventListener('click',e=>{if(e.target.id!=='brkBtn')return;const b=e.target,o=$('brk').hidden;$('brk').hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'Hide breakdown ▴':'Show breakdown ▾'});
 function render(){if(!cards.length){return}
  if(!idx){$('warn').textContent='Prices are still loading…';return}
  const R=last=calc();
  $('total').textContent=range(R.lo,R.hi);
- $('tradeLine').hidden=!(R.hi>0);$('tradeLine').innerHTML=`Trade value: <b>${range(R.lo*1.1,R.hi*1.1)}</b> in our cards (+10%)`;showAdj();
+ $('tradeVal').textContent=range(R.lo*1.1,R.hi*1.1);$('brkBtn').hidden=false;$('facts0').hidden=true;showAdj();
  $('dTotal').textContent=range(R.D.lo,R.D.hi);$('bTotal').textContent=range(R.B.lo,R.B.hi);
  $('dSub').innerHTML=R.D.q?`<b>${pct(R)}</b> of ${money(R.ck)} Card Kingdom value · ${R.D.q.toLocaleString()} card${R.D.q>1?'s':''}`:'No cards $5 and up.';
  $('bSub').textContent=R.B.q?`${R.B.q.toLocaleString()} card${R.B.q>1?'s':''}`:'No lower valued cards.';
- const share=R.ckAll?(R.lo+R.hi)/2/R.ckAll:1;$('lowNote').hidden=!(R.ckAll&&share<0.7);
- if(!$('lowNote').hidden){const why=R.ckLow/R.ckAll>=0.25?`<b>${R.qLow.toLocaleString()} of your ${R.q.toLocaleString()} cards are under $5</b>, and those are paid at bulk or low-value rates`:R.ckMid/R.ckAll>=0.2?`a lot of the value is in <b>$5–$7.49 cards</b>, which are paid at a flat 50%`:`more of the value is in lower-priced cards than usual`;
+ const share=R.ck?R.D.hi/R.ck:1;$('lowNote').hidden=!(R.ck&&share<0.7);
+ if(!$('lowNote').hidden){const why=R.ckMid/R.ck>=0.2?`a lot of the value is in <b>$5–$7.49 cards</b>, which are paid at a flat 50%`:`more of the value is in cheaper cards than usual`;
   $('lowNote').innerHTML=`Most offers come in above 70% of Card Kingdom value. This one is about <b>${Math.round(share*100)}%</b> because ${why}.`}
  $('facts').innerHTML=`<span><b>${R.q.toLocaleString()}</b> cards</span>${R.rl?`<span><b>${R.rl}</b> Reserve List</span>`:''}<span>${esc(fileName)}</span>`;
  $('warn').textContent=R.miss?`${R.missQ} card${R.missQ>1?'s':''} couldn't be priced automatically and ${R.missQ>1?'aren\'t':'isn\'t'} included. See the list below.`:'';
