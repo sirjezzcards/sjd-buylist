@@ -137,8 +137,8 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
   </details>
   <p class="miss" id="missNote" hidden></p>
   <div class="sum">
-   <div id="cashBox"><p>Cash estimate</p><strong id="cashEst">$0.00</strong></div>
-   <div id="tradeBox"><p>Trade estimate (+10%)</p><strong id="tradeEst">$0.00</strong></div>
+   <div id="cashBox"><p>Cash estimate</p><strong id="cashEst">$0</strong></div>
+   <div id="tradeBox"><p>Trade estimate (+10%)</p><strong id="tradeEst">$0</strong></div>
   </div>
   <p class="warnbox" id="minWarn" hidden></p>
  </div>
@@ -228,7 +228,9 @@ const TRADE_LO=1.10,TRADE_HI=1.10,PLAY_CUT=0.15,MIN=200;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>'$'+(Math.round(v*100)/100).toFixed(2);
-const range=(a,b)=>Math.abs(a-b)<0.005?money(a):money(a)+' – '+money(b);
+// Offers show whole dollars rounded up (amounts under $1 as cents, rounded up). Inventory prices keep money().
+const offer=v=>{const c=Math.round(Math.abs(v)*100);return c>0&&c<100?c+'c':'$'+Math.ceil(c/100).toLocaleString('en-AU')};
+const range=(a,b)=>offer(a)===offer(b)?offer(a):offer(a)+' – '+offer(b);
 const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const save=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const condF=k=>(CONDS.find(c=>c[0]===k)||CONDS[0])[2];
