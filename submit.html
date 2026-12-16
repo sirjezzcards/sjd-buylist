@@ -294,7 +294,7 @@ function buildText(ref,F,rb){const t=totals(),L=[];
   L.push('--- CARDS CSV (copy from the next line down to END CSV into a .csv file) ---');
   L.push(csvRow(['Quantity','Name','Set code','Collector number','Foil','Condition','CK price each','Offer low each','Offer high each','Offer low total','Offer high total','Status']));
   for(const c of sell.cards){const f=condF(c.cond),dm=c.cond==='DMG';
-   L.push(csvRow([c.qty,c.name,c.set,c.cn,c.foil,c.cond&&c.cond!=='NM'?c.cond:'NM (assumed)',n2(c.ck),dm?'':n2(c.lo*f),dm?'':n2(c.hi*f),dm?'':n2(c.lo*f*c.qty),dm?'':n2(c.hi*f*c.qty),dm?'Damaged - price by hand':c.manual?'Manual review: '+c.g:'Priced']))}
+   L.push(csvRow([c.qty,c.name,c.set,c.cn,c.foil,c.cond&&c.cond!=='NM'?c.cond:'NM (assumed)',n2(c.ck),dm?'':n2(c.lo*f),dm?'':n2(c.hi*f),dm?'':n2(c.lo*f*c.qty),dm?'':n2(c.hi*f*c.qty),dm?'Damaged - price by hand':c.manual?'Manual review: '+c.g:c.slow?'Priced (slower seller)':'Priced']))}
   for(const c of sell.missed||[])L.push(csvRow([c.qty,c.name,c.set,c.cn,c.foil,'NM (assumed)','','','','','','Not matched - price by hand']));
   L.push('--- END CSV ---','')}else L.push('YOUR CARDS: no calculator list','');
  if(F.extra)L.push('ANYTHING ELSE:',F.extra,'');

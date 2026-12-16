@@ -144,7 +144,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
 </style>
 <section class="band faq" style="padding-top:0"><div class="wrap">
  <h2>Frequently asked questions</h2>
- <details><summary>How is my offer worked out?</summary><p>We start from Card Kingdom's current retail price for each card and pay a share of it, used without currency conversion. Higher-value and more desirable cards get a bigger share. Cards worth $20 or more that Card Kingdom itself buys for less than half its retail price show as slower sellers and get a smaller share, because they take longer to sell. Cards under $1.50 are bought at a flat bulk rate. Prices update every night.</p></details>
+ <details><summary>How is my offer worked out?</summary><p>We start from Card Kingdom's current retail price for each card and pay a share of it, used without currency conversion. Higher-value and more desirable cards get a bigger share. Cards worth $20 or more that Card Kingdom itself buys for less than half its retail price get a smaller share, because they take longer to sell. Cards under $1.50 are bought at a flat bulk rate. Prices update every night.</p></details>
  <details><summary>What happens when I press Submit for review?</summary><p>Your list goes to a short form where you choose cash or trade, add your details. You don't need to grade your cards: we grade every card ourselves. We reply by email, usually within 2 business days, with your confirmed offer. Please don't post anything until then.</p></details>
  <details><summary>What condition do my cards need to be in?</summary><p>Any condition, and we do the grading. Near Mint gets the full offer, and each step down takes 10% off that individual card's offer: Lightly Played less 10%, Moderately Played less 20%, Heavily Played less 30%. Damaged cards are case by case.</p></details>
  <details><summary>Is there a minimum?</summary><p>Yes, the minimum submission is $200.</p></details>
@@ -167,7 +167,7 @@ const PROMO_CARDS=new Set(["2x2|578","2x2|579","2xm|383","2xm|384","40k|181","ac
    Checked in this order: promos over $25, dual lands, slower sellers ($20+ cards Card Kingdom buys for
    under half its retail price - flagged nightly by build_prices.py), Reserved List over $20, then the price tiers. */
 const DEFAULTS={promo:{over:25,lo:72,hi:76},dual:{lo:100,hi:100},slow:{over:20,lo:63,hi:67},rl:{over:20,lo:90,hi:90},
- tiers:[{min:99,lo:76,hi:80,g:3},{min:50,lo:76,hi:80,g:4},{min:20,lo:72,hi:76,g:5},{min:7.5,lo:64,hi:69,g:7},{min:5,lo:50,hi:50,g:7},{min:3,lo:40,hi:40,g:8},{min:1.5,lo:30,hi:30,g:8}],rareFlat:0.25,bulkFlat:0.015};
+ tiers:[{min:99,lo:76,hi:80,g:3},{min:50,lo:76,hi:80,g:4},{min:20,lo:72,hi:76,g:5},{min:7.5,lo:65,hi:70,g:6},{min:5,lo:50,hi:50,g:6},{min:3,lo:40,hi:40,g:7},{min:1.5,lo:30,hi:30,g:7}],rareFlat:0.25,bulkFlat:0.015};
 function parseCSV(t){const rows=[];let r=[],f='',q=false;t=t.replace(/^﻿/,'');for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x!==''))rows.push(r);r=[]}else f+=c}r.push(f);if(r.some(x=>x!==''))rows.push(r);return rows}
 const norm=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
 function buildIndex(json){const sl=(json&&json.slow)||{},slow={sf:new Set(sl.sf||[]),nm:new Set(sl.nm||[]),names:new Set(sl.names||[])};
@@ -191,17 +191,18 @@ function isSlow(c){if(!idx||!idx.slow)return false;const f=c.foilType?1:0,et=c.f
 const isRL=name=>RESERVED.has(name)||RESERVED.has(String(name).split(' // ')[0]);
 const isDual=name=>DUALS.has(name);
 const isPromo=c=>{const s=norm(c.code);return PROMO_SETS.has(s)||PROMO_CARDS.has(s+'|'+norm(c.cn))||/\bpromos?\b/i.test(c.set||'')};
-const GROUPS=['Reserve List dual lands','Priority Reserve List','Promos to be reviewed','$99+ (Subject to Manual Review)','$50 – $98.99','$20 – $49.99','Slower sellers ($20+)','$5 – $19.99','$1.50 – $4.99','Bulk rares & mythics','Bulk commons & uncommons'];
-const BULK=new Set(GROUPS.slice(8));
+const GROUPS=['Reserve List dual lands','Priority Reserve List','Promos to be reviewed','$99+ (Subject to Manual Review)','$50 – $98.99','$20 – $49.99','$5 – $19.99','$1.50 – $4.99','Bulk rares & mythics','Bulk commons & uncommons'];
+const BULK=new Set(GROUPS.slice(7));
 function priceCard(p,c,S){if(p==null||!(p>=0))return null;
- const at=(t,g)=>({g:GROUPS[g],lo:p*t.lo/100,hi:p*t.hi/100});
+ const at=(t,g,slow)=>({g:GROUPS[g],lo:p*t.lo/100,hi:p*t.hi/100,slow:!!slow});
  if(p>S.promo.over&&isPromo(c))return at(S.promo,2);
  if(isDual(c.name))return at(S.dual,0);
- if(p>=S.slow.over&&isSlow(c))return at(S.slow,6);
+ // Slower sellers are paid the slow rate but shown under their normal price line.
+ if(p>=S.slow.over&&isSlow(c))return at(S.slow,p>=99?3:p>=50?4:5,true);
  if(p>S.rl.over&&isRL(c.name))return at(S.rl,1);
  const t=[...S.tiers].sort((a,b)=>b.min-a.min).find(t=>p>=t.min);
  if(t)return at(t,t.g);
- const bulk=c.rar==='common'||c.rar==='uncommon',f=bulk?S.bulkFlat:S.rareFlat;return{g:GROUPS[bulk?10:9],lo:f,hi:f}}
+ const bulk=c.rar==='common'||c.rar==='uncommon',f=bulk?S.bulkFlat:S.rareFlat;return{g:GROUPS[bulk?9:8],lo:f,hi:f}}
 
 const S=DEFAULTS;
 const $=id=>document.getElementById(id);
@@ -221,7 +222,7 @@ function calc(){let lo=0,hi=0,q=0,miss=0,missQ=0,rl=0,ck=0;const by={},D={lo:0,h
  const missed=[];for(const c of cards){q+=c.qty;const p=c.src==='text'?c.ck:lookup(c,idx),r=priceCard(p,c,S);
   if(!r){miss++;missQ+=c.qty;missed.push(c);continue}
   const g=r.g;(by[g]=by[g]||{lo:0,hi:0,q:0});by[g].lo+=r.lo*c.qty;by[g].hi+=r.hi*c.qty;by[g].q+=c.qty;const T=BULK.has(g)?B:D;T.lo+=r.lo*c.qty;T.hi+=r.hi*c.qty;T.q+=c.qty;if(T===D)ck+=p*c.qty;lo+=r.lo*c.qty;hi+=r.hi*c.qty;if(isRL(c.name))rl+=c.qty}
- const r2=v=>Math.round(v*100)/100;return{lo:r2(lo),hi:r2(hi),q,miss,missQ,rl,slow:by[GROUPS[6]]?by[GROUPS[6]].q:0,by,missed,D,B,ck}}
+ const r2=v=>Math.round(v*100)/100;return{lo:r2(lo),hi:r2(hi),q,miss,missQ,rl,by,missed,D,B,ck}}
 const pct=R=>{if(!R.ck)return'';const a=Math.round(R.D.lo/R.ck*100),b=Math.round(R.D.hi/R.ck*100);return a===b?a+'%':a+'–'+b+'%'};
 const range=(lo,hi)=>money(lo)===money(hi)?money(lo):money(lo)+' – '+money(hi);
 function render(){if(!cards.length){return}
@@ -232,7 +233,7 @@ function render(){if(!cards.length){return}
  $('dTotal').textContent=range(R.D.lo,R.D.hi);$('bTotal').textContent=range(R.B.lo,R.B.hi);
  $('dSub').innerHTML=R.D.q?`<b>${pct(R)}</b> of ${money(R.ck)} Card Kingdom value · ${R.D.q.toLocaleString()} card${R.D.q>1?'s':''}`:'No cards $5 and up.';
  $('bSub').textContent=R.B.q?`${R.B.q.toLocaleString()} card${R.B.q>1?'s':''}`:'No lower valued cards.';
- $('facts').innerHTML=`<span><b>${R.q.toLocaleString()}</b> cards</span>${R.rl?`<span><b>${R.rl}</b> Reserve List</span>`:''}${R.slow?`<span><b>${R.slow}</b> slower seller${R.slow>1?'s':''}</span>`:''}<span>${esc(fileName)}</span>`;
+ $('facts').innerHTML=`<span><b>${R.q.toLocaleString()}</b> cards</span>${R.rl?`<span><b>${R.rl}</b> Reserve List</span>`:''}<span>${esc(fileName)}</span>`;
  $('warn').textContent=R.miss?`${R.missQ} card${R.missQ>1?'s':''} couldn't be priced automatically and ${R.missQ>1?'aren\'t':'isn\'t'} included. See the list below.`:'';
  $('miss').hidden=!R.missed.length;$('missList').innerHTML=R.missed.map(c=>`<li><b>${c.qty}×</b><span>${esc(c.name)} <small>${esc(c.set)}${c.cn?' #'+esc(c.cn):''}${c.foilType?' · '+esc(c.foilType):''}</small></span></li>`).join('');
  const rows=GROUPS.filter(g=>R.by[g]).map(g=>[g,R.by[g]]),mx=Math.max(...rows.map(r=>r[1].hi),0.01);
@@ -248,7 +249,7 @@ document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{played=+b.dataset.p
 $('submitBtn').onclick=()=>{if(!last||!cards.length){$('actMsg').textContent='Upload a CSV or paste a list first.';return}
  const MAN=new Set(GROUPS.slice(0,4)),out=[],missed=[];
  for(const c of cards){const p=c.src==='text'?c.ck:lookup(c,idx),r=priceCard(p,c,S);const base={qty:c.qty,name:c.name,set:c.set||c.code||'',cn:c.cn||'',foil:c.foilType||''};
-  if(!r){missed.push(base);continue}out.push({...base,ck:p,lo:r.lo,hi:r.hi,g:r.g,manual:MAN.has(r.g)||p>=99||(r.g===GROUPS[6]&&isRL(c.name)),cond:'NM'})}
+  if(!r){missed.push(base);continue}out.push({...base,ck:p,lo:r.lo,hi:r.hi,g:r.g,manual:MAN.has(r.g)||p>=99||(r.slow&&isRL(c.name)),slow:r.slow,cond:'NM'})}
  out.sort((a,b)=>b.hi-a.hi);
  try{localStorage.setItem('sjd_sell',JSON.stringify({source:fileName,at:new Date().toISOString(),cards:out,missed,played}))}catch(e){$('actMsg').textContent='Your browser blocked saving the list. Try another browser.';return}
  location.href='submit.html'};
