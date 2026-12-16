@@ -92,6 +92,8 @@ header p{margin:10px 0 0;color:#cbbbe6;max-width:60ch}
 .facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--mute)}.facts b{color:var(--ink)}
 .warnline{color:var(--warn);font-size:15px;margin-top:8px}.warnline:empty{display:none}
 .split{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+.brk{margin-top:16px;border-top:1px solid var(--line);padding-top:6px}.brk>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--gold);list-style:none}.brk>summary::-webkit-details-marker{display:none}.brk>summary::after{content:"▾"}.brk[open]>summary::after{content:"▴"}.brk[open]>summary{font-size:0}.brk[open]>summary::before{content:"Hide breakdown";font-size:16px}
+.lownote{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.05);border-left:3px solid var(--gold);font-size:15px;color:var(--mute)}.lownote b{color:var(--ink)}
 .bars{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .bar{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
 .bar i{display:block;height:12px;border-radius:6px;background:var(--gold)}.bar>span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -112,13 +114,16 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
   <div class="hero" id="total">$0</div>
   <div class="tradeline" id="tradeLine" hidden></div>
   <div class="facts" id="facts"><span>Upload a CSV to see your offer.</span></div>
+  <p class="lownote" id="lowNote" hidden></p>
+  <div class="warnline" id="warn"></div>
+  <details class="brk" id="brk"><summary>Show breakdown</summary>
   <div class="tots">
    <div class="tot"><p class="lbl">Priced cards ($5 and up)</p><div class="big" id="dTotal">$0</div><div class="sub" id="dSub">&nbsp;</div></div>
    <div class="tot"><p class="lbl">Lower valued cards (under $5)</p><div class="big" id="bTotal">$0</div><div class="sub" id="bSub">&nbsp;</div></div>
   </div>
-  <div class="warnline" id="warn"></div>
   <div class="split"><p class="lbl">Where the money is</p>
    <div class="bars" id="bars"><div class="empty">Your breakdown shows here.</div></div></div>
+  </details>
   <div class="acts"><button id="submitBtn">Submit for review</button><button id="copyBtn" class="ghost">Copy my offer</button><span class="empty" id="actMsg"></span></div>
   <div class="played" id="played"><p class="lbl">We grade every card ourselves. Roughly how much of your collection isn't Near Mint?</p>
    <div class="chips" role="radiogroup" aria-label="Share of played cards">
@@ -144,7 +149,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
 </style>
 <section class="band faq" style="padding-top:0"><div class="wrap">
  <h2>Frequently asked questions</h2>
- <details><summary>How is my offer worked out?</summary><p>We start from Card Kingdom's current retail price for each card and pay a share of it, used without currency conversion. Higher-value and more desirable cards get a bigger share. Cards worth $20 or more that Card Kingdom itself buys for less than half its retail price get a smaller share, because they take longer to sell. Cards under $1.50 are bought at a flat bulk rate. Prices update every night.</p></details>
+ <details><summary>How is my offer worked out?</summary><p>We start from Card Kingdom's current retail price for each card and pay a share of it, used without currency conversion. Higher-value and more desirable cards get a bigger share. Cards under $1.50 are bought at a flat bulk rate. Prices update every night.</p></details>
  <details><summary>What happens when I press Submit for review?</summary><p>Your list goes to a short form where you choose cash or trade, add your details. You don't need to grade your cards: we grade every card ourselves. We reply by email, usually within 2 business days, with your confirmed offer. Please don't post anything until then.</p></details>
  <details><summary>What condition do my cards need to be in?</summary><p>Any condition, and we do the grading. Near Mint gets the full offer, and each step down takes 10% off that individual card's offer: Lightly Played less 10%, Moderately Played less 20%, Heavily Played less 30%. Damaged cards are case by case.</p></details>
  <details><summary>Is there a minimum?</summary><p>Yes, the minimum submission is $200.</p></details>
@@ -198,7 +203,8 @@ function priceCard(p,c,S){if(p==null||!(p>=0))return null;
  if(p>S.promo.over&&isPromo(c))return at(S.promo,2);
  if(isDual(c.name))return at(S.dual,0);
  // Slower sellers are paid the slow rate but shown under their normal price line.
- if(p>=S.slow.over&&isSlow(c))return at(S.slow,p>=75?3:p>=25?4:5,true);
+ // Slower sellers: switched off for now (flags still built nightly). To turn back on:
+ // if(p>=S.slow.over&&isSlow(c))return at(S.slow,p>=75?3:p>=25?4:5,true);
  if(p>S.rl.over&&isRL(c.name))return at(S.rl,1);
  const t=[...S.tiers].sort((a,b)=>b.min-a.min).find(t=>p>=t.min);
  if(t)return at(t,t.g);
@@ -218,11 +224,11 @@ function resolveText(c){c.ck=null;const f=c.foilType?1:0;
  if(c.code&&c.cn){const e=T.p[c.code.toLowerCase()+'|'+c.cn.toLowerCase()];if(e){const v=c.foilType==='etched'?(e[3]||e[2]):f?e[2]:e[1];if(v){c.ck=v;c.rar=RAR[e[0]]||'unknown';return}}}
  for(const k of [norm(c.name),norm(c.name.split(' // ')[0])]){const e=T.n[k];if(e){const v=f?(e[2]||null):(e[1]||null);if(v){c.ck=v;c.rar=RAR[e[0]]||'unknown';c.approx=!(c.code&&c.cn)?false:true;return}}}}
 let tLoad=null;const loadT=()=>tLoad||(tLoad=fetch('ck-text.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>T=j));
-function calc(){let lo=0,hi=0,q=0,miss=0,missQ=0,rl=0,ck=0;const by={},D={lo:0,hi:0,q:0},B={lo:0,hi:0,q:0};
+function calc(){let lo=0,hi=0,q=0,miss=0,missQ=0,rl=0,ck=0,ckAll=0,ckLow=0,ckMid=0,qLow=0;const by={},D={lo:0,hi:0,q:0},B={lo:0,hi:0,q:0};
  const missed=[];for(const c of cards){q+=c.qty;const p=c.src==='text'?c.ck:lookup(c,idx),r=priceCard(p,c,S);
   if(!r){miss++;missQ+=c.qty;missed.push(c);continue}
-  const g=r.g;(by[g]=by[g]||{lo:0,hi:0,q:0});by[g].lo+=r.lo*c.qty;by[g].hi+=r.hi*c.qty;by[g].q+=c.qty;const T=BULK.has(g)?B:D;T.lo+=r.lo*c.qty;T.hi+=r.hi*c.qty;T.q+=c.qty;if(T===D)ck+=p*c.qty;lo+=r.lo*c.qty;hi+=r.hi*c.qty;if(isRL(c.name))rl+=c.qty}
- const r2=v=>Math.round(v*100)/100;return{lo:r2(lo),hi:r2(hi),q,miss,missQ,rl,by,missed,D,B,ck}}
+  const g=r.g;(by[g]=by[g]||{lo:0,hi:0,q:0});by[g].lo+=r.lo*c.qty;by[g].hi+=r.hi*c.qty;by[g].q+=c.qty;const T=BULK.has(g)?B:D;T.lo+=r.lo*c.qty;T.hi+=r.hi*c.qty;T.q+=c.qty;if(T===D)ck+=p*c.qty;ckAll+=p*c.qty;if(p<5){ckLow+=p*c.qty;qLow+=c.qty}else if(p<7.5)ckMid+=p*c.qty;lo+=r.lo*c.qty;hi+=r.hi*c.qty;if(isRL(c.name))rl+=c.qty}
+ const r2=v=>Math.round(v*100)/100;return{lo:r2(lo),hi:r2(hi),q,miss,missQ,rl,by,missed,D,B,ck,ckAll,ckLow,ckMid,qLow}}
 const pct=R=>{if(!R.ck)return'';const a=Math.round(R.D.lo/R.ck*100),b=Math.round(R.D.hi/R.ck*100);return a===b?a+'%':a+'–'+b+'%'};
 const range=(lo,hi)=>money(lo)===money(hi)?money(lo):money(lo)+' – '+money(hi);
 function render(){if(!cards.length){return}
@@ -233,6 +239,9 @@ function render(){if(!cards.length){return}
  $('dTotal').textContent=range(R.D.lo,R.D.hi);$('bTotal').textContent=range(R.B.lo,R.B.hi);
  $('dSub').innerHTML=R.D.q?`<b>${pct(R)}</b> of ${money(R.ck)} Card Kingdom value · ${R.D.q.toLocaleString()} card${R.D.q>1?'s':''}`:'No cards $5 and up.';
  $('bSub').textContent=R.B.q?`${R.B.q.toLocaleString()} card${R.B.q>1?'s':''}`:'No lower valued cards.';
+ const share=R.ckAll?(R.lo+R.hi)/2/R.ckAll:1;$('lowNote').hidden=!(R.ckAll&&share<0.7);
+ if(!$('lowNote').hidden){const why=R.ckLow/R.ckAll>=0.25?`<b>${R.qLow.toLocaleString()} of your ${R.q.toLocaleString()} cards are under $5</b>, and those are paid at bulk or low-value rates`:R.ckMid/R.ckAll>=0.2?`a lot of the value is in <b>$5–$7.49 cards</b>, which are paid at a flat 50%`:`more of the value is in lower-priced cards than usual`;
+  $('lowNote').innerHTML=`Most offers come in above 70% of Card Kingdom value. This one is about <b>${Math.round(share*100)}%</b> because ${why}.`}
  $('facts').innerHTML=`<span><b>${R.q.toLocaleString()}</b> cards</span>${R.rl?`<span><b>${R.rl}</b> Reserve List</span>`:''}<span>${esc(fileName)}</span>`;
  $('warn').textContent=R.miss?`${R.missQ} card${R.missQ>1?'s':''} couldn't be priced automatically and ${R.missQ>1?'aren\'t':'isn\'t'} included. See the list below.`:'';
  $('miss').hidden=!R.missed.length;$('missList').innerHTML=R.missed.map(c=>`<li><b>${c.qty}×</b><span>${esc(c.name)} <small>${esc(c.set)}${c.cn?' #'+esc(c.cn):''}${c.foilType?' · '+esc(c.foilType):''}</small></span></li>`).join('');
