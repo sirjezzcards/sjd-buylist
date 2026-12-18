@@ -25,6 +25,12 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
 .buynote{font-size:14px;color:#cbbbe6;margin:10px 0 0}.buynote a{color:var(--gold);font-weight:600}
 </style>
 <script>try{const r=new URLSearchParams(location.search).get('ref');if(r)localStorage.setItem('sjd_ref',r.trim().slice(0,40))}catch(e){}</script>
+<style id="wrapfix">/* Text wrapping: no single words left alone, balanced headings, links and bold phrases kept whole */
+p,li,dd,td,th,label,.opt span{text-wrap:pretty}
+h1,h2,h3,h4,summary,button,.btn,.eyebrow{text-wrap:balance}
+p a,li a,small a,label a,footer a,p b,li b,p strong,li strong,label[for=email] small{white-space:nowrap}
+.steps strong,.steps em{white-space:normal}
+</style>
 </head>
 <body>
 <style>
