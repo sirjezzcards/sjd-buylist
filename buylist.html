@@ -42,7 +42,7 @@ header p{margin:10px 0 0;color:#cbbbe6;max-width:60ch}
 .paste .row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-bottom:8px}.paste .row small{color:#cbbbe6;font-size:13px;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:640px){.paste .row small{order:3;flex-basis:100%;white-space:normal}}.paste .plbl{color:#cbbbe6;font-size:14px;font-weight:600}.paste button.thin{min-height:32px;padding:0 14px;font-size:14px;border-radius:999px;margin-left:auto}
 .rangelink{color:var(--gold);font-weight:600}
 .orow .val{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.orow .nmv{font-size:13px;color:var(--mute);white-space:nowrap;margin-top:2px}
-.cond{margin-top:18px}.cond .plbl{color:#cbbbe6;font-size:14px;font-weight:600;margin:0}.cond .plbl small{font-weight:400}header .chips{margin-top:8px}header .chip{color:#f3ecff;border-color:#57388a;background:#3a2160;min-height:36px}header .chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#241232}.cond .cnote{font-size:13px;color:#cbbbe6;margin:8px 0 0;max-width:none}.cond .cnote a{color:var(--gold);font-weight:600}
+.cond{margin:0 0 18px}.cond .plbl{color:var(--ink);font-size:16px;font-weight:600;margin:0}.cond .plbl small{font-weight:400;color:var(--mute);font-size:14px}.cond .chips{margin-top:8px}.cond .chip{min-height:38px}.cond .cnote{font-size:14px;color:var(--mute);margin:8px 0 0}.cond .cnote a{color:var(--gold);font-weight:600}
 .drop{display:block;margin-top:22px;border:2px dashed #7b5bb0;border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer;background:#3a2160;color:#efe6ff;font-weight:600}
 .drop small{display:block;font-weight:400;color:#cbbbe6;margin-top:4px}
 .drop.on{border-color:var(--gold);background:#4a2b78}.drop input{position:absolute;opacity:0;width:1px;height:1px}
@@ -78,9 +78,6 @@ header p{margin:10px 0 0;color:#cbbbe6;max-width:60ch}
 <div class="or">or paste a Moxfield list</div>
 <div class="paste"><div class="row"><label for="txt" class="plbl">Moxfield plain text export</label><small>Set code and number price that exact printing, otherwise the cheapest</small><button id="txtBtn" class="thin">Price this list</button></div>
 <textarea id="txt" spellcheck="false" placeholder="1 Sol Ring (CMM) 410&#10;1 Expedition Map (M3C) 292 *F*&#10;1 Ancient Tomb"></textarea></div>
-<div class="cond"><p class="plbl">Estimate your collection's condition <small>(optional)</small></p>
-<div class="chips" role="radiogroup" aria-label="Share of played cards"><button type="button" class="chip" data-p="0" aria-pressed="true">Fresh from the pack</button><button type="button" class="chip" data-p="0.1" aria-pressed="false">A little loved <small>~10%</small></button><button type="button" class="chip" data-p="0.25" aria-pressed="false">Well played <small>~25%</small></button><button type="button" class="chip" data-p="0.5" aria-pressed="false">Battle-worn <small>~50%</small></button><button type="button" class="chip" data-p="0.85" aria-pressed="false">I play unsleeved</button></div>
-<p class="cnote">We always grade every card ourselves, so this just gives you a more accurate estimate. Each condition step below Near Mint takes 10% off that card's offer, and this assumes your played cards average Lightly to Moderately Played. See our <a href="how-it-works.html#condition">condition guide</a>. Want to set conditions card by card? You can do that when you submit.</p></div>
 <div class="stat" id="csvStat"></div>
 </div></header>
 
@@ -118,6 +115,9 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .miss{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}.miss ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:15px}.miss li{display:flex;gap:10px;align-items:baseline}.miss li b{min-width:2.5em;text-align:right;font-variant-numeric:tabular-nums}.miss li small{color:var(--mute)}.miss p.empty{margin:4px 0 0;font-size:14px}
 </style>
 <section class="band" id="offer"><div class="wrap">
+ <div class="cond" id="cond"><p class="plbl">Estimate your collection's condition <small>(optional)</small></p>
+<div class="chips" role="radiogroup" aria-label="Share of played cards"><button type="button" class="chip" data-p="0" aria-pressed="true">Fresh from the pack</button><button type="button" class="chip" data-p="0.1" aria-pressed="false">A little loved <small>~10%</small></button><button type="button" class="chip" data-p="0.25" aria-pressed="false">Well played <small>~25%</small></button><button type="button" class="chip" data-p="0.5" aria-pressed="false">Battle-worn <small>~50%</small></button><button type="button" class="chip" data-p="0.85" aria-pressed="false">I play unsleeved</button></div>
+<p class="cnote">We always grade every card ourselves, so this just gives you a more accurate estimate. Each condition step below Near Mint takes 10% off that card's offer, and this assumes your played cards average Lightly to Moderately Played. See our <a href="how-it-works.html#condition">condition guide</a>. Want to set conditions card by card? You can do that when you submit.</p></div>
  <div class="ticket">
   <p class="lbl">Your offer</p>
   <div class="offers">
@@ -261,7 +261,7 @@ function showAdj(){if(!last)return;const f=1-played*PLAY_CUT;$('total').textCont
  $('dSub').innerHTML=R.D.q?`<b>${pct(R,f)}</b> of ${money(R.ck)} Card Kingdom Near Mint value.${nm(R.D.lo,R.D.hi)}`:'No cards $5 and up.';
  $('bSub').innerHTML=R.B.q?`Paid at set rates.${nm(R.B.lo,R.B.hi)}`:'No cards under $5.'}
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{played=+b.dataset.p;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));showAdj()});
-const toOffer=()=>{const o=$('offer');if(o)setTimeout(()=>o.scrollIntoView({behavior:'smooth',block:'start'}),60)};
+const toOffer=()=>{const o=$('cond');if(o)setTimeout(()=>o.scrollIntoView({behavior:'smooth',block:'start'}),60)};
 const openRange=()=>{if(location.hash==='#range'){const d=$('range');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}}};window.addEventListener('hashchange',openRange);openRange();
 document.querySelectorAll('.rangelink').forEach(a=>a.onclick=e=>{e.preventDefault();history.replaceState(null,'','#range');openRange()});
 $('submitBtn').onclick=()=>{if(!last||!cards.length){$('actMsg').textContent='Upload a CSV or paste a list first.';return}
