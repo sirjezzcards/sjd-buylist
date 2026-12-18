@@ -52,7 +52,6 @@ header p{margin:8px 0 0;color:#d6c6e8;max-width:60ch}
 .tray small{flex:1 0 100%;text-align:center;font-size:12px;color:#cdbbe0;margin-top:-2px}.tray small:empty{display:none}
 .tray a{background:var(--gold);color:#2a1640;font-weight:600;text-decoration:none;border-radius:999px;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center}
 .tray button{background:none;border:1px solid #5a4378;border-radius:999px;color:#e6dcf2;font:500 14px Inter,sans-serif;cursor:pointer;min-height:40px;padding:0 16px}.tray button:hover{border-color:var(--gold);color:#fff}
-main{padding-bottom:100px}
 </style>
 <nav class="nav" aria-label="Main"><div class="navw">
 <a class="brand" href="/"><img src="/img/bossdog-head.png" alt="">SJD Cards</a>
@@ -98,7 +97,7 @@ main{padding-bottom:100px}
 </div></div>
 
 <style>
-main{padding:20px 16px 40px}
+main{padding:20px 16px calc(var(--trayH,0px) + 40px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:10px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column}
 .pic{position:relative;aspect-ratio:146/204;border-radius:8px;background-color:#2a1640;background-repeat:no-repeat;overflow:hidden}
@@ -121,6 +120,14 @@ main{padding:20px 16px 40px}
 </div></main>
 
 <div class="tray" id="tray" hidden role="region" aria-label="Trade request"><span><b id="trayN">0</b> card<span id="trayS">s</span> for trade · <b id="trayV">$0.00</b></span><button id="trayClr" type="button">Clear</button><button id="trayCopy" type="button">Copy list</button><a id="trayGo" href="../submit.html?mode=trade">Request trade &rarr;</a><small id="trayNote"></small></div>
+<script>
+/* keep the page's bottom (incl. Previous/Next) clear of the floating trade tray */
+(()=>{const t=document.getElementById('tray'),m=document.querySelector('main');
+ const fit=()=>{const h=t.hidden?0:t.getBoundingClientRect().height+parseFloat(getComputedStyle(t).bottom||0);m.style.setProperty('--trayH',Math.ceil(h)+'px')};
+ if(window.ResizeObserver)new ResizeObserver(fit).observe(t);
+ new MutationObserver(fit).observe(t,{attributes:true,attributeFilter:['hidden']});
+ addEventListener('resize',fit);fit()})();
+</script>
 <script>
 {
 const $=id=>document.getElementById(id);
