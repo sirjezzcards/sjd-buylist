@@ -14,7 +14,7 @@ Signals per printing (only cards Card Kingdom sells for $10 or more):
   price  TCGplayer market price as a share of Card Kingdom's price.
          strong = 70%+, ok = 55-69%, weak = under 55% (tends to sell below our usual price).
   trend  TCGplayer price change over ~90 days.
-  flag   g = fast, strong and not falling. r = slow, weak, or down 20%+. a = everything else.
+  flag   g = fast (whatever the price or trend). r = slow, weak, or down 20%+. a = everything else.
 
 Backtested on SJD's eBay sales (Oct-Dec 2026): fast sold 21%, steady 12%, slow 6% of copies;
 weak-price cards sold for about 30% less relative to Card Kingdom than strong ones.
@@ -92,10 +92,12 @@ for uuid, (sf, mcm) in ids.items():
             ratio = cm["now"] * EUR_USD / p
             price = "strong" if ratio >= 0.60 else "ok" if ratio >= 0.45 else "weak"
             trend = cm["now"] / cm["first"] - 1 if cm["first"] else 0
-        if speed == "slow" or price == "weak" or trend <= -0.20:
-            flag = "r"
-        elif speed == "fast" and price == "strong" and trend > -0.10:
+        # Fast sellers are always green: a falling price (usually a reprint) or a low TCGplayer price
+        # doesn't matter much when the card moves quickly. Speed beats perfect value.
+        if speed == "fast":
             flag = "g"
+        elif speed == "slow" or price == "weak" or trend <= -0.20:
+            flag = "r"
         else:
             flag = "a"
         out[key] = [flag, {"fast": "f", "steady": "m", "slow": "s"}[speed], round(ratio * 100), round(trend * 100), moves,
