@@ -84,6 +84,7 @@ button:disabled{opacity:.5;cursor:default}
 footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:1px solid #ffffff38;background:transparent;color:#e9dcff;cursor:pointer;display:grid;place-items:center;box-shadow:none}button.themebtn:hover{border-color:#e8b53e;color:#e8b53e;background:transparent}button.themebtn svg{width:18px;height:18px}:root[data-theme=dark] .ico-moon,:root[data-theme=light] .ico-sun{display:none}
+.condh{font-size:16px;margin:14px 0 2px}
 </style>
 <script>try{const r=new URLSearchParams(location.search).get('ref');if(r)localStorage.setItem('sjd_ref',r.trim().slice(0,40))}catch(e){}</script>
 </head>
@@ -122,11 +123,12 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
   <p class="hint">No list from the price calculator yet. <a href="buylist.html">Price your cards first</a> for the quickest offer, or paste or describe your cards below.</p>
  </div>
  <div id="hasList" hidden>
-  <p class="hint">From <b id="srcName"></b>. We grade every card ourselves when they arrive, so you don't need to. To see a more realistic estimate, tell us roughly how much isn't Near Mint.</p>
+  <p class="hint">From <b id="srcName"></b>. We grade every card ourselves when they arrive, so you don't need to.</p>
+  <h3 class="condh">Estimate your collection's condition</h3>
   <div class="chips" role="radiogroup" aria-label="Share of played cards">
    <button type="button" class="chip" data-p="0" aria-pressed="true">All Near Mint</button><button type="button" class="chip" data-p="0.1" aria-pressed="false">About 10%</button><button type="button" class="chip" data-p="0.25" aria-pressed="false">About 25%</button><button type="button" class="chip" data-p="0.5" aria-pressed="false">About half</button><button type="button" class="chip" data-p="0.85" aria-pressed="false">Most of it</button><button type="button" class="chip" data-p="-1" aria-pressed="false">Not sure</button>
   </div>
-  <p class="miss" style="margin-top:4px">Played cards take 10% off that card's offer per condition step. The estimate assumes they average Lightly to Moderately Played.</p>
+  <p class="miss" style="margin-top:4px">Each condition step below Near Mint takes 10% off that card's offer. This estimate assumes your played cards average Lightly to Moderately Played. See our <a href="how-it-works.html#condition">condition guide</a>.</p>
   <details class="adv" id="adv"><summary>Set condition of cards individually <span class="chev" aria-hidden="true"></span></summary>
   <div class="bar">
    <label>Set all to <select id="allCond"><option value="">Choose…</option></select></label>
@@ -150,7 +152,7 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
 
 <section class="card">
  <h2><span class="n">3</span>Cards you want from us</h2>
- <div id="noWant"><p class="empty">Want some of our cards as part of the trade? Search our inventory, tap "Add to trade" on anything you like, then come back here. Your submission is saved.</p><a class="btn wbtn" href="inventory/">Search our inventory →</a></div>
+ <div id="noWant"><p class="empty">We post your trade cards free on trades over $200. Want some of our cards as part of the trade? Search our inventory, tap "Add to trade" on anything you like, then come back here. Your submission is saved.</p><a class="btn wbtn" href="inventory/">Search our inventory →</a></div>
  <div id="hasWant" hidden>
   <div class="scroll"><table class="tbl" id="wantTbl"><thead><tr><th>Qty</th><th>Card</th><th class="num">Price</th><th></th></tr></thead><tbody></tbody></table></div>
   <a class="btn ghost wbtn" href="inventory/">+ Add more cards</a>
@@ -223,7 +225,7 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
 /* SETTINGS: paste the Web3Forms access key between the quotes. */
 const WEB3FORMS_KEY='11866368-400d-4652-ae7d-91ee3a34c6a1';
 const CONDS=[['NM','NM / VG',1],['LP','SP / LP',.9],['MP','MP',.8],['HP','HP',.7],['DMG','Damaged (case by case)',0]];
-const TRADE_LO=1.10,TRADE_HI=1.10,PLAY_CUT=0.15,MIN=200;
+const TRADE_LO=1.10,TRADE_HI=1.10,PLAY_CUT=0.15,MIN=100;
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
