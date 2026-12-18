@@ -140,13 +140,13 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
  <div class="ref" id="refDone"></div>
  <ol>
   <li>Post your cards within 5 business days to the address in our offer email, with your reference number inside.</li>
-  <li>Use tracked postage and reply to our email with your tracking number if you didn't add it here.</li>
+  <li>Use tracked postage. If you didn't add your tracking number here, add it on <a id="stLink" href="status.html">your submission page</a> or reply to our email.</li>
   <li>We'll check and grade your cards (usually 1 to 5 business days) and email your final offer.</li>
  </ol>
- <div class="actions" style="justify-content:center"><a class="btn ghost" href="how-it-works.html#posting">Packing tips</a><a class="btn ghost" href="/">Back to home</a></div>
+ <div class="actions" style="justify-content:center"><a class="btn" id="stBtn" href="status.html">Check my submission</a><a class="btn ghost" href="how-it-works.html#posting">Packing tips</a><a class="btn ghost" href="/">Back to home</a></div>
 </section>
 </div></main>
-<footer>SJD Cards · Magic: The Gathering singles</footer>
+<footer>SJD Cards · Magic: The Gathering singles · <a href="/status.html">Check your submission</a></footer>
 <script>
 {
 const WEB3FORMS_KEY='11866368-400d-4652-ae7d-91ee3a34c6a1';
@@ -167,7 +167,7 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();$('err').textCo
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
    body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:`ACCEPTED | ${ref}: ${F.payout}${tr?' | tracking '+tr:''}`,from_name:'SJD Cards website',message:text,botcheck:''})});
   const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw 0;
-  $('form').hidden=true;$('done').hidden=false;$('refDone').textContent=ref;window.scrollTo(0,0)}
+  $('form').hidden=true;$('done').hidden=false;$('refDone').textContent=ref;$('stLink').href=$('stBtn').href='status.html?ref='+encodeURIComponent(ref);window.scrollTo(0,0)}
  catch(err){$('err').textContent='Sorry, that didn\'t send. Please try again, or reply to our offer email to accept.'}
  finally{$('sendBtn').disabled=false;$('sending').textContent=''}});
 }

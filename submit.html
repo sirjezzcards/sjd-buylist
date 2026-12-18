@@ -216,12 +216,13 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
   <li>Our email confirms your offer and tells you where to send your cards, or arranges a meet-up.</li>
   <li>Please don't post anything until then, and include your reference number when you do.</li>
   <li><b>Check your spam and promotions folders</b> for our emails from <b>sirjezzcards@gmail.com</b>. Adding us to your contacts helps our offer reach your inbox.</li>
+  <li>You can <a id="stLink" href="status.html">check your submission</a> any time with your reference number and email.</li>
  </ol>
  <div class="actions" style="justify-content:center"><button type="button" class="btn" id="pdfBtn">Save my submission as PDF</button><a class="btn ghost" href="how-it-works.html">Read how it works</a><a class="btn ghost" href="/">Back to home</a></div>
  <p class="hint" id="pdfMsg" style="text-align:center;margin-top:8px"></p>
 </section>
 </div></main>
-<footer>SJD Cards · Magic: The Gathering singles</footer>
+<footer>SJD Cards · Magic: The Gathering singles · <a href="/status.html">Check your submission</a></footer>
 
 <script>
 {
@@ -330,7 +331,7 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();$('err').textCo
   const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw new Error(j.message||'send failed');
   snap={ref,rb,F,t:totals(),sell:sell&&JSON.parse(JSON.stringify(sell)),want:JSON.parse(JSON.stringify(want)),wt:wantTotal(),played:sell?playedLabel():''};
   save('sjd_sell',null);save('sjd_want',null);
-  $('form').hidden=true;$('done').hidden=false;$('refOut').textContent=ref;$('rbOut').textContent=rb.long;window.scrollTo(0,0)}
+  $('form').hidden=true;$('done').hidden=false;$('refOut').textContent=ref;$('stLink').href='status.html?ref='+encodeURIComponent(ref);$('rbOut').textContent=rb.long;window.scrollTo(0,0)}
  catch(err){$('err').textContent='Sorry, that didn\'t send. Please try again, or copy your submission and message us.';$('fallback').hidden=false}
  finally{$('sendBtn').disabled=false;$('sending').textContent=''}});
 let snap=null;

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){var t="dark";try{t=localStorage.getItem("sjd_theme")||"dark"}catch(e){}document.documentElement.dataset.theme=t})()</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Check your submission | SJD Cards</title>
+<meta name="description" content="Check the status of your SJD Cards submission and add tracking.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f0fa,#140c22);--panel:light-dark(#fff,#1f1433);--ink:light-dark(#1d1430,#efe9fa);--mute:light-dark(#62577a,#b3a6cc);--line:light-dark(#ddd3ec,#3a2b55);--deep:#2b1748;--gold:#e0b44c;--warn:light-dark(#a8461c,#ff9a6b);--ok:light-dark(#1f7a4d,#7fe3b0);--field:light-dark(#faf8fd,#170e27)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cinzel,Georgia,serif;line-height:1.1}
+a{color:inherit}
+.wrap{max-width:900px;margin:0 auto}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nav{background:#1a0d2c;color:#e9dcff;font-size:15px}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px);max-width:none}
+.nav .brand{font-family:Cinzel,serif;font-weight:700;font-size:18px;text-decoration:none;color:#fff;margin-right:auto}
+.nav .brand{display:inline-flex;align-items:center;gap:10px}.nav .brand img{width:34px;height:34px;border-radius:50%}
+.nav a{text-decoration:none;color:#d6c6e8;padding:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.chip{min-height:40px;padding:0 14px;border-radius:999px;background:transparent;color:inherit;border:1px solid var(--line);font-weight:600;font-size:14px}.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#241232}
+details.adv{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:0 14px}details.adv summary{cursor:pointer;font-weight:600;min-height:46px;display:flex;align-items:center;gap:10px;list-style:none}details.adv summary::-webkit-details-marker{display:none}.chev{margin-left:auto;width:10px;height:10px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg) translateY(-3px);transition:transform .15s}details.adv[open] .chev{transform:rotate(225deg) translateY(-3px)}details.adv[open]{padding-bottom:14px}
+.sum strong small.or{display:block;font:500 14px/1.4 Inter,sans-serif;color:var(--mute);margin-top:4px}
+.tbl td.rm{width:44px;padding:4px}.x{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:transparent;border:1px solid var(--line);color:var(--mute);font-size:15px}.x:hover{border-color:var(--warn);color:var(--warn)}
+.warnbox{color:var(--warn);font-size:15px;margin-top:10px}.nav a:hover,.nav a[aria-current]{color:var(--gold)}
+header{background:radial-gradient(ellipse at 20% 0,#4b2470 0,#2a1640 60%,#1a0d2c 100%);color:#f6eefc}
+header h1{font-size:clamp(32px,5.5vw,48px);margin:0;color:#fff}
+header p{color:#d6c6e8;max-width:62ch;margin:10px 0 0}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);margin-bottom:18px}
+.card h2{font-size:22px;margin:0 0 4px;display:flex;align-items:center;gap:12px}
+.card h2 .n{font-size:16px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:var(--gold);flex:none}
+.hint{color:var(--mute);font-size:15px;margin:0 0 16px}
+label.f{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+label.f small{font-weight:400;color:var(--mute)}
+input[type=text],input[type=email],input[type=tel],textarea,select{font:inherit;font-size:16px;color:inherit;width:100%;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--field)}
+textarea{min-height:110px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px 16px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.opt{position:relative;display:block;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px 14px 46px;cursor:pointer;background:var(--field)}
+.opt input{position:absolute;left:16px;top:17px;width:20px;height:20px;accent-color:var(--gold)}
+.opt b{display:block}.opt span{font-size:14px;color:var(--mute)}
+.opt:has(input:checked){border-color:var(--gold);background:light-dark(#fdf8ec,#2a1d38)}
+button,.btn{font:inherit;font-weight:600;min-height:46px;padding:0 20px;border-radius:10px;border:1px solid var(--gold);background:var(--gold);color:#241232;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.ghost,.btn.ghost{background:transparent;color:inherit;border-color:var(--line)}
+button.mini{min-height:36px;padding:0 12px;font-size:14px}
+button:disabled{opacity:.5;cursor:default}
+
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);text-align:left;padding:8px 8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.num,.tbl th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl select{min-height:38px;padding:4px 8px;width:auto}
+.tbl small{color:var(--mute)}
+.scroll{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.scroll .tbl th{position:sticky;top:0;background:var(--panel)}
+@media(max-width:620px){.tbl .hide-sm{display:none}}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+.bar label{font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.bar select{width:auto;min-height:38px;padding:4px 8px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:16px}
+.sum div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sum div.main{border-color:var(--gold);background:light-dark(#fdf8ec,#2a1d38)}
+.sum p{margin:0;font-size:13px;color:var(--mute)}.sum strong{font-family:Cinzel,serif;font-size:22px;display:block;margin-top:2px}
+.empty{color:var(--mute);font-size:15px;margin:0}.wbtn{margin-top:14px;width:100%}@media(min-width:600px){.wbtn{width:auto}}
+.miss{margin-top:14px;font-size:14px;color:var(--mute)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--gold);flex:none}
+.err{color:var(--warn);font-size:15px;margin-top:10px}
+.ok{color:var(--ok)}
+.done{text-align:center}
+.done .ref{font-family:Cinzel,serif;font-size:clamp(30px,6vw,44px);margin:10px 0;color:var(--gold)}
+.done ol{text-align:left;max-width:520px;margin:18px auto;color:var(--mute)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.hp{position:absolute;left:-9999px}
+footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:1px solid #ffffff38;background:transparent;color:#e9dcff;cursor:pointer;display:grid;place-items:center;box-shadow:none}button.themebtn:hover{border-color:#e8b53e;color:#e8b53e;background:transparent}button.themebtn svg{width:18px;height:18px}:root[data-theme=dark] .ico-moon,:root[data-theme=light] .ico-sun{display:none}
+.condh{font-size:16px;margin:14px 0 2px}
+.chip small{font-weight:400;opacity:.75;margin-left:4px;font-size:12px}
+</style>
+<script>try{const r=new URLSearchParams(location.search).get('ref');if(r)localStorage.setItem('sjd_ref',r.trim().slice(0,40))}catch(e){}</script>
+<style>#offerCard .ref{font-family:Cinzel,serif;font-size:28px;color:var(--gold);margin:4px 0}</style>
+<style>
+.steps{list-style:none;padding:0;margin:14px 0 0}.steps li{position:relative;padding:0 0 16px 34px;color:var(--mute)}
+.steps li::before{content:"";position:absolute;left:6px;top:5px;width:12px;height:12px;border-radius:50%;border:2px solid var(--line);background:var(--panel)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:12px;top:21px;bottom:0;width:2px;background:var(--line)}
+.steps li.ok{color:var(--ink)}.steps li.ok::before{background:var(--gold);border-color:var(--gold)}
+.steps li.cur{color:var(--ink)}.steps li.cur::before{background:var(--panel);border-color:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 30%,transparent)}
+.steps b{display:block}.steps small{display:block;font-size:14px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.okmsg{color:var(--gold);font-weight:600;margin-top:10px}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="wrap">
+<a class="brand" href="/"><img src="/img/bossdog-head.png" alt="">SJD Cards</a>
+<a href="buylist.html">Price my cards</a>
+<a href="inventory/">Inventory</a>
+<a href="how-it-works.html">How it works</a>
+<a href="submit.html">Submit</a>
+<button class="themebtn" type="button" id="themeBtn" title="Switch light / dark"><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
+</div></nav>
+<script>(function(){var b=document.getElementById("themeBtn"),r=document.documentElement;function lab(){b.setAttribute("aria-label",r.dataset.theme==="dark"?"Switch to light mode":"Switch to dark mode")}lab();b.onclick=function(){r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("sjd_theme",r.dataset.theme)}catch(e){}lab()}})()</script>
+
+<header class="band"><div class="wrap">
+<h1>Check your submission</h1>
+<p>See where your cards are up to and add your tracking number.</p>
+</div></header>
+<main class="band"><div class="wrap">
+<form id="look" class="card" novalidate>
+ <h2>Find your submission</h2>
+ <div class="row2">
+  <div><label class="f" for="ref">Reference number</label><input type="text" id="ref" name="ref" placeholder="SJD-261218-ABCD" autocomplete="off" autocapitalize="characters" required></div>
+  <div><label class="f" for="email">Email you submitted with</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+ </div>
+ <div class="actions" style="margin-top:16px"><button type="submit" id="lookBtn">Check status</button><span id="looking" class="empty"></span></div>
+ <div class="err" id="err" role="alert"></div>
+</form>
+<section class="card" id="res" hidden aria-live="polite">
+ <h2 id="hello"></h2>
+ <p class="hint" style="margin:0">Reference <b id="rRef"></b> · updated <span id="rUpd"></span></p>
+ <ol class="steps" id="steps"></ol>
+ <p id="next" style="margin:4px 0 0"></p>
+</section>
+<form class="card" id="trk" hidden novalidate>
+ <h2>Tracking number</h2>
+ <p class="hint" id="trkNow" style="margin-top:0"></p>
+ <div class="row2">
+  <div><label class="f" for="tracking">Tracking number</label><input type="text" id="tracking" maxlength="60" autocomplete="off" required></div>
+  <div><label class="f" for="carrier">Carrier <small>(optional)</small></label><input type="text" id="carrier" maxlength="40" placeholder="e.g. Australia Post"></div>
+ </div>
+ <div class="actions" style="margin-top:16px"><button type="submit" id="trkBtn">Save tracking number</button></div>
+ <div class="err" id="trkErr" role="alert"></div><div class="okmsg" id="trkOk" role="status"></div>
+</form>
+<p class="hint" style="text-align:center">Can't find it? Check your reference in our emails (and your spam folder), or email <a href="mailto:sirjezzcards@gmail.com">sirjezzcards@gmail.com</a>.</p>
+</div></main>
+<footer>SJD Cards · Magic: The Gathering singles</footer>
+<script>
+{
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbwLgqb78QstuGjXBFVgV-VcTSy_yR5rhUcEvTBZZz9qX-qkNOOFSLaK3jnVihfDAaPm7w/exec';
+const $=id=>document.getElementById(id);
+const STEPS=[['new','Received','We have your list.'],['reviewing','Reviewing','We\'re checking prices and preparing your offer.'],['offer','Offer sent','Check your email for your offer. Accept it with the button in the email.'],['accepted','Accepted','Post your cards within 5 business days and add your tracking number below.'],['arrived','Cards arrived','We\'re checking and grading your cards, usually within 1 to 5 business days.'],['final','Final offer sent','Check your email for your final offer.'],['done','Paid / traded','All done. Thanks for selling with SJD Cards!']];
+const fmt=v=>{const d=new Date(v);return isNaN(d)?'':d.toLocaleDateString('en-AU',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'})};
+let who=null;
+const P=new URLSearchParams(location.search);if(P.get('ref'))$('ref').value=P.get('ref').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,40);
+if(!SCRIPT_URL){$('lookBtn').disabled=true;$('err').textContent='Status lookups are coming soon. In the meantime, check your email for updates.'}
+function show(d){$('res').hidden=false;$('hello').textContent=d.name?'Hi '+d.name:'Your submission';$('rRef').textContent=d.ref;$('rUpd').textContent=fmt(d.updated)||'recently';
+ const at={};for(const x of d.steps||[])at[x.s]=x.at;
+ if(d.status=='closed'){$('steps').innerHTML='';$('next').textContent='This submission is closed. Email us if you have any questions.';$('trk').hidden=true;return}
+ const ix=Math.max(0,STEPS.findIndex(x=>x[0]==d.status));
+ $('steps').innerHTML='';STEPS.forEach(([k,t,n],i)=>{const li=document.createElement('li');li.className=i<ix?'ok':i==ix?(k=='done'?'ok':'cur'):'';
+  const b=document.createElement('b');b.textContent=t;li.append(b);if(i<=ix&&at[k]){const sm=document.createElement('small');sm.textContent=fmt(at[k]);li.append(sm)}$('steps').append(li)});
+ $('next').textContent=STEPS[ix][2];
+ $('trk').hidden=!['offer','accepted'].includes(d.status);
+ $('trkNow').textContent=d.tracking?'We have: '+d.tracking+'. Saving a new one replaces it.':'Add it once you\'ve posted your cards. Please use tracked postage.'}
+$('look').addEventListener('submit',async e=>{e.preventDefault();$('err').textContent='';$('trkOk').textContent='';
+ const ref=$('ref').value.trim().toUpperCase(),email=$('email').value.trim();
+ if(!/^SJD-[A-Z0-9-]{4,}$/.test(ref)){$('err').textContent='Please enter your reference, like SJD-261218-ABCD.';return}
+ if(!/^\S+@\S+\.\S+$/.test(email)){$('err').textContent='Please enter the email you submitted with.';return}
+ $('lookBtn').disabled=true;$('looking').textContent='Checking…';
+ try{const r=await fetch(SCRIPT_URL+'?ref='+encodeURIComponent(ref)+'&email='+encodeURIComponent(email));const d=await r.json();
+  if(!d.ok){who=null;$('res').hidden=true;$('trk').hidden=true;$('err').textContent='We couldn\'t find a submission with that reference and email. New submissions can take a few hours to appear.';return}
+  who={ref,email};show(d)}
+ catch(err){$('err').textContent='Sorry, we couldn\'t check right now. Please try again shortly.'}
+ finally{$('lookBtn').disabled=!SCRIPT_URL;$('looking').textContent=''}});
+$('trk').addEventListener('submit',async e=>{e.preventDefault();$('trkErr').textContent='';$('trkOk').textContent='';
+ const tracking=$('tracking').value.trim();if(!who||!tracking){$('trkErr').textContent='Please enter your tracking number.';return}
+ $('trkBtn').disabled=true;
+ try{const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({tracking,carrier:$('carrier').value.trim()},who))});const d=await r.json();
+  if(!d.ok)throw 0;$('trkOk').textContent='Thanks, we\'ve got your tracking number.';$('trkNow').textContent='We have: '+tracking+($('carrier').value.trim()?' ('+$('carrier').value.trim()+')':'')+'.';$('tracking').value=''}
+ catch(err){$('trkErr').textContent='Sorry, that didn\'t save. Please try again, or reply to our email with your tracking number.'}
+ finally{$('trkBtn').disabled=false}});
+}
+</script>
+</body>
+</html>
