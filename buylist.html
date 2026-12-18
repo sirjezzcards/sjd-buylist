@@ -40,6 +40,7 @@ header p{margin:10px 0 0;color:#cbbbe6;max-width:60ch}
 .paste textarea::placeholder{color:#a996c9}.paste textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .paste .row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-bottom:8px}.paste .row small{color:#cbbbe6;font-size:13px;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:640px){.paste .row small{order:3;flex-basis:100%;white-space:normal}}.paste .plbl{color:#cbbbe6;font-size:14px;font-weight:600}.paste button.thin{min-height:32px;padding:0 14px;font-size:14px;border-radius:999px;margin-left:auto}
 .rangelink{color:var(--gold);font-weight:600}
+.cond{margin-top:18px}.cond .plbl{color:#cbbbe6;font-size:14px;font-weight:600;margin:0}.cond .plbl small{font-weight:400}header .chips{margin-top:8px}header .chip{color:#f3ecff;border-color:#57388a;background:#3a2160;min-height:36px}header .chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#241232}.cond .cnote{font-size:13px;color:#cbbbe6;margin:8px 0 0;max-width:none}.cond .cnote a{color:var(--gold);font-weight:600}
 .drop{display:block;margin-top:22px;border:2px dashed #7b5bb0;border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer;background:#3a2160;color:#efe6ff;font-weight:600}
 .drop small{display:block;font-weight:400;color:#cbbbe6;margin-top:4px}
 .drop.on{border-color:var(--gold);background:#4a2b78}.drop input{position:absolute;opacity:0;width:1px;height:1px}
@@ -75,6 +76,9 @@ header p{margin:10px 0 0;color:#cbbbe6;max-width:60ch}
 <div class="or">or paste a Moxfield list</div>
 <div class="paste"><div class="row"><label for="txt" class="plbl">Moxfield plain text export</label><small>Set code and number price that exact printing, otherwise the cheapest</small><button id="txtBtn" class="thin">Price this list</button></div>
 <textarea id="txt" spellcheck="false" placeholder="1 Sol Ring (CMM) 410&#10;1 Expedition Map (M3C) 292 *F*&#10;1 Ancient Tomb"></textarea></div>
+<div class="cond"><p class="plbl">Estimate your collection's condition <small>(optional)</small></p>
+<div class="chips" role="radiogroup" aria-label="Share of played cards"><button type="button" class="chip" data-p="0" aria-pressed="true">All Near Mint</button><button type="button" class="chip" data-p="0.1" aria-pressed="false">About 10%</button><button type="button" class="chip" data-p="0.25" aria-pressed="false">About 25%</button><button type="button" class="chip" data-p="0.5" aria-pressed="false">About half</button><button type="button" class="chip" data-p="0.85" aria-pressed="false">Most of it</button></div>
+<p class="cnote">We always grade every card ourselves, so this just gives you a more accurate estimate. Each condition step below Near Mint takes 10% off that card's offer, and this assumes your played cards average Lightly to Moderately Played. See our <a href="how-it-works.html#condition">condition guide</a>.</p></div>
 <div class="stat" id="csvStat"></div>
 </div></header>
 
@@ -118,6 +122,7 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
    <div class="orow"><span>Cash offer</span><b id="total">$0</b></div>
    <div class="orow trade"><span>Trade offer</span><b id="tradeVal">$0</b></div>
   </div>
+  <p class="adj" id="adj" hidden></p>
   <p class="lownote" id="lowNote" hidden></p>
   <div class="tots">
    <div class="tot"><p class="lbl">Cards $5 and up</p><div class="big" id="dTotal">$0</div><div class="sub" id="dSub">&nbsp;</div></div>
@@ -234,7 +239,7 @@ function render(){if(!cards.length){return}
  if(!idx){$('warn').textContent='Prices are still loading…';return}
  const R=last=calc();
  $('total').textContent=range(R.lo,R.hi);
- $('tradeVal').textContent=range(R.lo*1.1,R.hi*1.1);$('brkBtn').hidden=false;$('facts0').hidden=true;
+ $('tradeVal').textContent=range(R.lo*1.1,R.hi*1.1);$('brkBtn').hidden=false;$('facts0').hidden=true;showAdj();
  $('dTotal').textContent=range(R.D.lo,R.D.hi);$('bTotal').textContent=range(R.B.lo,R.B.hi);
  $('dSub').innerHTML=R.D.q?`<b>${pct(R)}</b> of ${money(R.ck)} Card Kingdom value.`:'No cards $5 and up.';
  $('bSub').textContent=R.B.q?'Paid at set rates.':'No cards under $5.';
@@ -251,7 +256,9 @@ async function loadCSV(file){try{const list=readManabox(await file.text());if(!l
 const D=$('drop');$('csvFile').onchange=e=>{e.target.files[0]&&loadCSV(e.target.files[0]);e.target.value=''};
 D.addEventListener('dragover',e=>{e.preventDefault();D.classList.add('on')});D.addEventListener('dragleave',()=>D.classList.remove('on'));
 D.addEventListener('drop',e=>{e.preventDefault();D.classList.remove('on');e.dataTransfer.files[0]&&loadCSV(e.dataTransfer.files[0])});
-let played=0;
+let played=0;const PLAY_CUT=0.15;
+function showAdj(){if(!last)return;const f=1-played*PLAY_CUT;$('adj').hidden=!played;$('adj').innerHTML=played?`With your condition estimate: <b>${range(last.lo*f,last.hi*f)}</b> cash, or <b>${range(last.lo*f*1.1,last.hi*f*1.1)}</b> in trade`:'';}
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{played=+b.dataset.p;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));showAdj()});
 const toOffer=()=>{const o=$('offer');if(o)setTimeout(()=>o.scrollIntoView({behavior:'smooth',block:'start'}),60)};
 const openRange=()=>{if(location.hash==='#range'){const d=$('range');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}}};window.addEventListener('hashchange',openRange);openRange();
 document.querySelectorAll('.rangelink').forEach(a=>a.onclick=e=>{e.preventDefault();history.replaceState(null,'','#range');openRange()});
