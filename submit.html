@@ -216,7 +216,8 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
   <li>Our email confirms your offer and tells you where to send your cards, or arranges a meet-up.</li>
   <li>Please don't post anything until then, and include your reference number when you do.</li>
  </ol>
- <div class="actions" style="justify-content:center"><a class="btn" href="how-it-works.html">Read how it works</a><a class="btn ghost" href="/">Back to home</a></div>
+ <div class="actions" style="justify-content:center"><button type="button" class="btn" id="pdfBtn">Save my submission as PDF</button><a class="btn ghost" href="how-it-works.html">Read how it works</a><a class="btn ghost" href="/">Back to home</a></div>
+ <p class="hint" id="pdfMsg" style="text-align:center;margin-top:8px"></p>
 </section>
 </div></main>
 <footer>SJD Cards · Magic: The Gathering singles</footer>
@@ -326,10 +327,31 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();$('err').textCo
   const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
    body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:`Reply by ${rb.short} | ${ref}${F.ref?' | REF '+F.ref:''}: ${F.payout}, ${sell?range(t.lo,t.hi):'no list'}${want.length?', wants '+want.length+' card'+(want.length>1?'s':''):''}`,from_name:'SJD Cards website',name:F.name,email:F.email,replyto:F.email,message:lastText,botcheck:''})});
   const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw new Error(j.message||'send failed');
+  snap={ref,rb,F,t:totals(),sell:sell&&JSON.parse(JSON.stringify(sell)),want:JSON.parse(JSON.stringify(want)),wt:wantTotal(),played:sell?playedLabel():''};
   save('sjd_sell',null);save('sjd_want',null);
   $('form').hidden=true;$('done').hidden=false;$('refOut').textContent=ref;$('rbOut').textContent=rb.long;window.scrollTo(0,0)}
  catch(err){$('err').textContent='Sorry, that didn\'t send. Please try again, or copy your submission and message us.';$('fallback').hidden=false}
  finally{$('sendBtn').disabled=false;$('sending').textContent=''}});
+let snap=null;
+$('pdfBtn').onclick=async()=>{if(!snap)return;const m=$('pdfMsg');m.textContent='Making your PDF…';
+ try{if(!window.jspdf)await new Promise((ok,no)=>{const x=document.createElement('script');x.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';x.onload=ok;x.onerror=no;document.head.appendChild(x)})}catch(e){m.textContent='The PDF maker couldn\'t load. Please try again.';return}
+ const S=snap,doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),W=210,M=16;let y=20;const asc=t=>String(t??'').replace(/[–—]/g,'-').replace(/[^\x20-\x7E]/g,'');
+ const nl=h=>{if(y+h>285){doc.addPage();y=18}};
+ const line=(t,size=10,bold=false,col=[40,30,60])=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...col);const L=doc.splitTextToSize(asc(t),W-2*M);nl(L.length*size*0.42+2);doc.text(L,M,y);y+=L.length*size*0.42+2};
+ const row=(cols,xs,size=9,bold=false)=>{nl(size*0.42+2);doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(40,30,60);cols.forEach((c,i)=>{const r=xs[i]<0;doc.text(asc(c),r?-xs[i]:xs[i],y,r?{align:'right'}:undefined)});y+=size*0.42+2};
+ const rule=()=>{nl(6);doc.setDrawColor(224,180,76);doc.setLineWidth(0.6);doc.line(M,y,W-M,y);y+=6};
+ const cut=(t,n)=>{t=asc(t);return t.length>n?t.slice(0,n-1)+'.':t};
+ line('SJD Cards - Submission',18,true);line(`Reference ${S.ref} - submitted ${new Date().toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'})} - we'll reply by ${S.rb.long}`,9,false,[110,100,130]);rule();
+ line(`${S.F.name} - ${S.F.email}`,10,true);line(`Wants: ${S.F.payout}. Delivery: ${S.F.delivery}.`,10);
+ if(S.sell){y+=2;row(['Cash estimate',range(S.t.lo,S.t.hi)],[M,-(W-M)],12,true);row(['Trade estimate (+10%)',range(S.t.lo*TRADE_LO,S.t.hi*TRADE_HI)],[M,-(W-M)],12,true);line(`Condition estimate: ${S.played}`,9,false,[110,100,130]);rule();
+  line('Your cards',12,true);row(['Qty','Card','Set','Cond','Offer each'],[M,M+12,M+118,M+140,-(W-M)],9,true);
+  for(const c of S.sell.cards){const f=condF(c.cond),dm=c.cond==='DMG';row([c.qty,cut(c.name,58),cut(c.set,12),c.cond||'NM',dm?'By hand':range(c.lo*f,c.hi*f)],[M,M+12,M+118,M+140,-(W-M)])}
+  for(const c of S.sell.missed||[])row([c.qty,cut(c.name,58),cut(c.set,12),'NM','By hand'],[M,M+12,M+118,M+140,-(W-M)])}
+ if(S.F.extra){y+=2;line('Anything else',12,true);line(S.F.extra,9)}
+ if(S.want.length){y+=2;rule();line(`Cards you want: ${money(S.wt)}`,12,true);row(['Qty','Card','Set','Cond','Price'],[M,M+12,M+118,M+140,-(W-M)],9,true);
+  for(const w of S.want)row([w.qty,cut(w.n,58),cut(w.s,12),w.c,money(w.p*w.qty)],[M,M+12,M+118,M+140,-(W-M)])}
+ y+=4;rule();line('This is an estimate. We confirm your offer by email and finalise it after grading your cards. Please don\'t post anything until we reply, and include your reference number when you do. sirjezzcards.com.au',8.5,false,[110,100,130]);
+ doc.save(`SJD Cards submission ${S.ref}.pdf`);m.textContent=''};
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(lastText);$('copyMsg').textContent='Copied.'}catch(e){$('copyMsg').textContent='Your browser blocked copying.'}};
 
 try{const r=new URLSearchParams(location.search).get('ref')||localStorage.getItem('sjd_ref');if(r)$('ref').value=r}catch(e){}
