@@ -42,7 +42,7 @@ h2.sec{font-size:clamp(26px,3.8vw,34px);margin:0 0 8px}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .steps li::before{content:counter(s);font-family:Cinzel,serif;font-weight:700;font-size:22px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:var(--gold)}
-.steps h3{font-family:Inter,sans-serif;font-size:17px;margin:2px 0 4px}.steps p{margin:0;color:var(--mute);font-size:15px}
+.steps h3{font-family:Inter,sans-serif;font-size:17px;margin:2px 0 4px}.steps p{margin:0 0 6px;color:var(--mute);font-size:15px}.steps p:last-child{margin-bottom:0}
 
 table.cond{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
 .cond th,.cond td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -63,7 +63,7 @@ table.cond{width:100%;border-collapse:collapse;background:var(--panel);border:1p
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--gold);line-height:1}
 .faq details[open] summary::after{content:"–"}
-.faq details p,.faq details ul{margin:0;padding:0 18px 14px;color:var(--mute)}
+.faq details p,.faq details ul{margin:0;padding:0 18px 10px;color:var(--mute)}.faq details p:last-child{padding-bottom:16px}.faq details a{color:var(--gold);font-weight:600}
 .faq details ul{padding-left:38px}
 
 .cta{background:var(--deep);color:#f3ecff;text-align:center}
@@ -94,7 +94,7 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
 
 <header class="band"><div class="wrap">
 <h1>Sell or trade your cards</h1>
-<p>Get an instant estimate from our price calculator, submit your list for review, and we'll confirm your offer before you send anything.</p>
+<p>Price your cards instantly, submit your list, and we'll confirm your offer before you send anything.</p>
 <div class="paths">
  <div class="path"><h2>Sell for cash</h2><p>Paid by bank transfer or PayID once we've checked your cards.</p><a class="tag" href="buylist.html">Price my cards &rarr;</a></div>
  <div class="path alt"><h2>Trade for our cards</h2><p>Swap your cards for singles from our inventory and get 10% more for them. Free postage on trades over $200.</p><a class="tag" href="inventory/">Browse inventory &rarr;</a></div>
@@ -103,20 +103,20 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
 
 <section class="band"><div class="wrap">
 <h2 class="sec" id="steps">How it works</h2>
-<p class="lead">Six steps from list to payment. Please don't post anything until we've replied to your submission. The minimum submission is $100.</p>
+<p class="lead">Six steps from list to payment. The minimum submission is $100, and please don't post anything until we've replied.</p>
 <ol class="steps">
- <li><div><h3>Price your cards</h3><p>Upload a ManaBox CSV or paste a Moxfield list into the <a href="buylist.html">price calculator</a>. It shows an offer range based on Card Kingdom's US retail prices, used as-is without converting to Australian dollars. While not perfect, Card Kingdom is one of the most widely used price references for Magic in Australia, and many stores here base their buy prices on it.</p></div></li>
- <li><div><h3>Submit for review</h3><p>Press <b>Submit for review</b> under your offer and choose cash or trade. We always grade every card ourselves. If you know some are played, you can tell us roughly how many to see a more accurate estimate, but it's optional. For a trade, add the cards you want from our <a href="inventory/">inventory</a>. You'll get a reference number.</p></div></li>
- <li><div><h3>We confirm your offer</h3><p>We check your list and reply by email, usually within 2 business days, with your confirmed offer and where to send your cards. Cards marked for manual review are priced at this point.</p></div></li>
- <li><div><h3>Send or bring your cards</h3><p>Post your cards within 5 days of our reply, packed as described below, or arrange a time to meet in Southern Adelaide. Include your reference number.</p></div></li>
- <li><div><h3>We grade and check your cards</h3><p>We match every card to your list and grade its condition, usually within 1 to 5 business days depending on size. Small collections of 100 cards or fewer are often done the same day, and well-organised collections are always quicker. If anything differs from your list, we'll email you an updated offer before going ahead.</p></div></li>
- <li><div><h3>Get paid or get your cards</h3><p>Once you accept the final offer, cash is paid by bank transfer or PayID within 2 business days. For trades, we send or hand over your new cards.</p></div></li>
+ <li><div><h3>Price your cards</h3><p>Upload a ManaBox CSV or paste a Moxfield list into the <a href="buylist.html">price calculator</a> for an instant offer range. You can also estimate your collection's condition there.</p><p>Offers are based on Card Kingdom's US retail prices, used as-is without converting to Australian dollars. While not perfect, Card Kingdom is one of the most widely used price references for Magic in Australia, and many stores here base their buy prices on it.</p></div></li>
+ <li><div><h3>Submit for review</h3><p>Press <b>Submit for review</b> under your offer, then choose cash, trade or a mix and add your details. For a trade, add the cards you want from our <a href="inventory/">inventory</a>.</p><p>Setting conditions is optional, since we always grade every card ourselves. You'll get a reference number when you submit.</p></div></li>
+ <li><div><h3>We confirm your offer</h3><p>We check your list and reply by email, usually within 2 business days, with your confirmed offer and where to send your cards.</p><p>Any cards marked for manual review are priced at this point.</p></div></li>
+ <li><div><h3>Send or bring your cards</h3><p>Post your cards within 5 days of our reply, packed as described <a href="#posting">below</a> with your reference number. Or arrange a time to meet in Southern Adelaide.</p></div></li>
+ <li><div><h3>We grade and check your cards</h3><p>We match every card to your list and grade it, usually within 1 to 5 business days. Collections of 100 cards or fewer are often done the same day, and well-sorted collections are always quicker.</p><p>If anything differs from your list, we'll email you an updated offer before going ahead.</p></div></li>
+ <li><div><h3>Get paid or get your cards</h3><p>Once you accept the final offer, cash is paid by bank transfer or PayID within 2 business days. For trades, we post or hand over your new cards, with free postage on trades over $200.</p></div></li>
 </ol>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
 <h2 class="sec" id="condition">Condition guide</h2>
-<p class="lead">We grade every card ourselves when it arrives, so you don't need to. The calculator assumes Near Mint, and each step down in condition takes 10% off that individual card's offer.</p>
+<p class="lead">We always grade every card ourselves when it arrives. The calculator assumes mostly Near Mint cards, and each step down in condition takes 10% off that card's offer.</p>
 <table class="cond">
 <thead><tr><th>Condition</th><th>Offer for that card</th><th>What it looks like</th></tr></thead>
 <tbody>
@@ -127,12 +127,12 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
 <tr><td>Damaged</td><td class="pay">Case by case</td><td>Tears, water damage, writing, heavy creases or bends, peeling foil, or ink damage. We'll make an offer after seeing it, or return it.</td></tr>
 </tbody>
 </table>
-<p class="note">Example: if the calculator offers $10.00 for a card in Near Mint, the same card in Moderately Played gets $8.00. When you submit, you can tell us roughly how much of your collection is played to see a more realistic estimate. Your final offer always comes from our own grading.</p>
+<p class="note">Example: a card offered at $10.00 in Near Mint gets $8.00 in Moderately Played. You can estimate your collection's condition in the price calculator or when you submit, but your final offer always comes from our own grading. A few lightly played cards in a larger collection usually won't change your offer.</p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
 <h2 class="sec" id="posting">Packing and posting</h2>
-<p class="lead">You pay postage and the cards are your responsibility until they reach us, so pack well and use tracked post for anything valuable.</p>
+<p class="lead">You pay postage, and cards are your responsibility until they reach us. Pack well and use tracked post for anything valuable.</p>
 <div class="pack">
  <div><h3>Sort and sleeve</h3><ul><li>Put cards in the same order as your submission</li><li>Penny sleeves for anything over $5</li><li>Toploaders aren't needed, but use them if you like</li></ul></div>
  <div><h3>Pack firmly</h3><ul><li>Old deck boxes or card boxes are perfect</li><li>Fill any gaps so cards can't slide around</li><li>No binders or loose cards</li></ul></div>
@@ -145,51 +145,51 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
 <h2 class="sec" id="faq">Frequently asked questions</h2>
 
 <h3>Pricing and offers</h3>
-<details><summary>How is my offer worked out?</summary><p>We start from Card Kingdom's current US retail price for each card, used without currency conversion, and pay a share of it. Higher-value and more desirable cards get a bigger share, because they're easier for us to trade and sell. Cards under $1.50 are bought at a flat bulk rate. Prices update every night.</p></details>
-<details><summary>Why do you use Card Kingdom's US prices without converting?</summary><p>While not perfect, Card Kingdom is one of the most widely used price references for Magic in Australia, and many stores here base their buy prices on it. Trade groups also commonly buy, sell and trade at Card Kingdom prices, so it's a figure most players already know and trust. Our own inventory is priced only a little above Card Kingdom for most cards, with a slightly higher margin on special cards such as Secret Lair and Reserved List, so both sides of a trade are measured on the same scale.</p></details>
-<details><summary>Why is my offer a range?</summary><p>Two reasons. The lower end covers cards that are slower for us to sell, so if we can't use a card as well as most, your offer still stays inside the range rather than dropping later. The range also allows for a few cards that aren't quite Near Mint. If a handful of cards in a bigger collection are lightly played, we'll usually keep your offer within the range instead of adjusting card by card.</p></details>
-<details><summary>Is the calculator price guaranteed?</summary><p>No. It's an instant estimate. Your offer is confirmed by email after we review your submission, and finalised once we've graded the cards.</p></details>
-<details><summary>Some cards say "manual review". What does that mean?</summary><p>Promos over $25 and Reserved List cards are priced by hand. Depending on how desirable they are, some will get a higher share, up to 100% of the Card Kingdom price, and some a lower one. We'll include them in your confirmed offer.</p></details>
-<details><summary>How are dual lands priced?</summary><p>The ten original dual lands (Underground Sea, Volcanic Island and so on) are paid at 100% of the Card Kingdom Near Mint price as a base. We review each one by hand to confirm its condition, and the usual condition steps apply.</p></details>
-<details><summary>Some of my cards couldn't be priced. What happens to them?</summary><p>Cards the calculator couldn't match are still sent through with your submission. We'll price them by hand, or tell you if we can't use them.</p></details>
+<details><summary>How is my offer worked out?</summary><p>We start from Card Kingdom's current US retail price for each card and pay a share of it, used without currency conversion.</p><p>Higher-value and more desirable cards get a bigger share, because they're easier for us to trade and sell. Cards under $1.50 are bought at a flat bulk rate.</p><p>Prices update every night.</p></details>
+<details><summary>Why do you use Card Kingdom's US prices without converting?</summary><p>While not perfect, Card Kingdom is one of the most widely used price references for Magic in Australia, and many stores here base their buy prices on it. Trade groups also commonly trade at Card Kingdom prices, so most players already know it.</p><p>Our inventory is priced only a little above Card Kingdom for most cards, with a slightly higher margin on special cards such as Secret Lair and Reserved List. That way both sides of a trade are measured on the same scale.</p></details>
+<details><summary>Why is my offer a range?</summary><p>The lower end covers cards that are slower for us to sell. If we can't use a card as well as most, your offer still stays inside the range rather than dropping later.</p><p>The range also allows for a few cards that aren't quite Near Mint. If a handful of cards in a bigger collection are lightly played, we'll usually keep your offer within the range instead of adjusting card by card.</p></details>
+<details><summary>Is the calculator price guaranteed?</summary><p>No, it's an instant estimate. We confirm your offer by email after reviewing your submission, and finalise it once we've graded the cards.</p></details>
+<details><summary>Some cards say "manual review". What does that mean?</summary><p>Promos over $25 and Reserved List cards are priced by hand. Depending on how desirable they are, some get a higher share, up to 100% of the Card Kingdom price, and some a lower one.</p><p>We include them in your confirmed offer.</p></details>
+<details><summary>How are dual lands priced?</summary><p>The ten original dual lands (Underground Sea, Volcanic Island and so on) are paid at 100% of the Card Kingdom Near Mint price as a base.</p><p>We review each one by hand to confirm its condition, and the usual condition steps apply.</p></details>
+<details><summary>Some of my cards couldn't be priced. What happens to them?</summary><p>They're still sent through with your submission. We'll price them by hand, or tell you if we can't use them.</p></details>
 <details><summary>How long is my offer valid for?</summary><p>Prices are held for 5 days from our confirmation email. If your cards are posted after that, we may re-check prices against the current market.</p></details>
 <details><summary>Is there a minimum?</summary><p>Yes. The minimum submission is $100.</p></details>
-<details><summary>Can I negotiate?</summary><p>Yes, on a whole collection or on higher-value cards such as dual lands. We generally don't negotiate on individual lower-value cards, because it takes too long to do card by card.</p></details>
+<details><summary>Can I negotiate?</summary><p>Yes, on a whole collection or on higher-value cards such as dual lands.</p><p>We generally don't negotiate on individual lower-value cards, because it takes too long to do card by card.</p></details>
 
 <h3>Condition</h3>
-<details><summary>Do I need to grade my cards?</summary><p>No. We always grade every card ourselves when it arrives. If you know some cards are played, you can tell us roughly how many when you submit. That's optional and just shows you a more accurate estimate.</p></details>
-<details><summary>How does condition change my offer?</summary><p>Near Mint gets the full offer for that card. Each step down takes 10% off that individual card's offer: Lightly Played is the offer less 10%, Moderately Played less 20%, and Heavily Played less 30%. Damaged cards are case by case. A few lightly played cards in a larger collection usually won't change your offer. See the condition guide above.</p></details>
-<details><summary>What if my cards grade lower than expected?</summary><p>We'll email you a revised offer showing what changed. You can accept it, or ask for those cards back. Return postage is at your cost, but if you'd rather not pay it, you can choose one of the returned cards for us to keep instead to cover the postage.</p></details>
+<details><summary>Do I need to grade my cards?</summary><p>No. We always grade every card ourselves when it arrives.</p><p>If you know some cards are played, you can estimate your collection's condition in the price calculator or when you submit. That's optional and just shows you a more accurate estimate.</p></details>
+<details><summary>How does condition change my offer?</summary><p>Near Mint gets the full offer. Each step down takes 10% off that card's offer: Lightly Played less 10%, Moderately Played less 20%, Heavily Played less 30%. Damaged cards are case by case.</p><p>A few lightly played cards in a larger collection usually won't change your offer. See the <a href="#condition">condition guide</a> above.</p></details>
+<details><summary>What if my cards grade lower than expected?</summary><p>We'll email you a revised offer showing what changed. You can accept it, or ask for those cards back.</p><p>Return postage is at your cost. If you'd rather not pay it, you can choose one of the returned cards for us to keep instead.</p></details>
 
 <h3>Sending your cards</h3>
 <details><summary>Where do I send my cards?</summary><p>The postal address is in your confirmation email. Please wait for that email before posting anything, and post within 5 days of it.</p></details>
-<details><summary>Can I bring my cards in person?</summary><p>Yes. We're in Southern Adelaide. Choose "In person" on the submission form and we'll arrange a time and place by email. We grade the cards together, and you can be paid or swap cards on the spot.</p></details>
-<details><summary>Who pays for postage?</summary><p>You do. Cards are your responsibility until they reach us, so we recommend Australia Post tracked postage, and insurance for high-value lots.</p></details>
-<details><summary>Do I need toploaders?</summary><p>No. Penny sleeves are enough, and old deck boxes make great packaging. Use toploaders if you'd like to. Please don't send binders.</p></details>
-<details><summary>Can I send cards that weren't on my submission?</summary><p>Yes, but pack them separately from your submitted cards and label them as extra, so we can tell them apart. We'll make an offer on them, or return them at your cost.</p></details>
-<details><summary>How long does checking take?</summary><p>Usually 1 to 5 business days, depending on size. Small collections of 100 cards or fewer are often done the same day. Cards sorted in the same order as your submission are always quicker.</p></details>
+<details><summary>Can I bring my cards in person?</summary><p>Yes. We're in Southern Adelaide. Choose "In person" on the submission form and we'll arrange a time and place by email.</p><p>We grade the cards together, and you can be paid or swap cards on the spot.</p></details>
+<details><summary>Who pays for postage?</summary><p>You do, and cards are your responsibility until they reach us. We recommend Australia Post tracked postage, and insurance for high-value lots.</p></details>
+<details><summary>Do I need toploaders?</summary><p>No. Penny sleeves are enough, and old deck boxes make great packaging. Use toploaders if you like, but please don't send binders.</p></details>
+<details><summary>Can I send cards that weren't on my submission?</summary><p>Yes, but pack them separately from your submitted cards and label them "extra". We'll make an offer on them, or return them at your cost.</p></details>
+<details><summary>How long does checking take?</summary><p>Usually 1 to 5 business days, depending on size. Collections of 100 cards or fewer are often done the same day, and cards sorted in the same order as your submission are always quicker.</p></details>
 
 <h3>Payment</h3>
-<details><summary>How and when do I get paid?</summary><p>By bank transfer or PayID, within 2 business days of you accepting the final offer. We never pay before receiving and grading the cards.</p></details>
+<details><summary>How and when do I get paid?</summary><p>By bank transfer or PayID, within 2 business days of accepting your final offer.</p><p>We always receive and grade the cards before paying.</p></details>
 <details><summary>Can I be paid in cash?</summary><p>For in-person handovers, cash may be possible. Mention it in your notes and we'll confirm.</p></details>
 <details><summary>Can I take part cash, part trade?</summary><p>Yes. Choose "Not sure / mix" on the form and tell us in the notes how you'd like to split it.</p></details>
 
 <h3>Trading</h3>
-<details><summary>How does trading work?</summary><p>Your cards are worth 10% more when you take our cards instead of cash. It can be more when you trade high-value cards for a larger number of smaller cards. We post your trade cards free on trades over $200. Add the cards you want from our <a href="inventory/">inventory</a> using "Add to list", then submit them together with your list. We'll confirm the trade in our reply.</p></details>
-<details><summary>How are your inventory cards valued in a trade?</summary><p>At the price shown on the inventory page. Your cards are valued at the calculator price plus the trade bonus.</p></details>
-<details><summary>Can I buy cards from your inventory?</summary><p>Not at the moment. The inventory is for trades only, so cards can't be bought outright through this website.</p></details>
-<details><summary>Is the inventory up to date?</summary><p>Stock and prices are updated regularly, and the inventory page shows when it was last updated. Very occasionally a card may have just sold. If so, we'll let you know and you can pick a replacement.</p></details>
-<details><summary>How do I get my trade cards?</summary><p>In person in Southern Adelaide, or we post them to you. Return postage will be confirmed in your offer.</p></details>
+<details><summary>How does trading work?</summary><p>Your cards are worth 10% more when you take our cards instead of cash, and sometimes more when trading high-value cards for several smaller ones.</p><p>Add the cards you want from our <a href="inventory/">inventory</a> using "Add to list", then submit them with your own list. We'll confirm the trade in our reply.</p><p>We post your trade cards free on trades over $200.</p></details>
+<details><summary>How are your inventory cards valued in a trade?</summary><p>At the price shown on the inventory page. Your cards are valued at the calculator price plus the 10% trade bonus.</p></details>
+<details><summary>Can I buy cards from your inventory?</summary><p>We don't usually sell through this site. For high-end cards or orders over $100, email <a href="mailto:sirjezzcards@gmail.com">sirjezzcards@gmail.com</a> and we may be able to arrange a sale.</p><p>These cards are live on eBay, so prices are firm and cards aren't held until paid. Postage is $6.</p></details>
+<details><summary>Is the inventory up to date?</summary><p>It's updated regularly, and the inventory page shows when. Very occasionally a card may have just sold. If so, we'll let you know and you can pick a replacement.</p></details>
+<details><summary>How do I get my trade cards?</summary><p>In person in Southern Adelaide, or we post them to you. Postage is free on trades over $200. Otherwise we'll confirm the postage cost in your offer.</p></details>
 
 <h3>Other questions</h3>
-<details id="english"><summary>Do you buy non-English cards?</summary><p>We buy English cards only, with a very small number of exceptions. We buy the original dual lands in any language, and some non-English staples at a steep discount. If you have non-English cards, list them under "Anything else" on the submission form and we'll let you know.</p></details>
+<details id="english"><summary>Do you buy non-English cards?</summary><p>English cards only, with a few exceptions: the original dual lands in any language, and some non-English staples at a steep discount.</p><p>If you have non-English cards, list them under "Anything else" on the submission form and we'll let you know.</p></details>
 <details><summary>Do you buy signed, altered or misprinted cards?</summary><p>We'll look at them by hand. Signatures and alters usually reduce the value unless they're by the original artist, so they're often priced as played.</p></details>
 <details><summary>Do you buy graded (slabbed) cards?</summary><p>Sometimes. Send us the details in your notes and we'll make an offer separately.</p></details>
-<details><summary>Do you buy bulk?</summary><p>Yes. Rares and mythics under $1.50 are 25c each, and commons and uncommons are 1.5c each. We expect bulk to be Near Mint, and bulk in poor condition will be rejected.</p></details>
-<details><summary>Do you buy sealed product?</summary><p>We don't normally buy sealed product, but we're always happy to take a look. Tell us what you have in your notes.</p></details>
-<details><summary>What about fakes and proxies?</summary><p>We check every card. Counterfeit cards are not returned: they're destroyed. Obvious proxies can be sent back to you at your cost.</p></details>
-<details><summary>How do I export my collection from ManaBox?</summary><p>In ManaBox, open the binder or list you want to sell and use its export option to save a CSV file. Then upload that file to the price calculator. From Moxfield, export your deck or collection as plain text and paste it in.</p></details>
-<details><summary>Can I cancel?</summary><p>Yes, any time before you post your cards. After that, we'll return them, and you pay the return postage.</p></details>
+<details><summary>Do you buy bulk?</summary><p>Yes. Rares and mythics under $1.50 are 25c each, and commons and uncommons are 1.5c each.</p><p>We expect bulk to be Near Mint, and bulk in poor condition will be rejected.</p></details>
+<details><summary>Do you buy sealed product?</summary><p>Not normally, but we're always happy to take a look. Tell us what you have in your notes.</p></details>
+<details><summary>What about fakes and proxies?</summary><p>We check every card. Counterfeits are destroyed, not returned. Obvious proxies can be sent back to you at your cost.</p></details>
+<details><summary>How do I export my collection from ManaBox?</summary><p>In ManaBox, open the binder or list you want to sell and export it as a CSV file, then upload that file to the price calculator.</p><p>From Moxfield, export your deck or collection as plain text and paste it in.</p></details>
+<details><summary>Can I cancel?</summary><p>Yes, any time before you post your cards. After that, we'll return them and you pay the return postage.</p></details>
 <details><summary>What do you do with my details?</summary><p>We only use them to handle your submission and pay you. We never share them.</p></details>
 </div></section>
 
