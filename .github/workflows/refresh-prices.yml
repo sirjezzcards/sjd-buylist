@@ -17,10 +17,23 @@ jobs:
         run: curl -sSfL --retry 3 -A "SJDCardsBuylist/1.0" -o pricelist.json https://api.cardkingdom.com/api/v2/pricelist
       - name: Build ck-prices.json
         run: python3 build_prices.py pricelist.json ck-prices.json
+      - name: Download market data (MTGJSON and Cardmarket)
+        id: market
+        continue-on-error: true
+        run: |
+          curl -sSfL --retry 3 -o AllPrices.json.xz https://mtgjson.com/api/v5/AllPrices.json.xz
+          curl -sSfL --retry 3 -o AllIdentifiers.json.xz https://mtgjson.com/api/v5/AllIdentifiers.json.xz
+          curl -sSfL --retry 3 -o cm_guide.json https://downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_1.json
+      - name: Build demand.json (how fast cards sell)
+        if: steps.market.outcome == 'success'
+        continue-on-error: true
+        run: |
+          pip install --quiet ijson
+          python3 build_demand.py AllPrices.json.xz AllIdentifiers.json.xz cm_guide.json ck-prices.json demand.json
       - name: Re-price the inventory (CK x1.15, special cards x1.25)
         run: python3 reprice_inventory.py inventory/cards.json ck-prices.json
       - name: Save the new prices
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: Refresh Card Kingdom prices
-          file_pattern: ck-prices.json inventory/cards.json
+          file_pattern: ck-prices.json inventory/cards.json demand.json
