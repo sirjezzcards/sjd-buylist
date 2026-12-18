@@ -251,8 +251,8 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
 const WEB3FORMS_KEY='11866368-400d-4652-ae7d-91ee3a34c6a1';
 const CONDS=[['NM','NM / VG',1],['LP','SP / LP',.9],['MP','MP',.8],['HP','HP',.7],['DMG','Damaged (case by case)',0]];
 const TRADE_LO=1.10,TRADE_HI=1.10,PLAY_CUT=0.15,MIN=100;
-/* FAST TRACK: approved straight away if net cash is under CASH_MAX, red-flag cards are under RED_MAX and orange under ORANGE_MAX of the value of cards Card Kingdom prices at FLAG_FROM or more, no more than UNMATCHED_MAX cards couldn't be priced, and no damaged cards or "Anything else" notes. */
-const CASH_MAX=2000,RED_MAX=0.05,ORANGE_MAX=0.60,FLAG_FROM=5,UNMATCHED_MAX=5,ADDRESS='SJD Cards, 65 Edward Beck Drive, Sheidow Park SA 5158';
+/* FAST TRACK: approved straight away if net cash is under CASH_MAX, red-flag cards are under RED_MAX of the value, orange is under ORANGE_MAX (or under ORANGE_SLOW_MAX counting only orange cards that aren't fast sellers) of cards Card Kingdom prices at FLAG_FROM or more, no more than UNMATCHED_MAX cards couldn't be priced, and no damaged cards or "Anything else" notes. */
+const CASH_MAX=2000,RED_MAX=0.10,ORANGE_MAX=0.60,ORANGE_SLOW_MAX=0.30,FLAG_FROM=5,UNMATCHED_MAX=5,ADDRESS='SJD Cards, 65 Edward Beck Drive, Sheidow Park SA 5158';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -282,12 +282,12 @@ function payoutV(){return(document.querySelector('input[name=payout]:checked')||
 // Net cash we'd pay out: nothing for trades, otherwise the top of the cash range less any inventory cards taken.
 function netCash(){const t=totals();return payoutV()==='Trade'?0:Math.max(0,t.hi-wantTotal()/TRADE_HI)}
 function fastTrack(){const r=[];if(!sell){r.push('no calculator list');return{ok:false,why:r}}
- const t=totals();let base=0,red=0,org=0;
- for(const c of sell.cards){if(!(c.ck>=FLAG_FROM))continue;const v=c.ck*c.qty;base+=v;const f=String(c.dm||'').split(' ')[0];if(f==='r')red+=v;else if(f==='a')org+=v}
+ const t=totals();let base=0,red=0,org=0,orgSlow=0;
+ for(const c of sell.cards){if(!(c.ck>=FLAG_FROM))continue;const v=c.ck*c.qty;base+=v;const f=String(c.dm||'').split(' ')[0];const sp=String(c.dm||'').split(' ')[1];if(f==='r')red+=v;else if(f==='a'){org+=v;if(sp!=='f')orgSlow+=v}}
  const nc=netCash();
  if(nc>=CASH_MAX)r.push('net cash $'+Math.ceil(nc)+' (limit $'+CASH_MAX+')');
  if(base&&red/base>=RED_MAX)r.push('red flags '+Math.round(red/base*100)+'% of value');
- if(base&&org/base>=ORANGE_MAX)r.push('orange flags '+Math.round(org/base*100)+'% of value');
+ if(base&&org/base>=ORANGE_MAX&&orgSlow/base>=ORANGE_SLOW_MAX)r.push('orange flags '+Math.round(org/base*100)+'% of value ('+Math.round(orgSlow/base*100)+'% not fast sellers)');
  if(t.manual)r.push('damaged cards');
  const um=(sell.missed||[]).reduce((a,c)=>a+c.qty,0);if(um>UNMATCHED_MAX)r.push(um+' unmatched cards (limit '+UNMATCHED_MAX+')');
  if(($('extra').value||'').trim())r.push('"Anything else" filled in');
