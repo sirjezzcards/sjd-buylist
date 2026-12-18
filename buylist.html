@@ -80,7 +80,7 @@ header p{margin:10px 0 0;color:#cbbbe6;max-width:60ch}
 <textarea id="txt" spellcheck="false" placeholder="1 Sol Ring (CMM) 410&#10;1 Expedition Map (M3C) 292 *F*&#10;1 Ancient Tomb"></textarea></div>
 <div class="cond"><p class="plbl">Estimate your collection's condition <small>(optional)</small></p>
 <div class="chips" role="radiogroup" aria-label="Share of played cards"><button type="button" class="chip" data-p="0" aria-pressed="true">Fresh from the pack</button><button type="button" class="chip" data-p="0.1" aria-pressed="false">A little loved <small>~10%</small></button><button type="button" class="chip" data-p="0.25" aria-pressed="false">Well played <small>~25%</small></button><button type="button" class="chip" data-p="0.5" aria-pressed="false">Battle-worn <small>~50%</small></button><button type="button" class="chip" data-p="0.85" aria-pressed="false">I play unsleeved</button></div>
-<p class="cnote">We always grade every card ourselves, so this just gives you a more accurate estimate. Each condition step below Near Mint takes 10% off that card's offer, and this assumes your played cards average Lightly to Moderately Played. See our <a href="how-it-works.html#condition">condition guide</a>.</p></div>
+<p class="cnote">We always grade every card ourselves, so this just gives you a more accurate estimate. Each condition step below Near Mint takes 10% off that card's offer, and this assumes your played cards average Lightly to Moderately Played. See our <a href="how-it-works.html#condition">condition guide</a>. Want to set conditions card by card? You can do that when you submit.</p></div>
 <div class="stat" id="csvStat"></div>
 </div></header>
 
@@ -233,17 +233,14 @@ function calc(){let lo=0,hi=0,q=0,miss=0,missQ=0,rl=0,ck=0,ckAll=0,ckLow=0,ckMid
   if(!r){miss++;missQ+=c.qty;missed.push(c);continue}
   const g=r.g;(by[g]=by[g]||{lo:0,hi:0,q:0});by[g].lo+=r.lo*c.qty;by[g].hi+=r.hi*c.qty;by[g].q+=c.qty;const T=BULK.has(g)?B:D;T.lo+=r.lo*c.qty;T.hi+=r.hi*c.qty;T.q+=c.qty;if(T===D)ck+=p*c.qty;ckAll+=p*c.qty;if(p<5){ckLow+=p*c.qty;qLow+=c.qty}else if(p<7.5)ckMid+=p*c.qty;lo+=r.lo*c.qty;hi+=r.hi*c.qty;if(isRL(c.name))rl+=c.qty}
  const r2=v=>Math.round(v*100)/100;return{lo:r2(lo),hi:r2(hi),q,miss,missQ,rl,by,missed,D,B,ck,ckAll,ckLow,ckMid,qLow}}
-const pct=R=>{if(!R.ck)return'';const a=Math.round(R.D.lo/R.ck*100),b=Math.round(R.D.hi/R.ck*100);return a===b?a+'%':a+'–'+b+'%'};
+const pct=(R,f=1)=>{if(!R.ck)return'';const a=Math.round(R.D.lo*f/R.ck*100),b=Math.round(R.D.hi*f/R.ck*100);return a===b?a+'%':a+'–'+b+'%'};
 const range=(lo,hi)=>money(lo)===money(hi)?money(lo):money(lo)+' – '+money(hi);
 document.addEventListener('click',e=>{if(e.target.id!=='brkBtn')return;const b=e.target,o=$('brk').hidden;$('brk').hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'Hide breakdown ▴':'Show breakdown ▾'});
 function render(){if(!cards.length){return}
  if(!idx){$('warn').textContent='Prices are still loading…';return}
  const R=last=calc();
  $('brkBtn').hidden=false;$('facts0').hidden=true;showAdj();
- $('dTotal').textContent=range(R.D.lo,R.D.hi);$('bTotal').textContent=range(R.B.lo,R.B.hi);
- $('dSub').innerHTML=R.D.q?`<b>${pct(R)}</b> of ${money(R.ck)} Card Kingdom value.`:'No cards $5 and up.';
- $('bSub').textContent=R.B.q?'Paid at set rates.':'No cards under $5.';
- const share=R.ck?R.D.hi/R.ck:1;$('lowNote').hidden=!(R.ck&&share<0.7);
+  const share=R.ck?R.D.hi/R.ck:1;$('lowNote').hidden=!(R.ck&&share<0.7);
  if(!$('lowNote').hidden){const why=R.ckMid/R.ck>=0.2?`a lot of the value is in <b>$5–$7.49 cards</b>, which are paid at a flat 60%`:`more of the value is in cheaper cards than usual`;
   $('lowNote').innerHTML=`Most offers come in above 70% of Card Kingdom value. This one is about <b>${Math.round(share*100)}%</b> because ${why}.`}
  $('facts').innerHTML=`<span><b>${R.q.toLocaleString()}</b> cards</span>${R.rl?`<span><b>${R.rl}</b> Reserve List</span>`:''}<span>${esc(fileName)}</span>`;
@@ -258,7 +255,11 @@ D.addEventListener('dragover',e=>{e.preventDefault();D.classList.add('on')});D.a
 D.addEventListener('drop',e=>{e.preventDefault();D.classList.remove('on');e.dataTransfer.files[0]&&loadCSV(e.dataTransfer.files[0])});
 let played=0;const PLAY_CUT=0.15;
 function showAdj(){if(!last)return;const f=1-played*PLAY_CUT;$('total').textContent=range(last.lo*f,last.hi*f);$('tradeVal').textContent=range(last.lo*f*1.1,last.hi*f*1.1);
- $('totalNM').hidden=$('tradeNM').hidden=!played;$('totalNM').textContent='All Near Mint: '+range(last.lo,last.hi);$('tradeNM').textContent='All Near Mint: '+range(last.lo*1.1,last.hi*1.1)}
+ $('totalNM').hidden=$('tradeNM').hidden=!played;$('totalNM').textContent='All Near Mint: '+range(last.lo,last.hi);$('tradeNM').textContent='All Near Mint: '+range(last.lo*1.1,last.hi*1.1);
+ const R=last,nm=(lo,hi)=>played?`<br><small class="nmv">All Near Mint: ${range(lo,hi)}</small>`:'';
+ $('dTotal').textContent=range(R.D.lo*f,R.D.hi*f);$('bTotal').textContent=range(R.B.lo*f,R.B.hi*f);
+ $('dSub').innerHTML=R.D.q?`<b>${pct(R,f)}</b> of ${money(R.ck)} Card Kingdom Near Mint value.${nm(R.D.lo,R.D.hi)}`:'No cards $5 and up.';
+ $('bSub').innerHTML=R.B.q?`Paid at set rates.${nm(R.B.lo,R.B.hi)}`:'No cards under $5.'}
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{played=+b.dataset.p;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));showAdj()});
 const toOffer=()=>{const o=$('offer');if(o)setTimeout(()=>o.scrollIntoView({behavior:'smooth',block:'start'}),60)};
 const openRange=()=>{if(location.hash==='#range'){const d=$('range');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}}};window.addEventListener('hashchange',openRange);openRange();
@@ -279,7 +280,7 @@ $('pdfBtn').onclick=async()=>{if(!last){$('actMsg').textContent='Upload a CSV or
  const rule=()=>{doc.setDrawColor(224,180,76);doc.setLineWidth(0.6);doc.line(M,y,W-M,y);y+=6};
  line('SJD Cards - Buylist offer',20,true);line(`${fileName} - ${last.q.toLocaleString()} cards - ${new Date().toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'})}`,10,false,[110,100,130]);y+=2;rule();
  const f=1-played*PLAY_CUT;row('Cash offer',range(last.lo*f,last.hi*f),14,true);row('Trade offer (+10%)',range(last.lo*f*1.1,last.hi*f*1.1),14,true);if(played){line(`Includes your condition estimate. All Near Mint: ${range(last.lo,last.hi)} cash, ${range(last.lo*1.1,last.hi*1.1)} trade.`,9,false,[110,100,130])}y+=2;
- row('Cards $5 and up',range(last.D.lo,last.D.hi));if(last.ck)line(`${pct(last)} of ${money(last.ck)} Card Kingdom value`,9,false,[110,100,130]);row('Cards under $5',range(last.B.lo,last.B.hi));y+=2;rule();
+ row('Cards $5 and up',range(last.D.lo*f,last.D.hi*f));if(last.ck)line(`${pct(last,f)} of ${money(last.ck)} Card Kingdom Near Mint value`,9,false,[110,100,130]);row('Cards under $5',range(last.B.lo*f,last.B.hi*f));y+=2;rule();
  line('Breakdown',12,true);GROUPS.filter(g=>last.by[g]).forEach(g=>row(`${g}  (x${last.by[g].q.toLocaleString()})`,range(last.by[g].lo,last.by[g].hi),10));
  if(last.missed.length){y+=3;line('To be priced by hand (not included above)',12,true);last.missed.forEach(c=>line(`${c.qty}x ${c.name} (${c.set}${c.cn?' #'+c.cn:''})${c.foilType?' '+c.foilType:''}`,9))}
  y+=4;rule();line('This is an instant estimate based on Card Kingdom prices and mostly Near Mint cards. Your offer is confirmed after we review your submission and grade your cards. sirjezzcards.com.au',9,false,[110,100,130]);
