@@ -180,7 +180,6 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
   <div><label class="f" for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
   <div><label class="f" for="phone">Phone <small>(optional)</small></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
   <div><label class="f" for="ref">Referral code <small>(optional)</small></label><input type="text" id="ref" name="ref" maxlength="40" autocomplete="off" placeholder="e.g. a friend's name or code"></div>
-  <div><label class="f" for="where">Suburb or town</label><input type="text" id="where" name="where" autocomplete="address-level2" placeholder="e.g. Glenelg" required></div>
   <div><label class="f" for="state">State or territory</label><select id="state" name="state" autocomplete="address-level1" required>
    <option value="">Choose…</option>
    <option value="SA">South Australia</option>
@@ -292,14 +291,14 @@ function replyBy(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-AU',{t
  const d=new Date(Date.UTC(+p.year,+p.month-1,+p.day,12));let n=0;while(n<2){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w!==0&&w!==6)n++}
  return{long:d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),short:d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})}}
 function buildText(ref,F,rb){const t=totals(),L=[];
- L.push(`REPLY BY: ${rb.long} (2 business days)`,'',`Reference: ${ref}`,`Name: ${F.name}`,`Email: ${F.email}`,`Phone: ${F.phone||'-'}`,`Location: ${F.where}, ${F.state}`,`Referral code: ${F.ref||'-'}`,`Wants: ${F.payout}`,`Delivery: ${F.delivery}`,'');
+ L.push(`REPLY BY: ${rb.long} (2 business days)`,'',`Reference: ${ref}`,`Name: ${F.name}`,`Email: ${F.email}`,`Phone: ${F.phone||'-'}`,`Location: ${F.state}`,`Referral code: ${F.ref||'-'}`,`Wants: ${F.payout}`,`Delivery: ${F.delivery}`,'');
  if(sell){const nc=sell.cards.reduce((a,c)=>a+c.qty,0)+(sell.missed||[]).reduce((a,c)=>a+c.qty,0);
   L.push(`YOUR CARDS: ${nc} cards from ${sell.source||'list'}`,`Played share: ${playedLabel()}`,`Cash estimate: ${range(t.lo,t.hi)}${t.manual?' + damaged cards by hand':''}`,`Trade estimate: ${range(t.lo*TRADE_LO,t.hi*TRADE_HI)}`,'');
   L.push('--- CARDS CSV (copy from the next line down to END CSV into a .csv file) ---');
-  L.push(csvRow(['Quantity','Name','Set code','Collector number','Foil','Condition','CK price each','Offer low each','Offer high each','Offer low total','Offer high total','Status']));
+  L.push(csvRow(['Quantity','Name','Set code','Collector number','Foil','Condition','CK price each','Offer low each','Offer high each','Offer low total','Offer high total','Status','Group']));
   for(const c of sell.cards){const f=condF(c.cond),dm=c.cond==='DMG';
-   L.push(csvRow([c.qty,c.name,c.set,c.cn,c.foil,c.cond&&c.cond!=='NM'?c.cond:'NM (assumed)',n2(c.ck),dm?'':n2(c.lo*f),dm?'':n2(c.hi*f),dm?'':n2(c.lo*f*c.qty),dm?'':n2(c.hi*f*c.qty),dm?'Damaged - price by hand':c.manual?'Manual review: '+c.g:c.slow?'Priced (slower seller)':'Priced']))}
-  for(const c of sell.missed||[])L.push(csvRow([c.qty,c.name,c.set,c.cn,c.foil,'NM (assumed)','','','','','','Not matched - price by hand']));
+   L.push(csvRow([c.qty,c.name,c.set,c.cn,c.foil,c.cond&&c.cond!=='NM'?c.cond:'NM (assumed)',n2(c.ck),dm?'':n2(c.lo*f),dm?'':n2(c.hi*f),dm?'':n2(c.lo*f*c.qty),dm?'':n2(c.hi*f*c.qty),dm?'Damaged - price by hand':c.manual?'Manual review: '+c.g:c.slow?'Priced (slower seller)':'Priced',c.g||'']))}
+  for(const c of sell.missed||[])L.push(csvRow([c.qty,c.name,c.set,c.cn,c.foil,'NM (assumed)','','','','','','Not matched - price by hand','']));
   L.push('--- END CSV ---','')}else L.push('YOUR CARDS: no calculator list','');
  if(F.extra)L.push('ANYTHING ELSE:',F.extra,'');
  if(want.length){L.push(`CARDS WANTED FROM INVENTORY: ${want.reduce((a,w)=>a+w.qty,0)} card(s), ${money(wantTotal())}`,'','--- WANTED CSV ---');
@@ -312,8 +311,8 @@ function buildText(ref,F,rb){const t=totals(),L=[];
 let lastText='';
 $('form').addEventListener('submit',async e=>{e.preventDefault();$('err').textContent='';
  const F=Object.fromEntries(new FormData($('form')).entries());
- for(const k of ['name','email','phone','where','state','ref','notes','extra'])F[k]=(F[k]||'').trim();
- if(!F.name||!F.email||!F.where||!F.state){$('err').textContent='Please fill in your name, email, suburb, and state or territory.';return}
+ for(const k of ['name','email','phone','state','ref','notes','extra'])F[k]=(F[k]||'').trim();
+ if(!F.name||!F.email||!F.state){$('err').textContent='Please fill in your name, email, and state or territory.';return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(F.email)){$('err').textContent='Please check your email address.';$('email').focus();return}
  if(!sell&&!F.extra&&!want.length){$('err').textContent='Add your cards from the price calculator, describe them under "Anything else", or add cards from our inventory.';return}
  if(want.length&&!sell&&!F.extra){$('err').textContent='Inventory cards are available as trades only. Add your own cards from the price calculator, or describe them under "Anything else".';return}
