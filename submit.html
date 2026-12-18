@@ -87,7 +87,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
 button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:1px solid #ffffff38;background:transparent;color:#e9dcff;cursor:pointer;display:grid;place-items:center;box-shadow:none}button.themebtn:hover{border-color:#e8b53e;color:#e8b53e;background:transparent}button.themebtn svg{width:18px;height:18px}:root[data-theme=dark] .ico-moon,:root[data-theme=light] .ico-sun{display:none}
 .condh{font-size:16px;margin:14px 0 2px}
 .chip small{font-weight:400;opacity:.75;margin-left:4px;font-size:12px}
-.ftok{color:var(--gold);font-weight:700;margin:0 0 12px}.addr{border:1px solid var(--gold);border-radius:12px;padding:14px 18px;margin:10px auto 6px;max-width:340px;text-align:center;font-size:18px;font-weight:600;line-height:1.5}
+.ftok{color:var(--gold);font-weight:700;margin:0 0 8px;text-wrap:balance}.ftmsg{margin:0 0 14px;text-wrap:balance}.miss,.hint{text-wrap:pretty}.check span{text-wrap:balance}.addr{border:1px solid var(--gold);border-radius:12px;padding:14px 18px;margin:10px auto 6px;max-width:340px;text-align:center;font-size:18px;font-weight:600;line-height:1.5}
 </style>
 <script>try{const r=new URLSearchParams(location.search).get('ref');if(r)localStorage.setItem('sjd_ref',r.trim().slice(0,40))}catch(e){}</script>
 </head>
@@ -170,7 +170,7 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
 <section class="card">
  <h2><span class="n">4</span>Getting the cards to us</h2>
  <div class="opts">
-  <label class="opt"><input type="radio" name="delivery" value="Post" checked><b>Post</b><span>Post within 5 days of approval. Tracked is recommended.</span></label>
+  <label class="opt"><input type="radio" name="delivery" value="Post" checked><b>Post</b><span>Post within 5 days of approval.</span></label>
   <label class="opt"><input type="radio" name="delivery" value="In person"><b>In person</b><span>Southern Adelaide. We'll arrange a time and place by email</span></label>
  </div>
 </section>
@@ -201,9 +201,11 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
 <section class="card">
  <h2><span class="n">6</span>Fast track</h2>
  <div id="ftYes" hidden>
-  <p class="ftok">&#10003; Your list is approved straight away. Post your cards as soon as you submit.</p>
+  <p class="ftok">&#10003; Your order is eligible for fast&nbsp;track</p>
+  <p class="ftmsg">Happy with the offer range? <span id="ftPay">Add your PayID and post</span><span id="ftPostOnly" hidden>Post</span> your cards straight&nbsp;away.</p>
   <div id="payBox"><label class="f" for="payid">Your PayID <small>(phone number, email or ABN)</small></label><input type="text" id="payid" name="payid" maxlength="80" autocomplete="off">
   <p class="miss">We pay to this PayID as soon as your cards are checked. Only your PayID, never bank account details or passwords.</p></div>
+  <p class="miss">If your cards' condition doesn't match your list, the price may still change. If that takes it below the offer range, we'll contact&nbsp;you.</p>
  </div>
  <p class="hint" id="ftNo" style="margin:0 0 12px">We'll check your list first and email you within 2 business days. Larger or more specialised lists get a quick look before you post.</p>
  <label class="check" style="margin-top:14px"><input type="checkbox" id="review" name="review" value="Yes"><span>Please check my list before I post. This adds up to 2 business days.</span></label>
@@ -301,7 +303,7 @@ function fastTrack(){const r=[];if(!sell){r.push('no calculator list');return{ok
  if(FT.state==='loading')r.push('checking fast track');else if(!FT.on)r.push(FT.state==='error'?'fast track unavailable':'fast track paused');else if(nc>0&&FT.used+nc>FT_CAP)r.push('fast track budget reached');
  if($('review').checked)r.push('seller asked for a check');
  return{ok:!r.length,why:r,red:base?red/base:0,org:base?org/base:0,nc}}
-function renderFt(){const f=fastTrack();$('ftYes').hidden=!f.ok;$('ftNo').hidden=f.ok;$('payBox').hidden=!(f.ok&&netCash()>0);
+function renderFt(){const f=fastTrack();$('ftYes').hidden=!f.ok;$('ftNo').hidden=f.ok;$('payBox').hidden=!(f.ok&&netCash()>0);$('ftPay').hidden=$('payBox').hidden;$('ftPostOnly').hidden=!$('payBox').hidden;
  $('ftNo').textContent=$('review').checked?"We'll check your list first and email you within 2 business days.":"We'll check your list first and email you within 2 business days. Larger or more specialised lists get a quick look before you post."}
 
 function renderSell(){
