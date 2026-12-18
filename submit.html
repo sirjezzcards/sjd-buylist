@@ -85,6 +85,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:1px solid #ffffff38;background:transparent;color:#e9dcff;cursor:pointer;display:grid;place-items:center;box-shadow:none}button.themebtn:hover{border-color:#e8b53e;color:#e8b53e;background:transparent}button.themebtn svg{width:18px;height:18px}:root[data-theme=dark] .ico-moon,:root[data-theme=light] .ico-sun{display:none}
 .condh{font-size:16px;margin:14px 0 2px}
+.chip small{font-weight:400;opacity:.75;margin-left:4px;font-size:12px}
 </style>
 <script>try{const r=new URLSearchParams(location.search).get('ref');if(r)localStorage.setItem('sjd_ref',r.trim().slice(0,40))}catch(e){}</script>
 </head>
@@ -126,7 +127,7 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
   <p class="hint">From <b id="srcName"></b>. We always grade every card ourselves when they arrive. Choosing a condition below is optional and just gives you a more accurate estimate.</p>
   <h3 class="condh">Estimate your collection's condition</h3>
   <div class="chips" role="radiogroup" aria-label="Share of played cards">
-   <button type="button" class="chip" data-p="0" aria-pressed="true">All Near Mint</button><button type="button" class="chip" data-p="0.1" aria-pressed="false">About 10%</button><button type="button" class="chip" data-p="0.25" aria-pressed="false">About 25%</button><button type="button" class="chip" data-p="0.5" aria-pressed="false">About half</button><button type="button" class="chip" data-p="0.85" aria-pressed="false">Most of it</button><button type="button" class="chip" data-p="-1" aria-pressed="false">Not sure</button>
+   <button type="button" class="chip" data-p="0" aria-pressed="true">Fresh from the pack</button><button type="button" class="chip" data-p="0.1" aria-pressed="false">A little loved <small>~10%</small></button><button type="button" class="chip" data-p="0.25" aria-pressed="false">Well played <small>~25%</small></button><button type="button" class="chip" data-p="0.5" aria-pressed="false">Battle-worn <small>~50%</small></button><button type="button" class="chip" data-p="0.85" aria-pressed="false">I play unsleeved</button><button type="button" class="chip" data-p="-1" aria-pressed="false">Not sure</button>
   </div>
   <p class="miss" style="margin-top:4px">Each condition step below Near Mint takes 10% off that card's offer. This estimate assumes your played cards average Lightly to Moderately Played. See our <a href="how-it-works.html#condition">condition guide</a>.</p>
   <details class="adv" id="adv"><summary>Set condition of cards individually <span class="chev" aria-hidden="true"></span></summary>

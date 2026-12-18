@@ -22,6 +22,7 @@ button:focus-visible,label:focus-within{outline:3px solid var(--gold);outline-of
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:1px solid #ffffff38;background:transparent;color:#e9dcff;cursor:pointer;display:grid;place-items:center;box-shadow:none}button.themebtn:hover{border-color:#e8b53e;color:#e8b53e;background:transparent}button.themebtn svg{width:18px;height:18px}:root[data-theme=dark] .ico-moon,:root[data-theme=light] .ico-sun{display:none}
+.chip small{font-weight:400;opacity:.75;margin-left:4px;font-size:12px}
 </style><script>try{const r=new URLSearchParams(location.search).get('ref');if(r)localStorage.setItem('sjd_ref',r.trim().slice(0,40))}catch(e){}</script>
 </head><body>
 
@@ -77,7 +78,7 @@ header p{margin:10px 0 0;color:#cbbbe6;max-width:60ch}
 <div class="paste"><div class="row"><label for="txt" class="plbl">Moxfield plain text export</label><small>Set code and number price that exact printing, otherwise the cheapest</small><button id="txtBtn" class="thin">Price this list</button></div>
 <textarea id="txt" spellcheck="false" placeholder="1 Sol Ring (CMM) 410&#10;1 Expedition Map (M3C) 292 *F*&#10;1 Ancient Tomb"></textarea></div>
 <div class="cond"><p class="plbl">Estimate your collection's condition <small>(optional)</small></p>
-<div class="chips" role="radiogroup" aria-label="Share of played cards"><button type="button" class="chip" data-p="0" aria-pressed="true">All Near Mint</button><button type="button" class="chip" data-p="0.1" aria-pressed="false">About 10%</button><button type="button" class="chip" data-p="0.25" aria-pressed="false">About 25%</button><button type="button" class="chip" data-p="0.5" aria-pressed="false">About half</button><button type="button" class="chip" data-p="0.85" aria-pressed="false">Most of it</button></div>
+<div class="chips" role="radiogroup" aria-label="Share of played cards"><button type="button" class="chip" data-p="0" aria-pressed="true">Fresh from the pack</button><button type="button" class="chip" data-p="0.1" aria-pressed="false">A little loved <small>~10%</small></button><button type="button" class="chip" data-p="0.25" aria-pressed="false">Well played <small>~25%</small></button><button type="button" class="chip" data-p="0.5" aria-pressed="false">Battle-worn <small>~50%</small></button><button type="button" class="chip" data-p="0.85" aria-pressed="false">I play unsleeved</button></div>
 <p class="cnote">We always grade every card ourselves, so this just gives you a more accurate estimate. Each condition step below Near Mint takes 10% off that card's offer, and this assumes your played cards average Lightly to Moderately Played. See our <a href="how-it-works.html#condition">condition guide</a>.</p></div>
 <div class="stat" id="csvStat"></div>
 </div></header>
