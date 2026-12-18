@@ -87,7 +87,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
 button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:1px solid #ffffff38;background:transparent;color:#e9dcff;cursor:pointer;display:grid;place-items:center;box-shadow:none}button.themebtn:hover{border-color:#e8b53e;color:#e8b53e;background:transparent}button.themebtn svg{width:18px;height:18px}:root[data-theme=dark] .ico-moon,:root[data-theme=light] .ico-sun{display:none}
 .condh{font-size:16px;margin:14px 0 2px}
 .chip small{font-weight:400;opacity:.75;margin-left:4px;font-size:12px}
-.ftok{color:var(--gold);font-weight:700;margin:0 0 8px;text-wrap:balance}.ftmsg{margin:0 0 14px;text-wrap:balance}.miss,.hint{text-wrap:pretty}.check span{text-wrap:balance}.addr{border:1px solid var(--gold);border-radius:12px;padding:14px 18px;margin:10px auto 6px;max-width:340px;text-align:center;font-size:18px;font-weight:600;line-height:1.5}
+.ftok{color:var(--gold);font-weight:700;margin:0 0 12px}.addr{border:1px solid var(--gold);border-radius:12px;padding:14px 18px;margin:10px auto 6px;max-width:340px;text-align:center;font-size:18px;font-weight:600;line-height:1.5}
 </style>
 <script>try{const r=new URLSearchParams(location.search).get('ref');if(r)localStorage.setItem('sjd_ref',r.trim().slice(0,40))}catch(e){}</script>
 </head>
@@ -170,7 +170,7 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
 <section class="card">
  <h2><span class="n">4</span>Getting the cards to us</h2>
  <div class="opts">
-  <label class="opt"><input type="radio" name="delivery" value="Post" checked><b>Post</b><span>Post within 5 days of approval.</span></label>
+  <label class="opt"><input type="radio" name="delivery" value="Post" checked><b>Post</b><span>Post within 5 days of approval. Tracked is recommended.</span></label>
   <label class="opt"><input type="radio" name="delivery" value="In person"><b>In person</b><span>Southern Adelaide. We'll arrange a time and place by email</span></label>
  </div>
 </section>
@@ -201,11 +201,9 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
 <section class="card">
  <h2><span class="n">6</span>Fast track</h2>
  <div id="ftYes" hidden>
-  <p class="ftok">&#10003; Your order is eligible for fast&nbsp;track</p>
-  <p class="ftmsg">Happy with the offer range? <span id="ftPay">Add your PayID and post</span><span id="ftPost" hidden>Post</span> your cards straight&nbsp;away.</p>
+  <p class="ftok">&#10003; Your list is approved straight away. Post your cards as soon as you submit.</p>
   <div id="payBox"><label class="f" for="payid">Your PayID <small>(phone number, email or ABN)</small></label><input type="text" id="payid" name="payid" maxlength="80" autocomplete="off">
   <p class="miss">We pay to this PayID as soon as your cards are checked. Only your PayID, never bank account details or passwords.</p></div>
-  <p class="miss">If your cards' condition doesn't match your list, the price may still change. If that takes it below the offer range, we'll contact&nbsp;you.</p>
  </div>
  <p class="hint" id="ftNo" style="margin:0 0 12px">We'll check your list first and email you within 2 business days. Larger or more specialised lists get a quick look before you post.</p>
  <label class="check" style="margin-top:14px"><input type="checkbox" id="review" name="review" value="Yes"><span>Please check my list before I post. This adds up to 2 business days.</span></label>
@@ -254,6 +252,11 @@ const WEB3FORMS_KEY='11866368-400d-4652-ae7d-91ee3a34c6a1';
 const CONDS=[['NM','NM / VG',1],['LP','SP / LP',.9],['MP','MP',.8],['HP','HP',.7],['DMG','Damaged (case by case)',0]];
 const TRADE_LO=1.10,TRADE_HI=1.10,PLAY_CUT=0.15,MIN=100;
 /* FAST TRACK: approved straight away if net cash is under CASH_MAX, red-flag cards are under RED_MAX of the value, orange is under ORANGE_MAX (or under ORANGE_SLOW_MAX counting only orange cards that aren't fast sellers) of cards Card Kingdom prices at FLAG_FROM or more, no more than UNMATCHED_MAX cards couldn't be priced, and no damaged cards or "Anything else" notes. */
+/* FAST TRACK BUDGET: fast-track cash is capped at FT_CAP until SJD turns fast track back on in the review dashboard.
+   The switch and running total live in the status Apps Script (file SJD-FASTTRACK.json + tracking sheet rows). Trades over TRADE_MAX always get a review. */
+const STATUS_URL='https://script.google.com/macros/s/AKfycbwLgqb78QstuGjXBFVgV-VcTSy_yR5rhUcEvTBZZz9qX-qkNOOFSLaK3jnVihfDAaPm7w/exec',FT_CAP=4000,TRADE_MAX=1000;
+let FT={state:'loading',on:false,used:0,epoch:''};
+async function ftLoad(){try{const r=await fetch(STATUS_URL+'?ref=SJD-FASTTRACK&email=fasttrack');const d=await r.json();if(!d.ok)throw 0;const p=String(d.tracking||'').split('|');const used=p[0]==='FT'&&p[1]===d.updated?+p[2]||0:0;FT={state:'ok',on:d.status==='on'&&used<FT_CAP,used,epoch:d.updated}}catch(e){FT={state:'error',on:false,used:0,epoch:''}}return FT}
 const CASH_MAX=2000,RED_MAX=0.10,ORANGE_MAX=0.60,ORANGE_SLOW_MAX=0.30,FLAG_FROM=5,UNMATCHED_MAX=5,ADDRESS='SJD Cards, 65 Edward Beck Drive, Sheidow Park SA 5158';
 
 const $=id=>document.getElementById(id);
@@ -294,9 +297,11 @@ function fastTrack(){const r=[];if(!sell){r.push('no calculator list');return{ok
  const um=(sell.missed||[]).reduce((a,c)=>a+c.qty,0);if(um>UNMATCHED_MAX)r.push(um+' unmatched cards (limit '+UNMATCHED_MAX+')');
  if(($('extra').value||'').trim())r.push('"Anything else" filled in');
  if(t.hi<MIN)r.push('under minimum');
+ const tv=payoutV()==='Trade'?t.hi*TRADE_HI:Math.min(wantTotal(),t.hi*TRADE_HI);if(tv>TRADE_MAX)r.push('trade over $'+TRADE_MAX+' ($'+Math.ceil(tv)+')');
+ if(FT.state==='loading')r.push('checking fast track');else if(!FT.on)r.push(FT.state==='error'?'fast track unavailable':'fast track paused');else if(nc>0&&FT.used+nc>FT_CAP)r.push('fast track budget reached');
  if($('review').checked)r.push('seller asked for a check');
  return{ok:!r.length,why:r,red:base?red/base:0,org:base?org/base:0,nc}}
-function renderFt(){const f=fastTrack();$('ftYes').hidden=!f.ok;$('ftNo').hidden=f.ok;$('payBox').hidden=!(f.ok&&netCash()>0);$('ftPay').hidden=$('payBox').hidden;$('ftPost').hidden=!$('payBox').hidden;
+function renderFt(){const f=fastTrack();$('ftYes').hidden=!f.ok;$('ftNo').hidden=f.ok;$('payBox').hidden=!(f.ok&&netCash()>0);
  $('ftNo').textContent=$('review').checked?"We'll check your list first and email you within 2 business days.":"We'll check your list first and email you within 2 business days. Larger or more specialised lists get a quick look before you post."}
 
 function renderSell(){
@@ -341,10 +346,10 @@ function buildText(ref,F,rb){const t=totals(),L=[];
  if(sell){const nc=sell.cards.reduce((a,c)=>a+c.qty,0)+(sell.missed||[]).reduce((a,c)=>a+c.qty,0);
   L.push(`YOUR CARDS: ${nc} cards from ${sell.source||'list'}`,`Played share: ${playedLabel()}`,`Cash estimate: ${range(t.lo,t.hi)}${t.manual?' + damaged cards by hand':''}`,`Trade estimate: ${range(t.lo*TRADE_LO,t.hi*TRADE_HI)}`,'');
   L.push('--- CARDS CSV (copy from the next line down to END CSV into a .csv file) ---');
-  L.push(csvRow(['Quantity','Name','Set code','Collector number','Foil','Condition','CK price each','Offer low each','Offer high each','Offer low total','Offer high total','Status','Group','Demand']));
+  L.push(csvRow(['Quantity','Name','Set code','Set name','Collector number','Foil','Condition','CK price each','Offer low each','Offer high each','Offer low total','Offer high total','Status','Group','Demand']));
   for(const c of sell.cards){const f=condF(c.cond),dm=c.cond==='DMG';
-   L.push(csvRow([c.qty,c.name,c.set,c.cn,c.foil,c.cond&&c.cond!=='NM'?c.cond:'NM (assumed)',n2(c.ck),dm?'':n2(c.lo*f),dm?'':n2(c.hi*f),dm?'':n2(c.lo*f*c.qty),dm?'':n2(c.hi*f*c.qty),dm?'Damaged - price by hand':c.manual?'Manual review: '+c.g:c.slow?'Priced (slower seller)':'Priced',c.g||'',c.dm||'']))}
-  for(const c of sell.missed||[])L.push(csvRow([c.qty,c.name,c.set,c.cn,c.foil,'NM (assumed)','','','','','','Not matched - price by hand','']));
+   L.push(csvRow([c.qty,c.name,c.code||c.set,c.set,c.cn,c.foil,c.cond&&c.cond!=='NM'?c.cond:'NM (assumed)',n2(c.ck),dm?'':n2(c.lo*f),dm?'':n2(c.hi*f),dm?'':n2(c.lo*f*c.qty),dm?'':n2(c.hi*f*c.qty),dm?'Damaged - price by hand':c.manual?'Manual review: '+c.g:c.slow?'Priced (slower seller)':'Priced',c.g||'',c.dm||'']))}
+  for(const c of sell.missed||[])L.push(csvRow([c.qty,c.name,c.code||c.set,c.set,c.cn,c.foil,'NM (assumed)','','','','','','Not matched - price by hand','']));
   L.push('--- END CSV ---','')}else L.push('YOUR CARDS: no calculator list','');
  if(F.extra)L.push('ANYTHING ELSE:',F.extra,'');
  if(want.length){L.push(`CARDS WANTED FROM INVENTORY: ${want.reduce((a,w)=>a+w.qty,0)} card(s), ${money(wantTotal())}`,'','--- WANTED CSV ---');
@@ -376,11 +381,14 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();$('err').textCo
   const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw new Error(j.message||'send failed');
   snap={ref,rb,F,t:totals(),sell:sell&&JSON.parse(JSON.stringify(sell)),want:JSON.parse(JSON.stringify(want)),wt:wantTotal(),played:sell?playedLabel():''};
   save('sjd_sell',null);save('sjd_want',null);
+  if(F.ft.ok&&(F.ft.nc||0)>0)ftRecord(F.ft.nc,ref);
   $('form').hidden=true;$('done').hidden=false;$('refOut').textContent=ref;document.querySelectorAll('.stl').forEach(a=>a.href='status.html?ref='+encodeURIComponent(ref));$('rbOut').textContent=rb.long;
   $('doneFt').hidden=!F.ft.ok;$('doneRv').hidden=F.ft.ok;
   if(F.ft.ok&&F.delivery==='In person'){$('ftHead').textContent='You\'re approved. We\'ll email you to arrange a time and place.';$('addrBox').hidden=true;$('ftPost').textContent='Bring your cards with your reference number.'}window.scrollTo(0,0)}
  catch(err){$('err').textContent='Sorry, that didn\'t send. Please try again, or copy your submission and message us.';$('fallback').hidden=false}
  finally{$('sendBtn').disabled=false;$('sending').textContent=''}});
+async function ftRecord(nc,ref){try{const f=await ftLoad();if(f.state!=='ok')return;await fetch(STATUS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ref:'SJD-FASTTRACK',email:'fasttrack',tracking:'FT|'+f.epoch+'|'+(Math.round((f.used+nc)*100)/100),carrier:'',note:ref})})}catch(e){}}
+ftLoad().then(renderFt);
 let snap=null;
 $('pdfBtn').onclick=async()=>{if(!snap)return;const m=$('pdfMsg');m.textContent='Making your PDF…';
  try{if(!window.jspdf)await new Promise((ok,no)=>{const x=document.createElement('script');x.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';x.onload=ok;x.onerror=no;document.head.appendChild(x)})}catch(e){m.textContent='The PDF maker couldn\'t load. Please try again.';return}

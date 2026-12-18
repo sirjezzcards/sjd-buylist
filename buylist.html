@@ -279,7 +279,7 @@ const openRange=()=>{if(location.hash==='#range'){const d=$('range');if(d){d.ope
 document.querySelectorAll('.rangelink').forEach(a=>a.onclick=e=>{e.preventDefault();history.replaceState(null,'','#range');openRange()});
 $('submitBtn').onclick=()=>{if(!last||!cards.length){$('actMsg').textContent='Upload a CSV or paste a list first.';return}
  const MAN=new Set(),out=[],missed=[];
- for(const c of cards){const p=c.src==='text'?c.ck:lookup(c,idx),r=priceCard(p,c,S);const base={qty:c.qty,name:c.name,set:c.set||c.code||'',cn:c.cn||'',foil:c.foilType||''};
+ for(const c of cards){const p=c.src==='text'?c.ck:lookup(c,idx),r=priceCard(p,c,S);const base={qty:c.qty,name:c.name,set:c.set||c.code||'',code:c.code||'',cn:c.cn||'',foil:c.foilType||''};
   if(!r){missed.push(base);continue}out.push({...base,ck:p,dm:p>=10?demandOf(c):'',lo:r.lo,hi:r.hi,g:r.g,manual:MAN.has(r.g),slow:r.slow,cond:'NM'})}
  out.sort((a,b)=>b.hi-a.hi);
  try{localStorage.setItem('sjd_sell',JSON.stringify({source:fileName,at:new Date().toISOString(),cards:out,missed,played}))}catch(e){$('actMsg').textContent='Your browser blocked saving the list. Try another browser.';return}
