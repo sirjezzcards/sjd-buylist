@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){var t="dark";try{t=localStorage.getItem("sjd_theme")||"dark"}catch(e){}document.documentElement.dataset.theme=t})()</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Accept your offer | SJD Cards</title>
+<meta name="description" content="Accept your SJD Cards offer.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f0fa,#140c22);--panel:light-dark(#fff,#1f1433);--ink:light-dark(#1d1430,#efe9fa);--mute:light-dark(#62577a,#b3a6cc);--line:light-dark(#ddd3ec,#3a2b55);--deep:#2b1748;--gold:#e0b44c;--warn:light-dark(#a8461c,#ff9a6b);--ok:light-dark(#1f7a4d,#7fe3b0);--field:light-dark(#faf8fd,#170e27)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cinzel,Georgia,serif;line-height:1.1}
+a{color:inherit}
+.wrap{max-width:900px;margin:0 auto}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nav{background:#1a0d2c;color:#e9dcff;font-size:15px}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px);max-width:none}
+.nav .brand{font-family:Cinzel,serif;font-weight:700;font-size:18px;text-decoration:none;color:#fff;margin-right:auto}
+.nav .brand{display:inline-flex;align-items:center;gap:10px}.nav .brand img{width:34px;height:34px;border-radius:50%}
+.nav a{text-decoration:none;color:#d6c6e8;padding:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.chip{min-height:40px;padding:0 14px;border-radius:999px;background:transparent;color:inherit;border:1px solid var(--line);font-weight:600;font-size:14px}.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#241232}
+details.adv{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:0 14px}details.adv summary{cursor:pointer;font-weight:600;min-height:46px;display:flex;align-items:center;gap:10px;list-style:none}details.adv summary::-webkit-details-marker{display:none}.chev{margin-left:auto;width:10px;height:10px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg) translateY(-3px);transition:transform .15s}details.adv[open] .chev{transform:rotate(225deg) translateY(-3px)}details.adv[open]{padding-bottom:14px}
+.sum strong small.or{display:block;font:500 14px/1.4 Inter,sans-serif;color:var(--mute);margin-top:4px}
+.tbl td.rm{width:44px;padding:4px}.x{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:transparent;border:1px solid var(--line);color:var(--mute);font-size:15px}.x:hover{border-color:var(--warn);color:var(--warn)}
+.warnbox{color:var(--warn);font-size:15px;margin-top:10px}.nav a:hover,.nav a[aria-current]{color:var(--gold)}
+header{background:radial-gradient(ellipse at 20% 0,#4b2470 0,#2a1640 60%,#1a0d2c 100%);color:#f6eefc}
+header h1{font-size:clamp(32px,5.5vw,48px);margin:0;color:#fff}
+header p{color:#d6c6e8;max-width:62ch;margin:10px 0 0}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);margin-bottom:18px}
+.card h2{font-size:22px;margin:0 0 4px;display:flex;align-items:center;gap:12px}
+.card h2 .n{font-size:16px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:var(--gold);flex:none}
+.hint{color:var(--mute);font-size:15px;margin:0 0 16px}
+label.f{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+label.f small{font-weight:400;color:var(--mute)}
+input[type=text],input[type=email],input[type=tel],textarea,select{font:inherit;font-size:16px;color:inherit;width:100%;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--field)}
+textarea{min-height:110px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px 16px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.opt{position:relative;display:block;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px 14px 46px;cursor:pointer;background:var(--field)}
+.opt input{position:absolute;left:16px;top:17px;width:20px;height:20px;accent-color:var(--gold)}
+.opt b{display:block}.opt span{font-size:14px;color:var(--mute)}
+.opt:has(input:checked){border-color:var(--gold);background:light-dark(#fdf8ec,#2a1d38)}
+button,.btn{font:inherit;font-weight:600;min-height:46px;padding:0 20px;border-radius:10px;border:1px solid var(--gold);background:var(--gold);color:#241232;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.ghost,.btn.ghost{background:transparent;color:inherit;border-color:var(--line)}
+button.mini{min-height:36px;padding:0 12px;font-size:14px}
+button:disabled{opacity:.5;cursor:default}
+
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);text-align:left;padding:8px 8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.num,.tbl th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl select{min-height:38px;padding:4px 8px;width:auto}
+.tbl small{color:var(--mute)}
+.scroll{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.scroll .tbl th{position:sticky;top:0;background:var(--panel)}
+@media(max-width:620px){.tbl .hide-sm{display:none}}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+.bar label{font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.bar select{width:auto;min-height:38px;padding:4px 8px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:16px}
+.sum div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sum div.main{border-color:var(--gold);background:light-dark(#fdf8ec,#2a1d38)}
+.sum p{margin:0;font-size:13px;color:var(--mute)}.sum strong{font-family:Cinzel,serif;font-size:22px;display:block;margin-top:2px}
+.empty{color:var(--mute);font-size:15px;margin:0}.wbtn{margin-top:14px;width:100%}@media(min-width:600px){.wbtn{width:auto}}
+.miss{margin-top:14px;font-size:14px;color:var(--mute)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--gold);flex:none}
+.err{color:var(--warn);font-size:15px;margin-top:10px}
+.ok{color:var(--ok)}
+.done{text-align:center}
+.done .ref{font-family:Cinzel,serif;font-size:clamp(30px,6vw,44px);margin:10px 0;color:var(--gold)}
+.done ol{text-align:left;max-width:520px;margin:18px auto;color:var(--mute)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.hp{position:absolute;left:-9999px}
+footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:1px solid #ffffff38;background:transparent;color:#e9dcff;cursor:pointer;display:grid;place-items:center;box-shadow:none}button.themebtn:hover{border-color:#e8b53e;color:#e8b53e;background:transparent}button.themebtn svg{width:18px;height:18px}:root[data-theme=dark] .ico-moon,:root[data-theme=light] .ico-sun{display:none}
+.condh{font-size:16px;margin:14px 0 2px}
+.chip small{font-weight:400;opacity:.75;margin-left:4px;font-size:12px}
+</style>
+<script>try{const r=new URLSearchParams(location.search).get('ref');if(r)localStorage.setItem('sjd_ref',r.trim().slice(0,40))}catch(e){}</script>
+<style>#offerCard .ref{font-family:Cinzel,serif;font-size:28px;color:var(--gold);margin:4px 0}</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="wrap">
+<a class="brand" href="/"><img src="/img/bossdog-head.png" alt="">SJD Cards</a>
+<a href="buylist.html">Price my cards</a>
+<a href="inventory/">Inventory</a>
+<a href="how-it-works.html">How it works</a>
+<a href="submit.html">Submit</a>
+<button class="themebtn" type="button" id="themeBtn" title="Switch light / dark"><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
+</div></nav>
+<script>(function(){var b=document.getElementById("themeBtn"),r=document.documentElement;function lab(){b.setAttribute("aria-label",r.dataset.theme==="dark"?"Switch to light mode":"Switch to dark mode")}lab();b.onclick=function(){r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("sjd_theme",r.dataset.theme)}catch(e){}lab()}})()</script>
+
+<header class="band"><div class="wrap">
+<h1>Accept your offer</h1>
+<p>Confirm your offer below and we'll get ready for your cards.</p>
+</div></header>
+<main class="band"><div class="wrap">
+<form id="form" novalidate>
+<section class="card" id="offerCard">
+ <h2>Your offer</h2>
+ <p class="hint" id="noRef" hidden>This link is missing its reference number. Please use the button in our offer email, or reply to that email to accept.</p>
+ <div id="hasRef">
+  <p class="hint" style="margin:0">Reference</p>
+  <div class="ref" id="refOut"></div>
+  <div class="sum" id="amts">
+   <div><p>Cash</p><strong id="cashOut">-</strong></div>
+   <div><p>Trade credit (+10%)</p><strong id="tradeOut">-</strong></div>
+  </div>
+ </div>
+</section>
+<section class="card">
+ <h2>How would you like to be paid?</h2>
+ <label class="opt"><input type="radio" name="payout" value="Cash" checked><b>Cash</b><span>Bank transfer or PayID once we've checked your cards</span></label>
+ <label class="opt"><input type="radio" name="payout" value="Trade"><b>Trade</b><span>Credit toward cards from our inventory, 10% extra value</span></label>
+ <label class="opt"><input type="radio" name="payout" value="Mix"><b>A mix</b><span>Tell us how you'd like to split it below</span></label>
+ <div style="margin-top:14px"><label class="f" for="tracking">Tracking number <small>(optional, you can send it later)</small></label><input type="text" id="tracking" name="tracking" maxlength="60" autocomplete="off"></div>
+ <div style="margin-top:14px"><label class="f" for="notes">Notes <small>(optional)</small></label><textarea id="notes" name="notes" placeholder="e.g. how you'd like to split cash and trade"></textarea></div>
+</section>
+<section class="card">
+ <label class="check"><input type="checkbox" id="agree" required><span><b>I accept this offer</b> and will send the cards within 5 business days and provide tracking details.</span></label>
+ <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+ <div class="actions" style="margin-top:16px"><button type="submit" id="sendBtn">Accept offer</button><span id="sending" class="empty"></span></div>
+ <div class="err" id="err" role="alert"></div>
+</section>
+</form>
+<section class="card done" id="done" hidden>
+ <h2 style="justify-content:center">Thanks, offer accepted</h2>
+ <p class="hint" style="margin:0;text-align:center">Reference</p>
+ <div class="ref" id="refDone"></div>
+ <ol>
+  <li>Post your cards within 5 business days to the address in our offer email, with your reference number inside.</li>
+  <li>Use tracked postage and reply to our email with your tracking number if you didn't add it here.</li>
+  <li>We'll check and grade your cards (usually 1 to 5 business days) and email your final offer.</li>
+ </ol>
+ <div class="actions" style="justify-content:center"><a class="btn ghost" href="how-it-works.html#posting">Packing tips</a><a class="btn ghost" href="/">Back to home</a></div>
+</section>
+</div></main>
+<footer>SJD Cards · Magic: The Gathering singles</footer>
+<script>
+{
+const WEB3FORMS_KEY='11866368-400d-4652-ae7d-91ee3a34c6a1';
+const $=id=>document.getElementById(id);
+const P=new URLSearchParams(location.search);
+const ref=(P.get('ref')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,40);
+const amt=v=>{const n=parseFloat(String(v||'').replace(/[^0-9.]/g,''));return isNaN(n)?'':'$'+Math.round(n).toLocaleString('en-AU')};
+const cash=amt(P.get('c')),trade=amt(P.get('t'));
+if(!/^SJD-[A-Z0-9-]+$/.test(ref)){$('noRef').hidden=false;$('hasRef').hidden=true;$('sendBtn').disabled=true}
+else{$('refOut').textContent=ref;$('cashOut').textContent=cash||'As emailed';$('tradeOut').textContent=trade||'As emailed'}
+const pre=(P.get('p')||'').toLowerCase();for(const r of document.querySelectorAll('input[name=payout]'))if(pre&&r.value.toLowerCase().startsWith(pre.slice(0,3)))r.checked=true;
+$('form').addEventListener('submit',async e=>{e.preventDefault();$('err').textContent='';
+ const F=Object.fromEntries(new FormData($('form')).entries());if(F.botcheck)return;
+ if(!$('agree').checked){$('err').textContent='Please tick the box to accept the offer.';return}
+ const tr=(F.tracking||'').trim(),notes=(F.notes||'').trim();
+ const text=[`OFFER ACCEPTED`,'',`Accepted ref: ${ref}`,`Payout: ${F.payout}`,`Offer: ${cash||'-'} cash / ${trade||'-'} trade`,`Tracking: ${tr||'-'}`,`Notes: ${notes||'-'}`,`Accepted at: ${new Date().toISOString()}`].join('\n');
+ $('sendBtn').disabled=true;$('sending').textContent='Sending…';
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:`ACCEPTED | ${ref}: ${F.payout}${tr?' | tracking '+tr:''}`,from_name:'SJD Cards website',message:text,botcheck:''})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw 0;
+  $('form').hidden=true;$('done').hidden=false;$('refDone').textContent=ref;window.scrollTo(0,0)}
+ catch(err){$('err').textContent='Sorry, that didn\'t send. Please try again, or reply to our offer email to accept.'}
+ finally{$('sendBtn').disabled=false;$('sending').textContent=''}});
+}
+</script>
+</body>
+</html>

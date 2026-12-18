@@ -198,6 +198,7 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
 </section>
 
 <section class="card">
+ <label class="check" style="margin-bottom:14px"><input type="checkbox" id="auto" name="auto" value="Yes"><span><b>Auto-accept my offer.</b> If your confirmed offer is within my estimate range (or higher), accept it automatically so I can post my cards straight away.</span></label>
  <label class="check"><input type="checkbox" id="agree" required><span>I understand this is an estimate based on Near Mint prices, SJD Cards grades every card and confirms the final offer after checking them, and I'll wait for SJD Cards to reply before posting anything.</span></label>
  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
  <div class="actions" style="margin-top:16px"><button type="submit" id="sendBtn">Submit for review</button><span id="sending" class="empty"></span></div>
@@ -292,7 +293,7 @@ function replyBy(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-AU',{t
  const d=new Date(Date.UTC(+p.year,+p.month-1,+p.day,12));let n=0;while(n<2){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w!==0&&w!==6)n++}
  return{long:d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),short:d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})}}
 function buildText(ref,F,rb){const t=totals(),L=[];
- L.push(`REPLY BY: ${rb.long} (2 business days)`,'',`Reference: ${ref}`,`Name: ${F.name}`,`Email: ${F.email}`,`Phone: ${F.phone||'-'}`,`Location: ${F.state}`,`Referral code: ${F.ref||'-'}`,`Wants: ${F.payout}`,`Delivery: ${F.delivery}`,'');
+ L.push(`REPLY BY: ${rb.long} (2 business days)`,'',`Reference: ${ref}`,`Name: ${F.name}`,`Email: ${F.email}`,`Phone: ${F.phone||'-'}`,`Location: ${F.state}`,`Referral code: ${F.ref||'-'}`,`Wants: ${F.payout}`,`Delivery: ${F.delivery}`,`Auto-accept: ${F.auto?'Yes (if within estimate)':'No'}`,'');
  if(sell){const nc=sell.cards.reduce((a,c)=>a+c.qty,0)+(sell.missed||[]).reduce((a,c)=>a+c.qty,0);
   L.push(`YOUR CARDS: ${nc} cards from ${sell.source||'list'}`,`Played share: ${playedLabel()}`,`Cash estimate: ${range(t.lo,t.hi)}${t.manual?' + damaged cards by hand':''}`,`Trade estimate: ${range(t.lo*TRADE_LO,t.hi*TRADE_HI)}`,'');
   L.push('--- CARDS CSV (copy from the next line down to END CSV into a .csv file) ---');
@@ -325,7 +326,7 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();$('err').textCo
  $('sendBtn').disabled=true;$('sending').textContent='Sending…';
  try{const t=totals();
   const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-   body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:`Reply by ${rb.short} | ${ref}${F.ref?' | REF '+F.ref:''}: ${F.payout}, ${sell?range(t.lo,t.hi):'no list'}${want.length?', wants '+want.length+' card'+(want.length>1?'s':''):''}`,from_name:'SJD Cards website',name:F.name,email:F.email,replyto:F.email,message:lastText,botcheck:''})});
+   body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:`Reply by ${rb.short} | ${ref}${F.ref?' | REF '+F.ref:''}: ${F.payout}${F.auto?' (auto-accept)':''}, ${sell?range(t.lo,t.hi):'no list'}${want.length?', wants '+want.length+' card'+(want.length>1?'s':''):''}`,from_name:'SJD Cards website',name:F.name,email:F.email,replyto:F.email,message:lastText,botcheck:''})});
   const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw new Error(j.message||'send failed');
   snap={ref,rb,F,t:totals(),sell:sell&&JSON.parse(JSON.stringify(sell)),want:JSON.parse(JSON.stringify(want)),wt:wantTotal(),played:sell?playedLabel():''};
   save('sjd_sell',null);save('sjd_want',null);
