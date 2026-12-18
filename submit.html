@@ -87,6 +87,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
 button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:1px solid #ffffff38;background:transparent;color:#e9dcff;cursor:pointer;display:grid;place-items:center;box-shadow:none}button.themebtn:hover{border-color:#e8b53e;color:#e8b53e;background:transparent}button.themebtn svg{width:18px;height:18px}:root[data-theme=dark] .ico-moon,:root[data-theme=light] .ico-sun{display:none}
 .condh{font-size:16px;margin:14px 0 2px}
 .chip small{font-weight:400;opacity:.75;margin-left:4px;font-size:12px}
+.ftok{color:var(--gold);font-weight:700;margin:0 0 12px}.addr{border:1px solid var(--gold);border-radius:12px;padding:14px 18px;margin:10px auto 6px;max-width:340px;text-align:center;font-size:18px;font-weight:600;line-height:1.5}
 </style>
 <script>try{const r=new URLSearchParams(location.search).get('ref');if(r)localStorage.setItem('sjd_ref',r.trim().slice(0,40))}catch(e){}</script>
 </head>
@@ -103,7 +104,7 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
 
 <header class="band"><div class="wrap">
 <h1>Submit your cards</h1>
-<p>Send us your list for a confirmed offer. Nothing is final until we've checked your cards, and please don't post anything until we've replied. <a href="how-it-works.html" style="color:var(--gold)">How it works</a></p>
+<p>Our goal is simple: check your cards and get you paid as soon as they arrive. Most lists are approved straight away, so you can post as soon as you submit. <a href="how-it-works.html" style="color:var(--gold)">How it works</a></p>
 </div></header>
 
 <main class="band"><div class="wrap">
@@ -113,7 +114,7 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
  <h2><span class="n">1</span>What would you like?</h2>
  <p class="hint">Trade for cards from our inventory and get 10% more than cash.</p>
  <div class="opts">
-  <label class="opt"><input type="radio" name="payout" value="Cash" checked><b>Cash</b><span>Bank transfer or PayID after we check your cards</span></label>
+  <label class="opt"><input type="radio" name="payout" value="Cash" checked><b>Cash</b><span>Paid to your PayID as soon as we check your cards</span></label>
   <label class="opt"><input type="radio" name="payout" value="Trade"><b>Trade</b><span>Cards from our inventory, 10% extra value</span></label>
   <label class="opt"><input type="radio" name="payout" value="Not sure / mix"><b>Not sure / mix</b><span>Show me both, or part cash, part trade</span></label>
  </div>
@@ -154,7 +155,7 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
 
 <section class="card">
  <h2><span class="n">3</span>Cards you want from us</h2>
- <div id="noWant"><p class="empty">We post your trade cards free on trades over $200. Want some of our cards as part of the trade? Search our inventory, tap "Add to list" on anything you like, then come back here. Your submission is saved.</p><a class="btn wbtn" href="inventory/">Search our inventory →</a></div>
+ <div id="noWant"><p class="empty">We post your trade cards free on trades over $200. Want some of our cards as part of the trade? Search our inventory, tap "Add to list" on anything you like, then come back here.</p><a class="btn wbtn" href="inventory/">Search our inventory →</a></div>
  <div id="hasWant" hidden>
   <div class="scroll"><table class="tbl" id="wantTbl"><thead><tr><th>Qty</th><th>Card</th><th class="num">Price</th><th></th></tr></thead><tbody></tbody></table></div>
   <a class="btn ghost wbtn" href="inventory/">+ Add more cards</a>
@@ -169,7 +170,7 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
 <section class="card">
  <h2><span class="n">4</span>Getting the cards to us</h2>
  <div class="opts">
-  <label class="opt"><input type="radio" name="delivery" value="Post" checked><b>Post</b><span>Post within 5 days of our confirmation. You pay postage, and tracked is recommended.</span></label>
+  <label class="opt"><input type="radio" name="delivery" value="Post" checked><b>Post</b><span>Post within 5 days of approval. Tracked is recommended.</span></label>
   <label class="opt"><input type="radio" name="delivery" value="In person"><b>In person</b><span>Southern Adelaide. We'll arrange a time and place by email</span></label>
  </div>
 </section>
@@ -195,17 +196,21 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
   </select></div>
  </div>
  <div style="margin-top:14px"><label class="f" for="notes">Notes <small>(optional)</small></label><textarea id="notes" name="notes" placeholder="Anything we should know, how you'd like to split cash and trade, best times to meet"></textarea></div>
- <p class="hint" style="margin:12px 0 0">We'll ask for your bank details by email only once you've accepted a cash offer. Please don't put them here.</p>
 </section>
 
 <section class="card">
- <h2><span class="n">6</span>Auto accept my offer</h2>
- <p class="hint" style="margin:0 0 12px">This makes the process much faster. If our confirmed offer lands within your estimate range (or higher), it's accepted straight away, so you can post your cards without waiting on another email.</p>
- <label class="check"><input type="checkbox" id="auto" name="auto" value="Yes"><span>Yes, auto accept my offer if it's within my estimate range or higher.</span></label>
+ <h2><span class="n">6</span>Fast track</h2>
+ <div id="ftYes" hidden>
+  <p class="ftok">&#10003; Your list is approved straight away. Post your cards as soon as you submit.</p>
+  <div id="payBox"><label class="f" for="payid">Your PayID <small>(phone number, email or ABN)</small></label><input type="text" id="payid" name="payid" maxlength="80" autocomplete="off">
+  <p class="miss">We pay to this PayID as soon as your cards are checked. Only your PayID, never bank account details or passwords.</p></div>
+ </div>
+ <p class="hint" id="ftNo" style="margin:0 0 12px">We'll check your list first and email you within 2 business days. Larger or more specialised lists get a quick look before you post.</p>
+ <label class="check" style="margin-top:14px"><input type="checkbox" id="review" name="review" value="Yes"><span>Please check my list before I post. This adds up to 2 business days.</span></label>
 </section>
 
 <section class="card">
- <label class="check"><input type="checkbox" id="agree" required><span>I understand this is an estimate based on Near Mint prices, SJD Cards grades every card and confirms the final offer after checking them, and I'll wait for SJD Cards to reply before posting anything.</span></label>
+ <label class="check"><input type="checkbox" id="agree" required><span>I understand this is an estimate based on Near Mint prices, SJD Cards grades every card and confirms the final offer after checking them.</span></label>
  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
  <div class="actions" style="margin-top:16px"><button type="submit" id="sendBtn">Submit for review<span class="arr" aria-hidden="true">→</span></button><span id="sending" class="empty"></span></div>
  <div class="err" id="err" role="alert"></div>
@@ -217,13 +222,23 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
  <h2 style="justify-content:center">Thanks, we've got it</h2>
  <p class="hint" style="margin:0">Your reference number is</p>
  <div class="ref" id="refOut"></div>
- <ol>
+ <div id="doneFt" hidden>
+  <p class="ftok" style="text-align:center" id="ftHead">You're approved. Post your cards to:</p>
+  <div class="addr" id="addrBox">SJD Cards<br>65 Edward Beck Drive<br>Sheidow Park SA 5158</div>
+  <ol>
+   <li id="ftPost">Post within 5 days, and put your reference number inside the parcel.</li>
+   <li>Add your tracking number on the <a class="stl" href="status.html">submission page</a>. Tracked postage is recommended.</li>
+   <li>We grade your cards when they arrive. If your final offer is within your range or higher, we pay you straight away.</li>
+   <li>If any cards grade lower and the offer drops below your range, we'll email you first so you can accept or get those cards back.</li>
+  </ol>
+ </div>
+ <ol id="doneRv">
   <li>We'll check your list and email you by <b id="rbOut">within 2 business days</b>.</li>
   <li>Our email confirms your offer and tells you where to send your cards, or arranges a meet-up.</li>
   <li>Please don't post anything until then, and include your reference number when you do.</li>
-  <li><b>Check your spam and promotions folders</b> for our emails from <b>sirjezzcards@gmail.com</b>. Adding us to your contacts helps our offer reach your inbox.</li>
-  <li>You can <a id="stLink" href="status.html">check your submission</a> any time with your reference number and email.</li>
+  <li>You can <a class="stl" href="status.html">check your submission</a> any time with your reference number and email.</li>
  </ol>
+ <p class="hint" style="margin-top:0"><b>Check your spam and promotions folders</b> for our emails from <b>sirjezzcards@gmail.com</b>.</p>
  <div class="actions" style="justify-content:center"><button type="button" class="btn" id="pdfBtn">Save my submission as PDF</button><a class="btn ghost" href="how-it-works.html">Read how it works</a><a class="btn ghost" href="/">Back to home</a></div>
  <p class="hint" id="pdfMsg" style="text-align:center;margin-top:8px"></p>
 </section>
@@ -236,6 +251,8 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
 const WEB3FORMS_KEY='11866368-400d-4652-ae7d-91ee3a34c6a1';
 const CONDS=[['NM','NM / VG',1],['LP','SP / LP',.9],['MP','MP',.8],['HP','HP',.7],['DMG','Damaged (case by case)',0]];
 const TRADE_LO=1.10,TRADE_HI=1.10,PLAY_CUT=0.15,MIN=100;
+/* FAST TRACK: approved straight away if net cash is under CASH_MAX, red-flag cards are under RED_MAX and orange under ORANGE_MAX of the value of cards Card Kingdom prices at FLAG_FROM or more, no more than UNMATCHED_MAX cards couldn't be priced, and no damaged cards or "Anything else" notes. */
+const CASH_MAX=2000,RED_MAX=0.05,ORANGE_MAX=0.20,FLAG_FROM=5,UNMATCHED_MAX=5,ADDRESS='SJD Cards, 65 Edward Beck Drive, Sheidow Park SA 5158';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -261,6 +278,24 @@ const share=()=>sell&&sell.played>0&&!custom()?sell.played:0;
 function totals(){let lo=0,hi=0,manual=0;if(sell)for(const c of sell.cards){const f=condF(c.cond);if(c.cond==='DMG'){manual+=c.qty;continue}lo+=c.lo*c.qty*f;hi+=c.hi*c.qty*f}const g=1-share()*PLAY_CUT;return{lo:lo*g,hi:hi*g,manual}}
 function playedLabel(){if(custom())return'Set per card';const p=sell&&sell.played;return p==null||p===0?'All Near Mint':p<0?'Not sure':p===0.85?'Most of it played':p===0.5?'About half played':'About '+Math.round(p*100)+'% played'}
 function wantTotal(){return want.reduce((a,w)=>a+w.p*w.qty,0)}
+function payoutV(){return(document.querySelector('input[name=payout]:checked')||{}).value||'Cash'}
+// Net cash we'd pay out: nothing for trades, otherwise the top of the cash range less any inventory cards taken.
+function netCash(){const t=totals();return payoutV()==='Trade'?0:Math.max(0,t.hi-wantTotal()/TRADE_HI)}
+function fastTrack(){const r=[];if(!sell){r.push('no calculator list');return{ok:false,why:r}}
+ const t=totals();let base=0,red=0,org=0;
+ for(const c of sell.cards){if(!(c.ck>=FLAG_FROM))continue;const v=c.ck*c.qty;base+=v;const f=String(c.dm||'').split(' ')[0];if(f==='r')red+=v;else if(f==='a')org+=v}
+ const nc=netCash();
+ if(nc>=CASH_MAX)r.push('net cash $'+Math.ceil(nc)+' (limit $'+CASH_MAX+')');
+ if(base&&red/base>=RED_MAX)r.push('red flags '+Math.round(red/base*100)+'% of value');
+ if(base&&org/base>=ORANGE_MAX)r.push('orange flags '+Math.round(org/base*100)+'% of value');
+ if(t.manual)r.push('damaged cards');
+ const um=(sell.missed||[]).reduce((a,c)=>a+c.qty,0);if(um>UNMATCHED_MAX)r.push(um+' unmatched cards (limit '+UNMATCHED_MAX+')');
+ if(($('extra').value||'').trim())r.push('"Anything else" filled in');
+ if(t.hi<MIN)r.push('under minimum');
+ if($('review').checked)r.push('seller asked for a check');
+ return{ok:!r.length,why:r,red:base?red/base:0,org:base?org/base:0,nc}}
+function renderFt(){const f=fastTrack();$('ftYes').hidden=!f.ok;$('ftNo').hidden=f.ok;$('payBox').hidden=!(f.ok&&netCash()>0);
+ $('ftNo').textContent=$('review').checked?"We'll check your list first and email you within 2 business days.":"We'll check your list first and email you within 2 business days. Larger or more specialised lists get a quick look before you post."}
 
 function renderSell(){
  $('noList').hidden=!!sell;$('hasList').hidden=!sell;if(!sell)return;
@@ -273,7 +308,7 @@ function renderTotals(){
  const t=totals();
  if(sell){$('cashEst').textContent=range(t.lo,t.hi)+(t.manual?' +':'');$('tradeEst').textContent=range(t.lo*TRADE_LO,t.hi*TRADE_HI)+(t.manual?' +':'');
   const under=t.hi<MIN;$('minWarn').hidden=!under;$('minWarn').textContent=under?`Our minimum is $${MIN}. Add more cards, or describe any others under "Anything else" and we'll take a look.`:''}
- const w=wantTotal();$('wantTot').textContent=money(w);
+ const w=wantTotal();$('wantTot').textContent=money(w);renderFt();
  if(want.length){const lo=t.lo*TRADE_LO-w,hi=t.hi*TRADE_HI-w;
   if(!sell){$('balLbl').textContent='Add your own cards to trade';$('balance').textContent=money(w)}
   else if(hi<0){$('balLbl').textContent='Your cards are short by about';$('balance').innerHTML=`${range(-hi,-lo)}<small class="or">add more cards, or pay the difference</small>`}
@@ -300,7 +335,7 @@ function replyBy(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-AU',{t
  const d=new Date(Date.UTC(+p.year,+p.month-1,+p.day,12));let n=0;while(n<2){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w!==0&&w!==6)n++}
  return{long:d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),short:d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})}}
 function buildText(ref,F,rb){const t=totals(),L=[];
- L.push(`REPLY BY: ${rb.long} (2 business days)`,'',`Reference: ${ref}`,`Name: ${F.name}`,`Email: ${F.email}`,`Phone: ${F.phone||'-'}`,`Location: ${F.state}`,`Referral code: ${F.ref||'-'}`,`Wants: ${F.payout}`,`Delivery: ${F.delivery}`,`Auto-accept: ${F.auto?'Yes (if within estimate)':'No'}`,'');
+ L.push(F.ft.ok?'FAST TRACK - no reply needed before posting':`REPLY BY: ${rb.long} (2 business days)`,'',`Reference: ${ref}`,`Name: ${F.name}`,`Email: ${F.email}`,`Phone: ${F.phone||'-'}`,`Location: ${F.state}`,`Referral code: ${F.ref||'-'}`,`Wants: ${F.payout}`,`Delivery: ${F.delivery}`,...(F.ft.ok?['FAST TRACK: approved on submit, seller told to post now',`PayID: ${F.payid||'- (trade only)'}`]:['NEEDS REVIEW: '+F.ft.why.join('; ')]),`Net cash outlay (top of range): ${offer(F.ft.nc||netCash())}`,'');
  if(sell){const nc=sell.cards.reduce((a,c)=>a+c.qty,0)+(sell.missed||[]).reduce((a,c)=>a+c.qty,0);
   L.push(`YOUR CARDS: ${nc} cards from ${sell.source||'list'}`,`Played share: ${playedLabel()}`,`Cash estimate: ${range(t.lo,t.hi)}${t.manual?' + damaged cards by hand':''}`,`Trade estimate: ${range(t.lo*TRADE_LO,t.hi*TRADE_HI)}`,'');
   L.push('--- CARDS CSV (copy from the next line down to END CSV into a .csv file) ---');
@@ -326,6 +361,8 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();$('err').textCo
  if(!sell&&!F.extra&&!want.length){$('err').textContent='Add your cards from the price calculator, describe them under "Anything else", or add cards from our inventory.';return}
  if(want.length&&!sell&&!F.extra){$('err').textContent='Inventory cards are available as trades only. Add your own cards from the price calculator, or describe them under "Anything else".';return}
  if(sell&&totals().hi<MIN&&!F.extra){$('err').textContent=`Our minimum submission is $${MIN}. Add more cards, or describe any others under "Anything else".`;return}
+ F.ft=fastTrack();F.payid=(F.payid||'').trim();if(!F.ft.ok)F.payid='';
+ if(F.ft.ok&&netCash()>0&&!F.payid){$('err').textContent='Please add your PayID so we can pay you as soon as your cards are checked.';$('payid').focus();return}
  if(!$('agree').checked){$('err').textContent='Please tick the box to confirm you understand how offers work.';return}
  if(F.botcheck)return;
  const ref=makeRef(),rb=replyBy();lastText=buildText(ref,F,rb);
@@ -333,11 +370,13 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();$('err').textCo
  $('sendBtn').disabled=true;$('sending').textContent='Sending…';
  try{const t=totals();
   const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-   body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:`Reply by ${rb.short} | ${ref}${F.ref?' | REF '+F.ref:''}: ${F.payout}${F.auto?' (auto-accept)':''}, ${sell?range(t.lo,t.hi):'no list'}${want.length?', wants '+want.length+' card'+(want.length>1?'s':''):''}`,from_name:'SJD Cards website',name:F.name,email:F.email,replyto:F.email,message:lastText,botcheck:''})});
+   body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:`Reply by ${rb.short} | ${ref}${F.ref?' | REF '+F.ref:''}: ${F.payout}, ${sell?range(t.lo,t.hi):'no list'}${want.length?', wants '+want.length+' card'+(want.length>1?'s':''):''}${F.ft.ok?' | FAST TRACK':' | REVIEW'}`,from_name:'SJD Cards website',name:F.name,email:F.email,replyto:F.email,message:lastText,botcheck:''})});
   const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw new Error(j.message||'send failed');
   snap={ref,rb,F,t:totals(),sell:sell&&JSON.parse(JSON.stringify(sell)),want:JSON.parse(JSON.stringify(want)),wt:wantTotal(),played:sell?playedLabel():''};
   save('sjd_sell',null);save('sjd_want',null);
-  $('form').hidden=true;$('done').hidden=false;$('refOut').textContent=ref;$('stLink').href='status.html?ref='+encodeURIComponent(ref);$('rbOut').textContent=rb.long;window.scrollTo(0,0)}
+  $('form').hidden=true;$('done').hidden=false;$('refOut').textContent=ref;document.querySelectorAll('.stl').forEach(a=>a.href='status.html?ref='+encodeURIComponent(ref));$('rbOut').textContent=rb.long;
+  $('doneFt').hidden=!F.ft.ok;$('doneRv').hidden=F.ft.ok;
+  if(F.ft.ok&&F.delivery==='In person'){$('ftHead').textContent='You\'re approved. We\'ll email you to arrange a time and place.';$('addrBox').hidden=true;$('ftPost').textContent='Bring your cards with your reference number.'}window.scrollTo(0,0)}
  catch(err){$('err').textContent='Sorry, that didn\'t send. Please try again, or copy your submission and message us.';$('fallback').hidden=false}
  finally{$('sendBtn').disabled=false;$('sending').textContent=''}});
 let snap=null;
@@ -349,8 +388,9 @@ $('pdfBtn').onclick=async()=>{if(!snap)return;const m=$('pdfMsg');m.textContent=
  const row=(cols,xs,size=9,bold=false)=>{nl(size*0.42+2);doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(40,30,60);cols.forEach((c,i)=>{const r=xs[i]<0;doc.text(asc(c),r?-xs[i]:xs[i],y,r?{align:'right'}:undefined)});y+=size*0.42+2};
  const rule=()=>{nl(6);doc.setDrawColor(224,180,76);doc.setLineWidth(0.6);doc.line(M,y,W-M,y);y+=6};
  const cut=(t,n)=>{t=asc(t);return t.length>n?t.slice(0,n-1)+'.':t};
- line('SJD Cards - Submission',18,true);line(`Reference ${S.ref} - submitted ${new Date().toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'})} - we'll reply by ${S.rb.long}`,9,false,[110,100,130]);rule();
+ line('SJD Cards - Submission',18,true);line(`Reference ${S.ref} - submitted ${new Date().toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'})} ${S.F.ft.ok?'':' - we\'ll reply by '+S.rb.long}`,9,false,[110,100,130]);rule();
  line(`${S.F.name} - ${S.F.email}`,10,true);line(`Wants: ${S.F.payout}. Delivery: ${S.F.delivery}.`,10);
+ if(S.F.ft.ok&&S.F.delivery==='Post'){y+=2;line('Approved - post your cards to:',11,true);line(ADDRESS,11,true,[150,110,20]);line('Post within 5 days and put your reference number inside the parcel.',9)}
  if(S.sell){y+=2;row(['Cash estimate',range(S.t.lo,S.t.hi)],[M,-(W-M)],12,true);row(['Trade estimate (+10%)',range(S.t.lo*TRADE_LO,S.t.hi*TRADE_HI)],[M,-(W-M)],12,true);line(`Condition estimate: ${S.played}`,9,false,[110,100,130]);rule();
   line('Your cards',12,true);row(['Qty','Card','Set','Cond','Offer each'],[M,M+12,M+118,M+140,-(W-M)],9,true);
   for(const c of S.sell.cards){const f=condF(c.cond),dm=c.cond==='DMG';row([c.qty,cut(c.name,58),cut(c.set,12),c.cond||'NM',dm?'By hand':range(c.lo*f,c.hi*f)],[M,M+12,M+118,M+140,-(W-M)])}
@@ -358,13 +398,14 @@ $('pdfBtn').onclick=async()=>{if(!snap)return;const m=$('pdfMsg');m.textContent=
  if(S.F.extra){y+=2;line('Anything else',12,true);line(S.F.extra,9)}
  if(S.want.length){y+=2;rule();line(`Cards you want: ${money(S.wt)}`,12,true);row(['Qty','Card','Set','Cond','Price'],[M,M+12,M+118,M+140,-(W-M)],9,true);
   for(const w of S.want)row([w.qty,cut(w.n,58),cut(w.s,12),w.c,money(w.p*w.qty)],[M,M+12,M+118,M+140,-(W-M)])}
- y+=4;rule();line('This is an estimate. We confirm your offer by email and finalise it after grading your cards. Please don\'t post anything until we reply, and include your reference number when you do. sirjezzcards.com.au',8.5,false,[110,100,130]);
+ y+=4;rule();line(S.F.ft.ok?'This is an estimate. We finalise your offer after grading your cards, and pay straight away if it\'s within your range or higher. If it drops below your range, we\'ll email you first. sirjezzcards.com.au':'This is an estimate. We confirm your offer by email and finalise it after grading your cards. Please don\'t post anything until we reply, and include your reference number when you do. sirjezzcards.com.au',8.5,false,[110,100,130]);
  doc.save(`SJD Cards submission ${S.ref}.pdf`);m.textContent=''};
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(lastText);$('copyMsg').textContent='Copied.'}catch(e){$('copyMsg').textContent='Your browser blocked copying.'}};
 
 try{const r=new URLSearchParams(location.search).get('ref')||localStorage.getItem('sjd_ref');if(r)$('ref').value=r}catch(e){}
 function markPay(){const v=(document.querySelector('input[name=payout]:checked')||{}).value;$('cashBox').classList.toggle('main',v==='Cash'||v==='Not sure / mix');$('tradeBox').classList.toggle('main',v==='Trade'||v==='Not sure / mix')}
-document.querySelectorAll('input[name=payout]').forEach(r=>r.addEventListener('change',markPay));markPay();
+document.querySelectorAll('input[name=payout]').forEach(r=>r.addEventListener('change',()=>{markPay();renderFt()}));markPay();
+$('review').addEventListener('change',renderFt);$('extra').addEventListener('input',renderFt);
 renderSell();renderWant();
 }
 </script>
