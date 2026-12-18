@@ -72,6 +72,7 @@ button:disabled{opacity:.5;cursor:default}
 .sum p{margin:0;font-size:13px;color:var(--mute)}.sum strong{font-family:Cinzel,serif;font-size:22px;display:block;margin-top:2px}
 .empty{color:var(--mute);font-size:15px;margin:0}.wbtn{margin-top:14px;width:100%}@media(min-width:600px){.wbtn{width:auto}}
 .miss{margin-top:14px;font-size:14px;color:var(--mute)}
+#sendBtn{flex:1 1 100%;min-height:58px;font-size:19px;letter-spacing:.02em;border-radius:12px;box-shadow:0 6px 22px rgba(232,181,62,.35);transition:transform .12s,box-shadow .12s}#sendBtn:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(232,181,62,.5)}#sendBtn .arr{margin-left:8px}#sending{flex:1 1 100%;text-align:center}
 .check{display:flex;gap:12px;align-items:flex-start;font-size:15px}
 .check input{width:20px;height:20px;margin-top:3px;accent-color:var(--gold);flex:none}
 .err{color:var(--warn);font-size:15px;margin-top:10px}
@@ -198,10 +199,15 @@ button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;p
 </section>
 
 <section class="card">
- <label class="check" style="margin-bottom:14px"><input type="checkbox" id="auto" name="auto" value="Yes"><span><b>Auto-accept my offer.</b> If your confirmed offer is within my estimate range (or higher), accept it automatically so I can post my cards straight away.</span></label>
+ <h2><span class="n">6</span>Auto accept my offer</h2>
+ <p class="hint" style="margin:0 0 12px">This makes the process much faster. If our confirmed offer lands within your estimate range (or higher), it's accepted straight away, so you can post your cards without waiting on another email.</p>
+ <label class="check"><input type="checkbox" id="auto" name="auto" value="Yes"><span>Yes, auto accept my offer if it's within my estimate range or higher.</span></label>
+</section>
+
+<section class="card">
  <label class="check"><input type="checkbox" id="agree" required><span>I understand this is an estimate based on Near Mint prices, SJD Cards grades every card and confirms the final offer after checking them, and I'll wait for SJD Cards to reply before posting anything.</span></label>
  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
- <div class="actions" style="margin-top:16px"><button type="submit" id="sendBtn">Submit for review</button><span id="sending" class="empty"></span></div>
+ <div class="actions" style="margin-top:16px"><button type="submit" id="sendBtn">Submit for review<span class="arr" aria-hidden="true">→</span></button><span id="sending" class="empty"></span></div>
  <div class="err" id="err" role="alert"></div>
  <div id="fallback" hidden class="actions"><button type="button" class="ghost" id="copyBtn">Copy my submission</button><span class="empty" id="copyMsg"></span></div>
 </section>
