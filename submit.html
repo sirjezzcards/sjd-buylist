@@ -252,7 +252,7 @@ const WEB3FORMS_KEY='11866368-400d-4652-ae7d-91ee3a34c6a1';
 const CONDS=[['NM','NM / VG',1],['LP','SP / LP',.9],['MP','MP',.8],['HP','HP',.7],['DMG','Damaged (case by case)',0]];
 const TRADE_LO=1.10,TRADE_HI=1.10,PLAY_CUT=0.15,MIN=100;
 /* FAST TRACK: approved straight away if net cash is under CASH_MAX, red-flag cards are under RED_MAX and orange under ORANGE_MAX of the value of cards Card Kingdom prices at FLAG_FROM or more, no more than UNMATCHED_MAX cards couldn't be priced, and no damaged cards or "Anything else" notes. */
-const CASH_MAX=2000,RED_MAX=0.05,ORANGE_MAX=0.20,FLAG_FROM=5,UNMATCHED_MAX=5,ADDRESS='SJD Cards, 65 Edward Beck Drive, Sheidow Park SA 5158';
+const CASH_MAX=2000,RED_MAX=0.05,ORANGE_MAX=0.60,FLAG_FROM=5,UNMATCHED_MAX=5,ADDRESS='SJD Cards, 65 Edward Beck Drive, Sheidow Park SA 5158';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
