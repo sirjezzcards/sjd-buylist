@@ -22,6 +22,7 @@ button,select,input{font:inherit;font-size:16px;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:1px solid #ffffff38;background:transparent;color:#e9dcff;cursor:pointer;display:grid;place-items:center;box-shadow:none}button.themebtn:hover{border-color:#e8b53e;color:#e8b53e;background:transparent}button.themebtn svg{width:18px;height:18px}:root[data-theme=dark] .ico-moon,:root[data-theme=light] .ico-sun{display:none}
+.buynote{font-size:14px;color:#cbbbe6;margin:10px 0 0}.buynote a{color:var(--gold);font-weight:600}
 </style>
 <script>try{const r=new URLSearchParams(location.search).get('ref');if(r)localStorage.setItem('sjd_ref',r.trim().slice(0,40))}catch(e){}</script>
 </head>
@@ -64,9 +65,10 @@ header p{margin:8px 0 0;color:#d6c6e8;max-width:60ch}
 <script>(function(){var b=document.getElementById("themeBtn"),r=document.documentElement;function lab(){b.setAttribute("aria-label",r.dataset.theme==="dark"?"Switch to light mode":"Switch to dark mode")}lab();b.onclick=function(){r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("sjd_theme",r.dataset.theme)}catch(e){}lab()}})()</script>
 <header><div class="wrap">
 <h1>SJD Cards inventory</h1>
-<p>Magic: The Gathering singles available for trade. Press "Add to trade" on cards you want (or use "Copy list" to share them as a want list), then submit them with your own cards. Trading gets you 10% more for your cards. Cards can't be bought outright through this site. <a href="../how-it-works.html" style="color:var(--gold)">How it works</a></p>
-<p class="updated" id="upd">Stock and prices are updated regularly. Very occasionally a card may have just sold.</p>
-<div class="stats"><div><b id="stCards">…</b><span>cards in stock</span></div><div><b id="stSets">…</b><span>sets</span></div><div><b id="stFoil">…</b><span>foils</span></div></div>
+<p>Magic: The Gathering singles for trade. Add cards to your list, then submit them with your own cards, and get 10% more than cash. <a href="../how-it-works.html" style="color:var(--gold)">How it works</a></p>
+<p class="buynote">We don't usually sell through this site. For high-end cards or orders over $100, email <a href="mailto:sirjezzcards@gmail.com">sirjezzcards@gmail.com</a> and we may be able to arrange a sale. These cards are live on eBay, prices are firm and cards aren't held until paid. Postage is $6.</p>
+<p class="updated" id="upd">Very occasionally a card may have just sold.</p>
+<div class="stats"><div><b id="stCards">…</b><span>cards in stock</span></div><div><b id="stFoil">…</b><span>foils</span></div></div>
 </div></header>
 
 <style>
@@ -91,7 +93,7 @@ header p{margin:8px 0 0;color:#d6c6e8;max-width:60ch}
 </div>
 <div class="ctl" style="margin-top:8px">
 <div class="chips" id="colors"></div>
-<div class="chips"><button id="foil" aria-pressed="false">Foil only</button><button id="reset">Clear</button></div>
+<div class="chips"><button id="foil" aria-pressed="false">Foil only</button><button id="rlf" aria-pressed="false">Reserved List</button><button id="sl" aria-pressed="false">Secret Lair</button><button id="reset">Clear</button></div>
 </div>
 <div class="count" id="count"></div>
 </div></div>
@@ -119,7 +121,7 @@ main{padding:20px 16px calc(var(--trayH,0px) + 40px)}
 <div class="pager"><button id="prev">Previous</button><span id="pg"></span><button id="next">Next</button></div>
 </div></main>
 
-<div class="tray" id="tray" hidden role="region" aria-label="Trade request"><span><b id="trayN">0</b> card<span id="trayS">s</span> for trade · <b id="trayV">$0.00</b></span><button id="trayClr" type="button">Clear</button><button id="trayCopy" type="button">Copy list</button><a id="trayGo" href="../submit.html?mode=trade">Request trade &rarr;</a><small id="trayNote"></small></div>
+<div class="tray" id="tray" hidden role="region" aria-label="Trade request"><span><b id="trayN">0</b> card<span id="trayS">s</span> on your list · <b id="trayV">$0.00</b></span><button id="trayClr" type="button">Clear</button><button id="trayCopy" type="button">Copy list</button><a id="trayGo" href="../submit.html?mode=trade">Request trade &rarr;</a><small id="trayNote"></small></div>
 <script>
 /* keep the page's bottom (incl. Previous/Next) clear of the floating trade tray */
 (()=>{const t=document.getElementById('tray'),m=document.querySelector('main');
@@ -145,7 +147,8 @@ function tray(){const n=[...want.values()].reduce((a,w)=>a+w.qty,0),v=[...want.v
 function toggle(k){const c=all.find(x=>x.k===k);if(!c)return;
  if(want.has(k))want.delete(k);else want.set(k,{k,n:c.n,s:c.s,sn:c.sn,cn:c.cn,t:c.t,f:c.f,c:c.c,l:c.l,p:c.p,max:all.filter(x=>x.k===k).reduce((a,x)=>a+x.q,0),qty:1});
  lsSet([...want.values()]);tray()}
-const st={q:'',set:'',cond:'',sort:'pd',foil:false,col:new Set()};
+const st={q:'',set:'',cond:'',sort:'pd',foil:false,rl:false,sl:false,col:new Set()};
+const isSL=c=>/^(SLD|SLP|SLU|SLC|SLX)$/i.test(c.s)||/^secret lair/i.test(c.sn||'');
 $('colors').innerHTML=COLORS.map(([k,c,n])=>`<button data-c="${k}" aria-pressed="false" aria-label="${n}" title="${n}"><span class="pip" style="background:${c}"></span></button>`).join('');
 const money=p=>'$'+p.toFixed(2);
 function pic(c){
@@ -154,10 +157,13 @@ function pic(c){
   const [s,x,y]=c.i,r=rows[s];
   return `background-image:url(s${s}.jpg);background-size:1000% ${r*100}%;background-position:${x/9*100}% ${r>1?y/(r-1)*100:0}%`;
 }
+function setOpts(list){const m=new Map();for(const c of list)m.set(c.s,c.sn||c.s);if(st.set&&!m.has(st.set))st.set='';
+  $('set').innerHTML='<option value="">All sets</option>'+[...m].sort((a,b)=>a[1].localeCompare(b[1])).map(([k,n])=>`<option value="${esc(k)}"${k===st.set?' selected':''}>${esc(n)}</option>`).join('')}
 function apply(){
   const q=st.q.toLowerCase();
-  view=all.filter(c=>(!q||c.n.toLowerCase().includes(q)||c.ty.toLowerCase().includes(q))&&(!st.set||c.s===st.set)&&(!st.cond||c.c===st.cond)&&(!st.foil||c.f)&&
-    (!st.col.size||[...st.col].some(k=>k==='C'?!c.ci:c.ci.includes(k))));
+  const pass=c=>(!q||c.n.toLowerCase().includes(q)||c.ty.toLowerCase().includes(q))&&(!st.cond||c.c===st.cond)&&(!st.foil||c.f)&&(!st.rl||c.rl)&&(!st.sl||isSL(c))&&
+    (!st.col.size||[...st.col].some(k=>k==='C'?!c.ci:c.ci.includes(k)));
+  const base=all.filter(pass);setOpts(base);view=base.filter(c=>!st.set||c.s===st.set);
   const by={n:(a,b)=>a.n.localeCompare(b.n),pd:(a,b)=>b.p-a.p,pa:(a,b)=>a.p-b.p,s:(a,b)=>a.sn.localeCompare(b.sn)||(parseInt(a.cn)||0)-(parseInt(b.cn)||0)}[st.sort];
   view.sort(by);page=0;render();
 }
@@ -169,14 +175,14 @@ function render(){
 <h2>${esc(c.n)}</h2>
 <div class="meta">${esc(c.sn||c.s)}${c.cn?" · #"+esc(c.cn):""}${c.t&&c.t!=='Regular'?' · '+esc(c.t):''}<br>${esc(c.c)}${c.l!=='English'?' · '+esc(c.l):''}</div>
 <div class="foot"><span class="price">${money(c.p)}</span><span class="qty">${c.q} in stock</span></div>
-<button class="add" type="button" data-k="${esc(c.k)}" aria-pressed="${want.has(c.k)}">${want.has(c.k)?'In trade ✓':'Add to trade'}</button>
+<button class="add" type="button" data-k="${esc(c.k)}" aria-pressed="${want.has(c.k)}">${want.has(c.k)?'On list ✓':'Add to list'}</button>
 </article>`).join(''):'<p class="empty">No cards match. Try clearing a filter.</p>';
   $('count').textContent=`${view.length.toLocaleString()} listings`;
   $('pg').textContent=`Page ${page+1} of ${pages}`;
   $('prev').disabled=page===0;$('next').disabled=page>=pages-1;
 }
 const go=d=>{page+=d;render();$('grid').scrollIntoView({block:'start'})};
-$('grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;toggle(b.dataset.k);const on=want.has(b.dataset.k);b.setAttribute('aria-pressed',on);b.textContent=on?'In trade ✓':'Add to trade'});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;toggle(b.dataset.k);const on=want.has(b.dataset.k);b.setAttribute('aria-pressed',on);b.textContent=on?'On list ✓':'Add to list'});
 $('trayCopy').onclick=async()=>{const w=[...want.values()],n=w.reduce((a,x)=>a+x.qty,0),v=w.reduce((a,x)=>a+x.p*x.qty,0);
  const L=[`SJD Cards want list: ${n} card${n===1?'':'s'}, ${money(v)}`,...w.map(x=>`${x.qty}x ${x.n} [${x.s}${x.cn?" #"+x.cn:""}]${x.f?' foil':''}${x.t&&!/^(Regular|Foil)$/.test(x.t)?' '+x.t:''} - ${x.c} - ${money(x.p)}`),'','Trade with SJD Cards: https://sirjezzcards.com.au/inventory/'];
  const b=$('trayCopy');try{await navigator.clipboard.writeText(L.join('\n'));b.textContent='Copied ✓'}catch(e){b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy list',1800)};
@@ -184,21 +190,17 @@ $('trayClr').onclick=()=>{want.clear();lsSet([]);tray();render()};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 $('q').oninput=e=>{st.q=e.target.value;apply()};
 for(const k of ['set','cond','sort'])$(k).onchange=e=>{st[k]=e.target.value;apply()};
-$('foil').onclick=e=>{st.foil=!st.foil;e.currentTarget.setAttribute('aria-pressed',st.foil);apply()};
+for(const k of ['foil','rlf','sl'])$(k).onclick=e=>{const f=k==='rlf'?'rl':k;st[f]=!st[f];e.currentTarget.setAttribute('aria-pressed',st[f]);apply()};
 $('colors').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.c;st.col.has(k)?st.col.delete(k):st.col.add(k);b.setAttribute('aria-pressed',st.col.has(k));apply()};
-$('reset').onclick=()=>{Object.assign(st,{q:'',set:'',cond:'',sort:'pd',foil:false});st.col.clear();$('q').value='';for(const k of ['set','cond'])$(k).value='';$('sort').value='pd';
+$('reset').onclick=()=>{Object.assign(st,{q:'',set:'',cond:'',sort:'pd',foil:false,rl:false,sl:false});st.col.clear();$('q').value='';for(const k of ['set','cond'])$(k).value='';$('sort').value='pd';
   document.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'));apply()};
 fetch('cards.json').then(r=>r.json()).then(d=>{
-  {const f=t=>t.toLocaleString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Australia/Adelaide'}),st=d.updated?new Date(d.updated):null,pr=d.prices_updated?new Date(d.prices_updated.replace(' ','T')+'Z'):null;
-   const parts=[];if(st&&!isNaN(st))parts.push('Stock last updated '+f(st));if(pr&&!isNaN(pr))parts.push('prices updated '+pr.toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'Australia/Adelaide'}));
-   if(parts.length)$('upd').textContent=parts.join(', ')+' (Adelaide time). Very occasionally a card may have just sold.'}
+  {const f=t=>t.toLocaleString('en-AU',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Australia/Adelaide'}),st=d.updated?new Date(d.updated):null,pr=d.prices_updated?new Date(d.prices_updated.replace(' ','T')+'Z'):null;
+   if(st&&!isNaN(st))$('upd').textContent='Updated '+f(st)+'. Very occasionally a card may have just sold.'}
   all=d.cards;all.forEach(c=>c.k=[c.n,c.s,c.cn,c.t,c.f?1:0,c.c,c.l].join('|'));
   {const ks=new Set(all.map(c=>c.k));for(const k of [...want.keys()])if(!ks.has(k))want.delete(k);lsSet([...want.values()]);tray()}
   for(const c of all)if(c.i)rows[c.i[0]]=Math.max(rows[c.i[0]]||0,c.i[2]+1);
-  const sets=new Map();for(const c of all)sets.set(c.s,c.sn||c.s);
-  $('set').insertAdjacentHTML('beforeend',[...sets].sort((a,b)=>a[1].localeCompare(b[1])).map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join(''));
   $('stCards').textContent=all.reduce((a,c)=>a+c.q,0).toLocaleString();
-  $('stSets').textContent=sets.size.toLocaleString();
   $('stFoil').textContent=all.filter(c=>c.f).reduce((a,c)=>a+c.q,0).toLocaleString();
   apply();
 }).catch(()=>{$('grid').innerHTML='<p class="empty">Couldn’t load the card list.</p>'});
