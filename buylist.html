@@ -179,7 +179,7 @@ const PROMO_CARDS=new Set(["2x2|578","2x2|579","2xm|383","2xm|384","40k|181","ac
    Checked in this order: promos over $25, dual lands, slower sellers ($20+ cards Card Kingdom buys for
    under half its retail price - flagged nightly by build_prices.py), Reserved List over $20, then the price tiers. */
 const DEFAULTS={promo:{over:25,lo:72,hi:76},dual:{lo:100,hi:100},slow:{over:20,lo:63,hi:67},rl:{over:20,lo:90,hi:90},
- tiers:[{min:75,lo:76,hi:80,g:3},{min:25,lo:73,hi:78,g:4},{min:7.5,lo:68,hi:73,g:5},{min:5,lo:50,hi:50,g:5},{min:3,lo:40,hi:40,g:6},{min:1.5,lo:30,hi:30,g:6}],rareFlat:0.25,bulkFlat:0.015};
+ tiers:[{min:50,lo:74,hi:78,g:3},{min:15,lo:72,hi:77,g:4},{min:10,lo:70,hi:74,g:4},{min:7.5,lo:67.5,hi:67.5,g:5},{min:5,lo:60,hi:60,g:5},{min:3,lo:50,hi:50,g:6},{min:1.5,lo:30,hi:30,g:6}],rareFlat:0.25,bulkFlat:0.015};
 function parseCSV(t){const rows=[];let r=[],f='',q=false;t=t.replace(/^﻿/,'');for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x!==''))rows.push(r);r=[]}else f+=c}r.push(f);if(r.some(x=>x!==''))rows.push(r);return rows}
 const norm=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
 function buildIndex(json){const sl=(json&&json.slow)||{},slow={sf:new Set(sl.sf||[]),nm:new Set(sl.nm||[]),names:new Set(sl.names||[])};
@@ -203,7 +203,7 @@ function isSlow(c){if(!idx||!idx.slow)return false;const f=c.foilType?1:0,et=c.f
 const isRL=name=>RESERVED.has(name)||RESERVED.has(String(name).split(' // ')[0]);
 const isDual=name=>DUALS.has(name);
 const isPromo=c=>{const s=norm(c.code);return PROMO_SETS.has(s)||PROMO_CARDS.has(s+'|'+norm(c.cn))||/\bpromos?\b/i.test(c.set||'')};
-const GROUPS=['Reserve List dual lands','Priority Reserve List','Promos to be reviewed','$75+','$25 – $74.99','$5 – $24.99','$1.50 – $4.99','Bulk rares & mythics','Bulk commons & uncommons'];
+const GROUPS=['Reserve List dual lands','Priority Reserve List','Promos to be reviewed','$50+','$10 – $49.99','$5 – $9.99','$1.50 – $4.99','Bulk rares & mythics','Bulk commons & uncommons'];
 const BULK=new Set(GROUPS.slice(6));
 function priceCard(p,c,S){if(p==null||!(p>=0))return null;
  const at=(t,g,slow)=>({g:GROUPS[g],lo:p*t.lo/100,hi:p*t.hi/100,slow:!!slow});
@@ -248,7 +248,7 @@ function render(){if(!cards.length){return}
  $('dSub').innerHTML=R.D.q?`<b>${pct(R)}</b> of ${money(R.ck)} Card Kingdom value.`:'No cards $5 and up.';
  $('bSub').textContent=R.B.q?'Paid at bulk and low-value rates.':'No cards under $5.';
  const share=R.ck?R.D.hi/R.ck:1;$('lowNote').hidden=!(R.ck&&share<0.7);
- if(!$('lowNote').hidden){const why=R.ckMid/R.ck>=0.2?`a lot of the value is in <b>$5–$7.49 cards</b>, which are paid at a flat 50%`:`more of the value is in cheaper cards than usual`;
+ if(!$('lowNote').hidden){const why=R.ckMid/R.ck>=0.2?`a lot of the value is in <b>$5–$7.49 cards</b>, which are paid at a flat 60%`:`more of the value is in cheaper cards than usual`;
   $('lowNote').innerHTML=`Most offers come in above 70% of Card Kingdom value. This one is about <b>${Math.round(share*100)}%</b> because ${why}.`}
  $('facts').innerHTML=`<span><b>${R.q.toLocaleString()}</b> cards</span>${R.rl?`<span><b>${R.rl}</b> Reserve List</span>`:''}<span>${esc(fileName)}</span>`;
  $('warn').textContent=R.miss?`${R.missQ} card${R.missQ>1?'s':''} couldn't be priced automatically and ${R.missQ>1?'aren\'t':'isn\'t'} included. See the list below.`:'';
