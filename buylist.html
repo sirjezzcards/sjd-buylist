@@ -189,8 +189,12 @@ function readManabox(text){const rows=parseCSV(text);if(!rows.length)return[];co
  const I={name:ix('name'),set:ix('set name'),code:ix('set code'),foil:ix('foil'),rar:ix('rarity'),qty:ix('quantity'),sf:ix('scryfall id'),cn:ix('collector number')};
  if(I.name<0)throw new Error('No "Name" column — is this a ManaBox CSV?');
  return rows.slice(1).map((r,i)=>{const fv=norm(r[I.foil]);return{id:i,name:r[I.name]||'',set:r[I.set]||r[I.code]||'',code:r[I.code]||'',cn:r[I.cn]||'',foilType:fv==='foil'||fv==='etched'?fv:'',rar:norm(r[I.rar])||'unknown',qty:Math.max(0,parseInt(r[I.qty],10)||1),sf:(r[I.sf]||'').trim()}}).filter(c=>c.name)}
-let DMD=null;fetch('demand.json').then(r=>r.ok?r.json():null).then(j=>{DMD=j&&j.d}).catch(()=>{});
-function demandOf(c){if(!DMD||!c.sf)return'';const f=c.foilType?1:0,et=c.foilType==='etched'?1:0;for(const k of [c.sf+'|'+f+'|'+et,c.sf+'|'+f+'|'+(1-et)])if(DMD[k])return DMD[k].map(v=>v==null?'':v).join(' ');return''}
+let DMJ=null;fetch('demand.json').then(r=>r.ok?r.json():null).then(j=>{DMJ=j}).catch(()=>{});
+function demandOf(c){if(!DMJ||!DMJ.d)return'';const D=DMJ.d,f=c.foilType?1:0,et=c.foilType==='etched'?1:0,out=k=>k&&D[k]?D[k].map(v=>v==null?'':v).join(' '):'';
+ if(c.sf){for(const k of [c.sf+'|'+f+'|'+et,c.sf+'|'+f+'|'+(1-et)])if(D[k])return out(k)}
+ if(c.code&&c.cn&&DMJ.p){const b=String(c.code).toLowerCase()+'|'+String(c.cn).toLowerCase()+'|'+f+'|';const k=DMJ.p[b+et]||DMJ.p[b+(1-et)];if(k)return out(k)}
+ if(DMJ.n&&!c.sf&&!(c.code&&c.cn)){for(const n of [norm(c.name),norm(String(c.name).split(' // ')[0])]){const k=DMJ.n[n+'|'+f];if(k)return out(k)}}
+ return''}
 function lookup(c,idx){if(!idx)return null;const foil=c.foilType?1:0,et=c.foilType==='etched'?1:0;
  if(c.sf){for(const k of [c.sf+'|'+foil+'|'+et,c.sf+'|'+foil+'|'+(1-et)])if(k in idx.sf)return idx.sf[k]}
  const k2=norm(c.name)+'|'+norm(c.set)+'|'+foil;return k2 in idx.nm?idx.nm[k2]:null}

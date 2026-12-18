@@ -37,13 +37,18 @@ def series_feats(s):
 ck = json.load(open(CK, encoding="utf-8"))["sf"]
 want = {k.split("|")[0] for k, p in ck.items() if p >= MIN_CK}
 
-# MTGJSON uuid -> (scryfall id, cardmarket id)
-ids = {}
+# MTGJSON uuid -> (scryfall id, cardmarket id); also set code, number and name per Scryfall id,
+# so pasted lists (Moxfield) without Scryfall IDs can be matched too.
+ck_sf = {k.split("|")[0] for k in ck}
+ids, meta = {}, {}
 with lzma.open(IDS, "rb") as f:
     for uuid, v in ijson.kvitems(f, "data", use_float=True):
         i = v.get("identifiers") or {}
-        if i.get("scryfallId") in want:
-            ids[uuid] = (i["scryfallId"], str(i.get("mcmId") or ""))
+        sf = i.get("scryfallId")
+        if sf in ck_sf and sf not in meta:
+            meta[sf] = (str(v.get("setCode") or "").lower(), str(v.get("number") or "").lower(), str(v.get("name") or ""))
+        if sf in want:
+            ids[uuid] = (sf, str(i.get("mcmId") or ""))
 
 feats = {}
 with lzma.open(PRICES, "rb") as f:
@@ -96,12 +101,33 @@ for uuid, (sf, mcm) in ids.items():
         out[key] = [flag, {"fast": "f", "steady": "m", "slow": "s"}[speed], round(ratio * 100), round(trend * 100), moves,
                     round(tc["now"], 2) if tc else None, round(a30, 2) if a30 else None]
 
+def norm(x):
+    return " ".join(str(x).lower().split())
+
+# set|number|foil|etched -> same signals (for "1 Sol Ring (CMM) 400 *F*" style lines)
+by_code = {}
+# name|foil -> signals of the cheapest printing, matching how the buylist prices name-only lines
+cheapest = {}
+for key, price in ck.items():
+    sf, foil, et = key.split("|")
+    m = meta.get(sf)
+    if not m:
+        continue
+    code, num, name = m
+    if code and num and key in out:
+        by_code[f"{code}|{num}|{foil}|{et}"] = key
+    for nm in {norm(name), norm(name.split(" // ")[0])}:
+        nk = f"{nm}|{foil}"
+        if nk not in cheapest or price < cheapest[nk][0]:
+            cheapest[nk] = (price, key)
+by_name = {nk: key for nk, (price, key) in cheapest.items() if key in out}
+
 if len(out) < 2000:
     sys.exit(f"Only {len(out)} cards scored - keeping the old demand file.")
 json.dump({"created": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M"),
            "fields": ["flag", "speed (f=fast, m=steady, s=slow)", "tcg_pct_of_ck", "trend90_pct", "price_moves_30d", "tcg_usd", "cm_avg30_eur"],
-           "d": out}, open(OUT, "w", encoding="utf-8"), separators=(",", ":"))
+           "d": out, "p": by_code, "n": by_name}, open(OUT, "w", encoding="utf-8"), separators=(",", ":"))
 c = {}
 for v in out.values():
     c[v[0]] = c.get(v[0], 0) + 1
-print(f"Wrote {OUT}: {len(out)} cards, flags {c}")
+print(f"Wrote {OUT}: {len(out)} cards, flags {c}, {len(by_code)} set+number keys, {len(by_name)} name keys")
