@@ -189,6 +189,8 @@ function readManabox(text){const rows=parseCSV(text);if(!rows.length)return[];co
  const I={name:ix('name'),set:ix('set name'),code:ix('set code'),foil:ix('foil'),rar:ix('rarity'),qty:ix('quantity'),sf:ix('scryfall id'),cn:ix('collector number')};
  if(I.name<0)throw new Error('No "Name" column — is this a ManaBox CSV?');
  return rows.slice(1).map((r,i)=>{const fv=norm(r[I.foil]);return{id:i,name:r[I.name]||'',set:r[I.set]||r[I.code]||'',code:r[I.code]||'',cn:r[I.cn]||'',foilType:fv==='foil'||fv==='etched'?fv:'',rar:norm(r[I.rar])||'unknown',qty:Math.max(0,parseInt(r[I.qty],10)||1),sf:(r[I.sf]||'').trim()}}).filter(c=>c.name)}
+let DMD=null;fetch('demand.json').then(r=>r.ok?r.json():null).then(j=>{DMD=j&&j.d}).catch(()=>{});
+function demandOf(c){if(!DMD||!c.sf)return'';const f=c.foilType?1:0,et=c.foilType==='etched'?1:0;for(const k of [c.sf+'|'+f+'|'+et,c.sf+'|'+f+'|'+(1-et)])if(DMD[k])return DMD[k].map(v=>v==null?'':v).join(' ');return''}
 function lookup(c,idx){if(!idx)return null;const foil=c.foilType?1:0,et=c.foilType==='etched'?1:0;
  if(c.sf){for(const k of [c.sf+'|'+foil+'|'+et,c.sf+'|'+foil+'|'+(1-et)])if(k in idx.sf)return idx.sf[k]}
  const k2=norm(c.name)+'|'+norm(c.set)+'|'+foil;return k2 in idx.nm?idx.nm[k2]:null}
@@ -267,7 +269,7 @@ document.querySelectorAll('.rangelink').forEach(a=>a.onclick=e=>{e.preventDefaul
 $('submitBtn').onclick=()=>{if(!last||!cards.length){$('actMsg').textContent='Upload a CSV or paste a list first.';return}
  const MAN=new Set(GROUPS.slice(0,3)),out=[],missed=[];
  for(const c of cards){const p=c.src==='text'?c.ck:lookup(c,idx),r=priceCard(p,c,S);const base={qty:c.qty,name:c.name,set:c.set||c.code||'',cn:c.cn||'',foil:c.foilType||''};
-  if(!r){missed.push(base);continue}out.push({...base,ck:p,lo:r.lo,hi:r.hi,g:r.g,manual:MAN.has(r.g)||(r.slow&&isRL(c.name)),slow:r.slow,cond:'NM'})}
+  if(!r){missed.push(base);continue}out.push({...base,ck:p,dm:p>=10?demandOf(c):'',lo:r.lo,hi:r.hi,g:r.g,manual:MAN.has(r.g)||(r.slow&&isRL(c.name)),slow:r.slow,cond:'NM'})}
  out.sort((a,b)=>b.hi-a.hi);
  try{localStorage.setItem('sjd_sell',JSON.stringify({source:fileName,at:new Date().toISOString(),cards:out,missed,played}))}catch(e){$('actMsg').textContent='Your browser blocked saving the list. Try another browser.';return}
  location.href='submit.html'};
