@@ -105,7 +105,7 @@ header p{margin:10px 0 0;color:#cbbbe6;max-width:60ch}
 .ticket .tots{margin-top:10px;gap:10px}.ticket .tot{padding:12px 14px}.ticket .tot .big{font-size:clamp(20px,5.4vw,30px);margin:2px 0 4px}.ticket .tot .lbl{margin:0}.brkbtn{width:100%}
 .brkbtn{margin-top:14px;min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font-weight:600;font-size:16px;cursor:pointer}
 .brk{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
-.lownote{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.05);border-left:3px solid var(--gold);font-size:15px;color:var(--mute)}.lownote b{color:var(--ink)}
+.lownote b{white-space:normal}.lownote{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.05);border-left:3px solid var(--gold);font-size:15px;color:var(--mute)}.lownote b{color:var(--ink)}
 .bars{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .bar{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
 .bar i{display:block;height:12px;border-radius:6px;background:var(--gold)}.bar>span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -247,11 +247,11 @@ function resolveText(c){c.ck=null;const f=c.foilType?1:0;
  if(c.code&&c.cn){const e=T.p[c.code.toLowerCase()+'|'+c.cn.toLowerCase()];if(e){const v=c.foilType==='etched'?(e[3]||e[2]):f?e[2]:e[1];if(v){c.ck=v;c.rar=RAR[e[0]]||'unknown';return}}}
  for(const k of [norm(c.name),norm(c.name.split(' // ')[0])]){const e=T.n[k];if(e){const v=f?(e[2]||null):(e[1]||null);if(v){c.ck=v;c.rar=RAR[e[0]]||'unknown';c.approx=!(c.code&&c.cn)?false:true;return}}}}
 let tLoad=null;const loadT=()=>tLoad||(tLoad=fetch('ck-text.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>T=j));
-function calc(){let lo=0,hi=0,q=0,miss=0,missQ=0,rl=0,ck=0,ckAll=0,ckLow=0,ckMid=0,qLow=0;const by={},D={lo:0,hi:0,q:0},B={lo:0,hi:0,q:0};
+function calc(){let lo=0,hi=0,q=0,miss=0,missQ=0,rl=0,ck=0,ckAll=0,ckLow=0,ckMid=0,qLow=0,ck510=0,ckRed=0,qRed=0,ckNL=0,qNL=0;const by={},D={lo:0,hi:0,q:0},B={lo:0,hi:0,q:0};
  const missed=[];for(const c of cards){q+=c.qty;const p=c.src==='text'?c.ck:lookup(c,idx),r=priceCard(p,c,S);
   if(!r){miss++;missQ+=c.qty;missed.push(c);continue}
-  const g=r.g;(by[g]=by[g]||{lo:0,hi:0,q:0});by[g].lo+=r.lo*c.qty;by[g].hi+=r.hi*c.qty;by[g].q+=c.qty;const T=BULK.has(g)?B:D;T.lo+=r.lo*c.qty;T.hi+=r.hi*c.qty;T.q+=c.qty;if(T===D)ck+=p*c.qty;ckAll+=p*c.qty;if(p<5){ckLow+=p*c.qty;qLow+=c.qty}else if(p<7.5)ckMid+=p*c.qty;lo+=r.lo*c.qty;hi+=r.hi*c.qty;if(isRL(c.name))rl+=c.qty}
- const r2=v=>Math.round(v*100)/100;return{lo:r2(lo),hi:r2(hi),q,miss,missQ,rl,by,missed,D,B,ck,ckAll,ckLow,ckMid,qLow}}
+  const g=r.g;(by[g]=by[g]||{lo:0,hi:0,q:0});by[g].lo+=r.lo*c.qty;by[g].hi+=r.hi*c.qty;by[g].q+=c.qty;const T=BULK.has(g)?B:D;T.lo+=r.lo*c.qty;T.hi+=r.hi*c.qty;T.q+=c.qty;if(T===D){ck+=p*c.qty;if(p<10)ck510+=p*c.qty;if(NOT_LEGAL.has(norm(c.code))){ckNL+=p*c.qty;qNL+=c.qty}else if(r.dmf==='r'){ckRed+=p*c.qty;qRed+=c.qty}}ckAll+=p*c.qty;if(p<5){ckLow+=p*c.qty;qLow+=c.qty}else if(p<7.5)ckMid+=p*c.qty;lo+=r.lo*c.qty;hi+=r.hi*c.qty;if(isRL(c.name))rl+=c.qty}
+ const r2=v=>Math.round(v*100)/100;return{lo:r2(lo),hi:r2(hi),q,miss,missQ,rl,by,missed,D,B,ck,ckAll,ckLow,ckMid,qLow,ck510,ckRed,qRed,ckNL,qNL}}
 const pct=(R,f=1)=>{if(!R.ck)return'';const a=Math.round(R.D.lo*f/R.ck*100),b=Math.round(R.D.hi*f/R.ck*100);return a===b?a+'%':a+'–'+b+'%'};
 const range=(lo,hi)=>money(lo)===money(hi)?money(lo):money(lo)+' – '+money(hi);
 document.addEventListener('click',e=>{if(e.target.id!=='brkBtn')return;const b=e.target,o=$('brk').hidden;$('brk').hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'Hide breakdown ▴':'Show breakdown ▾'});
@@ -259,9 +259,6 @@ function render(){if(!cards.length){return}
  if(!idx){$('warn').textContent='Prices are still loading…';return}
  const R=last=calc();
  $('brkBtn').hidden=false;$('facts0').hidden=true;showAdj();
-  const share=R.ck?R.D.hi/R.ck:1;$('lowNote').hidden=!(R.ck&&share<0.7);
- if(!$('lowNote').hidden){const why=R.ckMid/R.ck>=0.2?`a lot of the value is in <b>$5–$7.49 cards</b>, which are paid at a flat 60%`:`more of the value is in cheaper cards than usual`;
-  $('lowNote').innerHTML=`Most offers come in above 70% of Card Kingdom value. This one is about <b>${Math.round(share*100)}%</b> because ${why}.`}
  $('facts').innerHTML=`<span><b>${R.q.toLocaleString()}</b> cards</span>${R.rl?`<span><b>${R.rl}</b> Reserve List</span>`:''}<span>${esc(fileName)}</span>`;
  $('warn').textContent=R.miss?`${R.missQ} card${R.missQ>1?'s':''} couldn't be priced automatically and ${R.missQ>1?'aren\'t':'isn\'t'} included. See the list below.`:'';
  $('miss').hidden=!R.missed.length;$('missList').innerHTML=R.missed.map(c=>`<li><b>${c.qty}×</b><span>${esc(c.name)} <small>${esc(c.set)}${c.cn?' #'+esc(c.cn):''}${c.foilType?' · '+esc(c.foilType):''}</small></span></li>`).join('');
@@ -278,7 +275,18 @@ function showAdj(){if(!last)return;const f=1-played*PLAY_CUT;$('total').textCont
  const R=last,nm=(lo,hi)=>played?`<br><small class="nmv">All Near Mint: ${range(lo,hi)}</small>`:'';
  $('dTotal').textContent=range(R.D.lo*f,R.D.hi*f);$('bTotal').textContent=range(R.B.lo*f,R.B.hi*f);
  $('dSub').innerHTML=R.D.q?`<b>${pct(R,f)}</b> of ${money(R.ck)} Card Kingdom Near Mint value.${nm(R.D.lo,R.D.hi)}`:'No cards $5 and up.';
- $('bSub').innerHTML=R.B.q?`Paid at set rates.${nm(R.B.lo,R.B.hi)}`:'No cards under $5.'}
+ $('bSub').innerHTML=R.B.q?`Paid at set rates.${nm(R.B.lo,R.B.hi)}`:'No cards under $5.';
+ lowNote(R,f)}
+/* LOW OFFER NOTE: shown when the low end of the $5+ offer is under 70% of Card Kingdom, with the reasons that apply. */
+function lowNote(R,f){const share=R.ck?R.D.lo*f/R.ck:1,el=$('lowNote');el.hidden=!(R.ck&&R.D.q&&share<0.7);if(el.hidden)return;
+ const w=[],sh=v=>v/R.ck,n=(k,one,many)=>k===1?one:k.toLocaleString()+' '+many;
+ if(sh(R.ck510)>=0.25)w.push(`a lot of the value is in <b>$5–$9.99 cards</b>, which are paid at 60–67.5%`);
+ if(sh(R.ckRed)>=0.10)w.push(`<b>${n(R.qRed,'one card is a slow seller','cards are slow sellers')}</b> for us right now, so ${R.qRed===1?'it\'s':'they\'re'} paid below the usual rate`);
+ if(sh(R.ckNL)>=0.05)w.push(`<b>${n(R.qNL,'one card isn\'t','cards aren\'t')}</b> a tournament-legal printing (like World Championship or Collectors' Edition), so ${R.qNL===1?'it\'s':'they\'re'} paid at the bottom of the range`);
+ if(played)w.push(`your condition estimate takes about <b>${Math.round(played*PLAY_CUT*100)}%</b> off`);
+ if(!w.length)w.push('more of the value is in lower-value cards than usual');
+ const list=w.length>1?w.slice(0,-1).join(', ')+' and '+w[w.length-1]:w[0];
+ el.innerHTML=`Most offers come in above 70% of Card Kingdom value. This one starts at about <b>${Math.round(share*100)}%</b> because ${list}.`}
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{played=+b.dataset.p;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));showAdj()});
 const toOffer=()=>{const o=$('cond');if(o)setTimeout(()=>o.scrollIntoView({behavior:'smooth',block:'start'}),60)};
 const openRange=()=>{if(location.hash==='#range'){const d=$('range');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}}};window.addEventListener('hashchange',openRange);openRange();
