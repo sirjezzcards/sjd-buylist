@@ -214,13 +214,13 @@ p a,li a,small a,label a,footer a,p b,li b,p strong,li strong,label[for=email] s
   <p class="miss">If your cards' condition doesn't match your list, the price may still change. If that takes it below the offer range, we'll contact&nbsp;you.</p>
  </div>
  <p class="hint" id="ftNo" style="margin:0 0 12px">We'll check your list first and email you within 2 business days. Larger or more specialised lists get a quick look before you post.</p>
- <label class="check" style="margin-top:14px"><input type="checkbox" id="review" name="review" value="Yes"><span>Please check my list before I post. This adds up to 2 business days.</span></label>
+ <label class="check" style="margin-top:14px"><input type="checkbox" id="review" name="review" value="Yes"><span>I'd like a review anyway. This adds up to 2 business days.</span></label>
 </section>
 
 <section class="card">
  <label class="check"><input type="checkbox" id="agree" required><span>I understand this is an estimate based on Near Mint prices, SJD Cards grades every card and confirms the final offer after checking them.</span></label>
  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
- <div class="actions" style="margin-top:16px"><button type="submit" id="sendBtn">Submit for review<span class="arr" aria-hidden="true">→</span></button><span id="sending" class="empty"></span></div>
+ <div class="actions" style="margin-top:16px"><button type="submit" id="sendBtn"><span id="sendTxt">Submit for review</span><span class="arr" aria-hidden="true">→</span></button><span id="sending" class="empty"></span></div>
  <div class="err" id="err" role="alert"></div>
  <div id="fallback" hidden class="actions"><button type="button" class="ghost" id="copyBtn">Copy my submission</button><span class="empty" id="copyMsg"></span></div>
 </section>
@@ -309,7 +309,7 @@ function fastTrack(){const r=[];if(!sell){r.push('no calculator list');return{ok
  if(FT.state==='loading')r.push('checking fast track');else if(!FT.on)r.push(FT.state==='error'?'fast track unavailable':'fast track paused');else if(nc>0&&FT.used+nc>FT_CAP)r.push('fast track budget reached');
  if($('review').checked)r.push('seller asked for a check');
  return{ok:!r.length,why:r,red:base?red/base:0,org:base?org/base:0,nc}}
-function renderFt(){const f=fastTrack();$('ftYes').hidden=!f.ok;$('ftNo').hidden=f.ok;$('payBox').hidden=!(f.ok&&netCash()>0);$('ftPay').hidden=$('payBox').hidden;$('ftPostOnly').hidden=!$('payBox').hidden;
+function renderFt(){const f=fastTrack();$('sendTxt').textContent=f.ok?'Submit my cards':'Submit for review';$('review').closest('label').hidden=!(f.ok||$('review').checked);$('ftYes').hidden=!f.ok;$('ftNo').hidden=f.ok;$('payBox').hidden=!(f.ok&&netCash()>0);$('ftPay').hidden=$('payBox').hidden;$('ftPostOnly').hidden=!$('payBox').hidden;
  $('ftNo').textContent=$('review').checked?"We'll check your list first and email you within 2 business days.":"We'll check your list first and email you within 2 business days. Larger or more specialised lists get a quick look before you post."}
 
 function renderSell(){
