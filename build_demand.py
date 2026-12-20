@@ -7,7 +7,7 @@ Inputs (downloaded by the workflow):
   cm_guide.json           Cardmarket's daily price guide (recent sale averages)
   ck-prices.json          this site's Card Kingdom prices (what the buylist pays from)
 
-Signals per printing (only cards Card Kingdom sells for $10 or more):
+Signals per printing (only cards Card Kingdom sells for $5 or more):
   speed  How many of the last 30 days the TCGplayer and Cardmarket prices moved.
          Those prices only move when copies sell, so it's a stand-in for number of sales.
          fast = 30+ price-moving days across both, steady = 15-29, slow = under 15.
@@ -22,7 +22,7 @@ weak-price cards sold for about 30% less relative to Card Kingdom than strong on
 import ijson, json, lzma, sys, datetime
 
 PRICES, IDS, CM, CK, OUT = sys.argv[1:6]
-MIN_CK = 10
+MIN_CK = 5
 EUR_USD = 1.17   # rough rate, only used when there's no TCGplayer price
 
 def series_feats(s):
