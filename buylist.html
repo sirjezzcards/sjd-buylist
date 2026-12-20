@@ -200,7 +200,7 @@ function readManabox(text){const rows=parseCSV(text);if(!rows.length)return[];co
  const I={name:ix('name'),set:ix('set name'),code:ix('set code'),foil:ix('foil'),rar:ix('rarity'),qty:ix('quantity'),sf:ix('scryfall id'),cn:ix('collector number')};
  if(I.name<0)throw new Error('No "Name" column — is this a ManaBox CSV?');
  return rows.slice(1).map((r,i)=>{const fv=norm(r[I.foil]);return{id:i,name:r[I.name]||'',set:r[I.set]||r[I.code]||'',code:r[I.code]||'',cn:r[I.cn]||'',foilType:fv==='foil'||fv==='etched'?fv:'',rar:norm(r[I.rar])||'unknown',qty:Math.max(0,parseInt(r[I.qty],10)||1),sf:(r[I.sf]||'').trim()}}).filter(c=>c.name)}
-const DM_MIN=15,RED_CUT=10,RED_LOW=5; // red (slow/cheap/falling) cards: $15+ pay 10 points under the tier's low rate; under $15 pay 5 points under the tier's rates (bulk rates never change)
+const DM_MIN=15,RED_CUT=10,RED_LOW=5,GREEN_LOW=2,GREEN_FROM=5; // green (fast, price holds) $5-$14.99 cards pay 2 points over their tier's rates; red (slow/cheap/falling) cards: $15+ pay 10 points under the tier's low rate; under $15 pay 5 points under the tier's rates (bulk rates never change)
 let DMJ=null;fetch('demand.json').then(r=>r.ok?r.json():null).then(j=>{DMJ=j;try{if(typeof cards!=='undefined'&&cards.length)render()}catch(e){}}).catch(()=>{});
 function demandOf(c){if(!DMJ||!DMJ.d)return'';const D=DMJ.d,f=c.foilType?1:0,et=c.foilType==='etched'?1:0,out=k=>k&&D[k]?D[k].map(v=>v==null?'':v).join(' '):'';
  if(c.sf){for(const k of [c.sf+'|'+f+'|'+et,c.sf+'|'+f+'|'+(1-et)])if(D[k])return out(k)}
@@ -230,7 +230,7 @@ function priceCard0(p,c,S){if(p==null||!(p>=0))return null;
  // Slower sellers: switched off for now (flags still built nightly). To turn back on:
  // if(p>=S.slow.over&&isSlow(c))return at(S.slow,p>=75?3:p>=25?4:5,true);
  const t=[...S.tiers].sort((a,b)=>b.min-a.min).find(t=>p>=t.min);
- if(t){const r=at(t,t.g);if(p>=DM_MIN){const f=(demandOf(c)||' ')[0];if(f==='g')r.lo=r.hi;else if(f==='r'){r.lo=Math.max(0,p*(t.lo-RED_CUT)/100);r.hi=r.lo}r.dmf=f.trim()}else if((demandOf(c)||' ')[0]==='r'){r.lo=Math.max(0,p*(t.lo-RED_LOW)/100);r.hi=Math.max(0,p*(t.hi-RED_LOW)/100)}return r}
+ if(t){const r=at(t,t.g);if(p>=DM_MIN){const f=(demandOf(c)||' ')[0];if(f==='g')r.lo=r.hi;else if(f==='r'){r.lo=Math.max(0,p*(t.lo-RED_CUT)/100);r.hi=r.lo}r.dmf=f.trim()}else{const f=(demandOf(c)||' ')[0];if(f==='r'){r.lo=Math.max(0,p*(t.lo-RED_LOW)/100);r.hi=Math.max(0,p*(t.hi-RED_LOW)/100)}else if(f==='g'&&p>=GREEN_FROM){r.lo=p*(t.lo+GREEN_LOW)/100;r.hi=p*(t.hi+GREEN_LOW)/100}}return r}
  const bulk=c.rar==='common'||c.rar==='uncommon',f=bulk?S.bulkFlat:S.rareFlat;return{g:GROUPS[bulk?8:7],lo:f,hi:f}}
 
 const S=DEFAULTS;

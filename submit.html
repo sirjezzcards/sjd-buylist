@@ -265,7 +265,7 @@ const TRADE_LO=1.10,TRADE_HI=1.10,PLAY_CUT=0.15,MIN=100;
 const STATUS_URL='https://script.google.com/macros/s/AKfycbwLgqb78QstuGjXBFVgV-VcTSy_yR5rhUcEvTBZZz9qX-qkNOOFSLaK3jnVihfDAaPm7w/exec',FT_CAP=4000,TRADE_MAX=1000;
 let FT={state:'loading',on:false,used:0,epoch:''};
 async function ftLoad(){try{const r=await fetch(STATUS_URL+'?ref=SJD-FASTTRACK&email=fasttrack');const d=await r.json();if(!d.ok)throw 0;const p=String(d.tracking||'').split('|');const used=p[0]==='FT'&&p[1]===d.updated?+p[2]||0:0;FT={state:'ok',on:d.status==='on'&&used<FT_CAP,used,epoch:d.updated}}catch(e){FT={state:'error',on:false,used:0,epoch:''}}return FT}
-const CASH_MAX=2000,RED_MAX=0.10,ORANGE_MAX=0.60,ORANGE_SLOW_MAX=0.30,FLAG_FROM=5,UNMATCHED_MAX=5,ADDRESS='SJD Cards, 65 Edward Beck Drive, Sheidow Park SA 5158';
+const CASH_MAX=2000,RED_MAX=0.10,ORANGE_MAX=0.60,ORANGE_SLOW_MAX=0.30,FLAG_FROM=10,UNMATCHED_MAX=5,ADDRESS='SJD Cards, 65 Edward Beck Drive, Sheidow Park SA 5158';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
