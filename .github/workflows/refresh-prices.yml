@@ -30,7 +30,7 @@ jobs:
         run: |
           pip install --quiet ijson
           python3 build_demand.py AllPrices.json.xz AllIdentifiers.json.xz cm_guide.json ck-prices.json demand.json
-      - name: Re-price the inventory (CK x1.15, special cards x1.25)
+      - name: Re-price the inventory (eBay net + 5%, with Card Kingdom cap and floors)
         run: python3 reprice_inventory.py inventory/cards.json ck-prices.json
       - name: Save the new prices
         uses: stefanzweifel/git-auto-commit-action@v5
