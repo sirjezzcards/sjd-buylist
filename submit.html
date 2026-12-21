@@ -137,7 +137,7 @@ p a,li a,small a,label a,footer a,p b,li b,p strong,li strong,label[for=email] s
   <div class="chips" role="radiogroup" aria-label="Share of played cards">
    <button type="button" class="chip" data-p="0" aria-pressed="true">Fresh from the pack</button><button type="button" class="chip" data-p="0.1" aria-pressed="false">A little loved <small>~10%</small></button><button type="button" class="chip" data-p="0.25" aria-pressed="false">Well played <small>~25%</small></button><button type="button" class="chip" data-p="0.5" aria-pressed="false">Battle-worn <small>~50%</small></button><button type="button" class="chip" data-p="0.85" aria-pressed="false">I play unsleeved</button><button type="button" class="chip" data-p="-1" aria-pressed="false">Not sure</button>
   </div>
-  <p class="miss" style="margin-top:4px">Each condition step below Near Mint takes 10% off that card's offer. This estimate assumes your played cards average Lightly to Moderately Played. See our <a href="how-it-works.html#condition">condition guide</a>.</p>
+  <p class="miss" style="margin-top:4px">Lightly Played takes 10% off that card's offer, Moderately Played 20% and Heavily Played 35%. This estimate assumes your played cards average Lightly to Moderately Played. See our <a href="how-it-works.html#condition">condition guide</a>.</p>
   <details class="adv" id="adv"><summary>Set condition of cards individually <span class="chev" aria-hidden="true"></span></summary>
   <div class="bar">
    <label>Set all to <select id="allCond"><option value="">Choose…</option></select></label>
@@ -257,7 +257,7 @@ p a,li a,small a,label a,footer a,p b,li b,p strong,li strong,label[for=email] s
 {
 /* SETTINGS: paste the Web3Forms access key between the quotes. */
 const WEB3FORMS_KEY='11866368-400d-4652-ae7d-91ee3a34c6a1';
-const CONDS=[['NM','NM / VG',1],['LP','SP / LP',.9],['MP','MP',.8],['HP','HP',.7],['DMG','Damaged (case by case)',0]];
+const CONDS=[['NM','NM / VG',1],['LP','SP / LP',.9],['MP','MP',.8],['HP','HP',.65],['DMG','Damaged (case by case)',0]];
 const TRADE_LO=1.10,TRADE_HI=1.10,PLAY_CUT=0.15,MIN=100;
 /* FAST TRACK: approved straight away if net cash is under CASH_MAX, red-flag cards are under RED_MAX of the value, orange is under ORANGE_MAX (or under ORANGE_SLOW_MAX counting only orange cards that aren't fast sellers) of cards Card Kingdom prices at FLAG_FROM or more, no more than UNMATCHED_MAX cards couldn't be priced, and no damaged cards or "Anything else" notes. */
 /* FAST TRACK BUDGET: fast-track cash is capped at FT_CAP until SJD turns fast track back on in the review dashboard.
