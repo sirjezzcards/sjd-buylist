@@ -263,6 +263,7 @@ const pct=(R,f=1)=>{if(!R.ck)return'';const a=Math.round(R.D.lo*f/R.ck*100),b=Ma
 const range=(lo,hi)=>money(lo)===money(hi)?money(lo):money(lo)+' – '+money(hi);
 document.addEventListener('click',e=>{if(e.target.id!=='brkBtn')return;const b=e.target,o=$('brk').hidden;$('brk').hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'Hide breakdown ▴':'Show breakdown ▾'});
 function render(){if(!cards.length){return}
+ if(!window.__gcPriced){window.__gcPriced=1;try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'priced-a-list',title:'Priced a list',event:true})}catch(e){}}
  if(!idx){$('warn').textContent='Prices are still loading…';return}
  const R=last=calc();
  $('brkBtn').hidden=false;$('facts0').hidden=true;showAdj();
@@ -328,4 +329,5 @@ fetch('ck-prices.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{idx
  .catch(()=>{$('warn').textContent='Prices couldn\'t load right now. Please refresh the page.'});
 }
 </script>
+<script data-goatcounter="https://sirjezzcards.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

@@ -396,6 +396,7 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();$('err').textCo
   const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw new Error(j.message||'send failed');
   snap={ref,rb,F,t:totals(),sell:sell&&JSON.parse(JSON.stringify(sell)),want:JSON.parse(JSON.stringify(want)),wt:wantTotal(),played:sell?playedLabel():''};
   save('sjd_sell',null);save('sjd_want',null);
+  try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'submitted',title:'Submitted a list',event:true})}catch(e){}
   if(F.ft.ok&&(F.ft.nc||0)>0)ftRecord(F.ft.nc,ref);
   $('form').hidden=true;$('done').hidden=false;$('refOut').textContent=ref;document.querySelectorAll('.stl').forEach(a=>a.href='status.html?ref='+encodeURIComponent(ref));$('rbOut').textContent=rb.long;
   $('doneFt').hidden=!F.ft.ok;$('doneRv').hidden=F.ft.ok;
@@ -434,5 +435,6 @@ $('review').addEventListener('change',renderFt);$('extra').addEventListener('inp
 renderSell();renderWant();
 }
 </script>
+<script data-goatcounter="https://sirjezzcards.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
