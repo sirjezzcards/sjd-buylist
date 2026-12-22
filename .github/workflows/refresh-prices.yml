@@ -30,10 +30,16 @@ jobs:
         run: |
           pip install --quiet ijson
           python3 build_demand.py AllPrices.json.xz AllIdentifiers.json.xz cm_guide.json ck-prices.json demand.json
+      - name: Build ck-text-daily.json (prices by set code and number, and by name, for the hub's Price a buy box)
+        if: steps.market.outcome == 'success'
+        continue-on-error: true
+        run: |
+          pip install --quiet ijson
+          python3 build_text.py AllIdentifiers.json.xz ck-prices.json ck-text-daily.json
       - name: Re-price the inventory (eBay net + 5%, with Card Kingdom cap and floors)
         run: python3 reprice_inventory.py inventory/cards.json ck-prices.json
       - name: Save the new prices
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: Refresh Card Kingdom prices
-          file_pattern: ck-prices.json inventory/cards.json demand.json
+          file_pattern: ck-prices.json inventory/cards.json demand.json ck-text-daily.json
