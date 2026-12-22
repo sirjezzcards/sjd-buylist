@@ -176,7 +176,7 @@ p a,li a,small a,label a,footer a,p b,li b,p strong,li strong,label[for=email] s
 <section class="card">
  <h2><span class="n">4</span>Getting the cards to us</h2>
  <div class="opts">
-  <label class="opt"><input type="radio" name="delivery" value="Post" checked><b>Post</b><span>Post within 5 days of approval.</span></label>
+  <label class="opt"><input type="radio" name="delivery" value="Post" checked><b>Post</b><span>Post within 5 business days of approval.</span></label>
   <label class="opt"><input type="radio" name="delivery" value="In person"><b>In person</b><span>Southern Adelaide. We'll arrange a time and place by email</span></label>
  </div>
 </section>
@@ -234,7 +234,7 @@ p a,li a,small a,label a,footer a,p b,li b,p strong,li strong,label[for=email] s
   <p class="ftok" style="text-align:center" id="ftHead">You're approved. Post your cards to:</p>
   <div class="addr" id="addrBox">SJD Cards<br>65 Edward Beck Drive<br>Sheidow Park SA 5158</div>
   <ol>
-   <li id="ftPost">Post within 5 days, and put your reference number inside the parcel.</li>
+   <li id="ftPost">Post within 5 business days, and put your reference number inside the parcel.</li>
    <li>Add your tracking number on the <a class="stl" href="status.html">submission page</a>. Tracked postage is recommended.</li>
    <li>We grade your cards when they arrive. If your final offer is within your range or higher, we pay you straight away.</li>
    <li>If any cards grade lower and the offer drops below your range, we'll email you first so you can accept or get those cards back.</li>
@@ -408,7 +408,7 @@ $('pdfBtn').onclick=async()=>{if(!snap)return;const m=$('pdfMsg');m.textContent=
  const cut=(t,n)=>{t=asc(t);return t.length>n?t.slice(0,n-1)+'.':t};
  line('SJD Cards - Submission',18,true);line(`Reference ${S.ref} - submitted ${new Date().toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'})} ${S.F.ft.ok?'':' - we\'ll reply by '+S.rb.long}`,9,false,[110,100,130]);rule();
  line(`${S.F.name} - ${S.F.email}`,10,true);line(`Wants: ${S.F.payout}. Delivery: ${S.F.delivery}.`,10);
- if(S.F.ft.ok&&S.F.delivery==='Post'){y+=2;line('Approved - post your cards to:',11,true);line(ADDRESS,11,true,[150,110,20]);line('Post within 5 days and put your reference number inside the parcel.',9)}
+ if(S.F.ft.ok&&S.F.delivery==='Post'){y+=2;line('Approved - post your cards to:',11,true);line(ADDRESS,11,true,[150,110,20]);line('Post within 5 business days and put your reference number inside the parcel.',9)}
  if(S.sell){y+=2;row(['Cash estimate',range(S.t.lo,S.t.hi)],[M,-(W-M)],12,true);row(['Trade estimate (+10%)',range(S.t.lo*TRADE_LO,S.t.hi*TRADE_HI)],[M,-(W-M)],12,true);line(`Condition estimate: ${S.played}`,9,false,[110,100,130]);rule();
   line('Your cards',12,true);row(['Qty','Card','Set','Cond','Offer each'],[M,M+12,M+118,M+140,-(W-M)],9,true);
   for(const c of S.sell.cards){const f=condF(c.cond),dm=c.cond==='DMG';row([c.qty,cut(c.name,58),cut(c.set,12),c.cond||'NM',dm?'By hand':range(c.lo*f,c.hi*f)],[M,M+12,M+118,M+140,-(W-M)])}
