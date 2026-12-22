@@ -132,7 +132,7 @@ p a,li a,small a,label a,footer a,p b,li b,p strong,li strong,label[for=email] s
   <p class="hint">No list from the price calculator yet. <a href="buylist.html">Price your cards first</a> for the quickest offer, or paste or describe your cards below.</p>
  </div>
  <div id="hasList" hidden>
-  <p class="hint">From <b id="srcName"></b>. We always grade every card ourselves when they arrive. Choosing a condition below is optional and just gives you a more accurate estimate.</p>
+  <p class="hint">From <b id="srcName"></b>. We always grade every card ourselves when it arrives. Choosing a condition below is optional and just gives you a more accurate estimate.</p>
   <h3 class="condh">Estimate your collection's condition</h3>
   <div class="chips" role="radiogroup" aria-label="Share of played cards">
    <button type="button" class="chip" data-p="0" aria-pressed="true">Fresh from the pack</button><button type="button" class="chip" data-p="0.1" aria-pressed="false">A little loved <small>~10%</small></button><button type="button" class="chip" data-p="0.25" aria-pressed="false">Well played <small>~25%</small></button><button type="button" class="chip" data-p="0.5" aria-pressed="false">Battle-worn <small>~50%</small></button><button type="button" class="chip" data-p="0.85" aria-pressed="false">I play unsleeved</button><button type="button" class="chip" data-p="-1" aria-pressed="false">Not sure</button>
@@ -207,7 +207,7 @@ p a,li a,small a,label a,footer a,p b,li b,p strong,li strong,label[for=email] s
 <section class="card">
  <h2><span class="n">6</span>Fast track</h2>
  <div id="ftYes" hidden>
-  <p class="ftok">&#10003; Your order is eligible for fast&nbsp;track</p>
+  <p class="ftok">&#10003; Your list is eligible for fast&nbsp;track</p>
   <p class="ftmsg">Happy with the offer range? <span id="ftPay">Add your PayID and post</span><span id="ftPostOnly" hidden>Post</span> your cards straight&nbsp;away.</p>
   <div id="payBox"><label class="f" for="payid">Your PayID <small>(phone number, email or ABN)</small></label><input type="text" id="payid" name="payid" maxlength="80" autocomplete="off">
   <p class="miss">We pay to this PayID as soon as your cards are checked. Only your PayID, never bank account details or passwords.</p></div>
@@ -218,7 +218,7 @@ p a,li a,small a,label a,footer a,p b,li b,p strong,li strong,label[for=email] s
 </section>
 
 <section class="card">
- <label class="check"><input type="checkbox" id="agree" required><span>I understand this is an estimate based on Near Mint prices, SJD Cards grades every card and confirms the final offer after checking them.</span></label>
+ <label class="check"><input type="checkbox" id="agree" required><span>I understand this is an estimate based on Near Mint prices, and that SJD Cards grades every card and confirms the final offer after checking them.</span></label>
  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
  <div class="actions" style="margin-top:16px"><button type="submit" id="sendBtn"><span id="sendTxt">Submit for review</span><span class="arr" aria-hidden="true">→</span></button><span id="sending" class="empty"></span></div>
  <div class="err" id="err" role="alert"></div>
