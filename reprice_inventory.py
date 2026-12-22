@@ -13,7 +13,7 @@ Pricing (Dec 2026):
 - Rounding: $10+ up to the next 50c; under $10 up to the next 25c.
 - Minimum price: $1 for rares, mythics and other rare-or-better cards; 75c for commons/uncommons.
 Cards with no CK price use the eBay net alone; cards with no eBay net use the old CK rule."""
-import json, math, sys
+import json, math, os, sys
 
 EBAY_UPLIFT, FEE_CAP, FLOOR, FLOOR_SMALL, SMALL_UNDER, FLOOR_SPECIAL, FLOOR_RL, RL_MIN_CK = 1.05, 1.75, 1.05, 1.1, 10, 1.2, 1.5, 40
 MIN_RARE, MIN_OTHER = 1.0, 0.75
@@ -84,4 +84,12 @@ if __name__ == "__main__":
             kept += 1
     inv["prices_updated"] = ck.get("created", "")
     json.dump(inv, open(inv_path, "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
+    mk = {}                                   # Card Kingdom NM prices for the market/ list
+    for c in inv["cards"]:
+        sid = c.get("sf")
+        for k in (f"{sid}|{f}|{e}" for f in (0, 1) for e in (0, 1)) if sid else ():
+            if k in ck["sf"]: mk[k] = ck["sf"][k]
+    out = os.path.join(os.path.dirname(os.path.abspath(inv_path)), "..", "market", "ck.json")
+    if os.path.isdir(os.path.dirname(out)):
+        json.dump({"created": ck.get("created", ""), "sf": mk}, open(out, "w"), separators=(",", ":"))
     print(f"Re-priced {done} inventory cards, kept {kept} unchanged, CK list {inv['prices_updated']}")

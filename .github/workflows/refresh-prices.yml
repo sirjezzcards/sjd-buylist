@@ -42,4 +42,4 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: Refresh Card Kingdom prices
-          file_pattern: ck-prices.json inventory/cards.json demand.json ck-text-daily.json
+          file_pattern: ck-prices.json inventory/cards.json market/ck.json demand.json ck-text-daily.json
