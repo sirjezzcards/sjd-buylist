@@ -4,8 +4,15 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>SJD Cards Buylist</title>
+<title>Price my cards | SJD Cards</title>
 <meta name="description" content="Upload a ManaBox CSV or paste a Moxfield list and get an instant offer range from SJD Cards.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SJD Cards">
+<meta property="og:title" content="Price my cards | SJD Cards">
+<meta property="og:description" content="Upload a ManaBox CSV or paste a Moxfield list and get an instant offer range from SJD Cards.">
+<meta property="og:url" content="https://sirjezzcards.com.au/buylist.html">
+<meta property="og:image" content="https://sirjezzcards.com.au/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a shop counter, quick and trustworthy. IDEA: a buylist ticket handed across the counter.
@@ -162,10 +169,10 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
 <section class="band faq" style="padding-top:0"><div class="wrap">
  <div class="faqhead"><h2>Frequently asked questions</h2><a href="how-it-works.html">Read the full guide and FAQ &rarr;</a></div>
  <details><summary>How is my offer worked out?</summary><p>We start from Card Kingdom's current retail price for each card and pay a share of it, used without currency conversion.</p><p>Higher-value and more desirable cards get a bigger share. Cards under $1.50 are bought at a flat bulk rate.</p><p>Prices update every night.</p></details>
- <details id="range"><summary>Why is my offer a range?</summary><p>For cards $15 and over we check how quickly each one is selling right now. Fast sellers are paid at the top of the range and slow sellers below it, so a collection of in-demand cards gets a tighter, higher offer.</p><p>For everything else, the lower end covers cards that are slower for us to sell. If we can't use a card as well as most, your offer still stays inside the range rather than dropping later.</p><p>The range also allows for a few cards that aren't quite Near Mint. If a handful of cards in a bigger collection are lightly played, we'll usually keep your offer within the range instead of adjusting card by card.</p></details>
+ <details id="range"><summary>Why is my offer a range?</summary><p>In-demand cards that sell quickly are paid at the top of the range. Obscure or slow-selling cards are paid lower in it, and your offer stays inside the range rather than dropping later.</p><p>The range also allows for a few cards that aren't quite Near Mint. If a handful of cards in a bigger collection are lightly played, we'll usually keep your offer within the range instead of adjusting card by card.</p><p>Printings that aren't tournament legal, like World Championship decks, Collectors' Edition and 30th Anniversary Edition, are always paid at the bottom of the range.</p></details>
  <details><summary>What happens when I press Continue to submit?</summary><p>Your list goes to a short form where you choose cash or trade and add your details.</p><p>We always grade every card ourselves when it arrives. Choosing conditions on the form is optional and just gives you a more accurate estimate.</p><p>Most lists are approved straight away, and you'll see where to post your cards. Larger lists get a quick check first, and we email you within 2 business days.</p></details>
- <details><summary>How and when do I get paid?</summary><p>To your PayID, as soon as we've received and graded your cards.</p></details>
- <details><summary>How does condition affect my offer?</summary><p>We take cards in any condition and grade every card ourselves. Near Mint gets the full offer.</p><p>Played cards get less than that card's Near Mint offer: Lightly Played less 10%, Moderately Played less 20%, Heavily Played less 35%. Damaged cards are case by case.</p><p>A few lightly played cards in a larger collection usually won't change your offer. See our <a href="how-it-works.html#condition">condition guide</a> for what each grade looks like.</p></details>
+ <details><summary>How and when do I get paid?</summary><p>To your PayID, within 2 business days of us grading your cards. No PayID? We can pay by bank transfer instead.</p></details>
+ <details><summary>How does condition affect my offer?</summary><p>We take played cards and grade every card ourselves. Near Mint gets the full offer.</p><p>Played cards get less than that card's Near Mint offer: Lightly Played less 10%, Moderately Played less 20%, Heavily Played less 35%. Damaged cards are case by case.</p><p>A few lightly played cards in a larger collection usually won't change your offer. See our <a href="how-it-works.html#condition">condition guide</a> for what each grade looks like.</p></details>
  <details><summary>How do trades work?</summary><p>Your cards are worth 10% more as trade for singles from our <a href="inventory/">inventory</a>, and sometimes more when trading high-value cards for several smaller ones.</p><p>We post your trade cards free on trades over $200.</p><p>Add the cards you want with "Add&nbsp;to&nbsp;list", then submit them with your list.</p></details>
 </div></section>
 <footer>SJD Cards · Southern Adelaide · <a href="https://www.ebay.com.au/str/sirjezzcards" rel="noopener">Our eBay store</a> · <a href="/status.html">Check your submission</a></footer>
@@ -310,7 +317,7 @@ $('pdfBtn').onclick=async()=>{if(!last){$('actMsg').textContent='Upload a CSV or
  row('Cards $5 and up',range(last.D.lo*f,last.D.hi*f));if(last.ck)line(`${pct(last,f)} of ${money(last.ck)} Card Kingdom Near Mint value`,9,false,[110,100,130]);row('Cards under $5',range(last.B.lo*f,last.B.hi*f));y+=2;rule();
  line('Breakdown',12,true);GROUPS.filter(g=>last.by[g]).forEach(g=>row(`${g}  (x${last.by[g].q.toLocaleString()})`,range(last.by[g].lo,last.by[g].hi),10));
  if(last.missed.length){y+=3;line('To be priced by hand (not included above)',12,true);last.missed.forEach(c=>line(`${c.qty}x ${c.name} (${c.set}${c.cn?' #'+c.cn:''})${c.foilType?' '+c.foilType:''}`,9))}
- y+=4;rule();line('This is an instant estimate based on Card Kingdom prices and mostly Near Mint cards. Your offer is confirmed after we review your submission and grade your cards. sirjezzcards.com.au',9,false,[110,100,130]);
+ y+=4;rule();line('This is an instant estimate based on Card Kingdom prices and mostly Near Mint cards. Your offer is finalised after we grade your cards. sirjezzcards.com.au',9,false,[110,100,130]);
  doc.save('SJD Cards offer.pdf');$('actMsg').textContent=''};
 $('txtBtn').onclick=async()=>{const list=parseMox($('txt').value);const st=$('csvStat');if(!list.length){st.textContent='No card lines found. Each line should start with a quantity, like "1 Sol Ring".';st.className='stat bad';return}
  const noSet=list.filter(c=>!c.code||!c.cn);if(noSet.length){st.textContent=`${noSet.length} line${noSet.length>1?'s are':' is'} missing a set code and number: ${noSet.slice(0,5).map(c=>c.name).join(', ')}${noSet.length>5?'…':''}. Each line needs them, like "1 Sol Ring (CMM) 410". In Moxfield, export as Moxfield text to include them.`;st.className='stat bad';return}
