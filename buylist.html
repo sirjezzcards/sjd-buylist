@@ -253,7 +253,9 @@ function parseMox(text){const out=[];let i=0;for(let line of text.split(/\r?\n/)
 function resolveText(c){c.ck=null;const f=c.foilType?1:0;
  if(c.code&&c.cn){const e=T.p[c.code.toLowerCase()+'|'+c.cn.toLowerCase()];if(e){const v=c.foilType==='etched'?(e[3]||e[2]):f?e[2]:e[1];if(v){c.ck=v;c.rar=RAR[e[0]]||'unknown';return}}}
  for(const k of [norm(c.name),norm(c.name.split(' // ')[0])]){const e=T.n[k];if(e){const v=f?(e[2]||null):(e[1]||null);if(v){c.ck=v;c.rar=RAR[e[0]]||'unknown';c.approx=!(c.code&&c.cn)?false:true;return}}}}
-let tLoad=null;const loadT=()=>tLoad||(tLoad=fetch('ck-text.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>T=j));
+// Pasted lists use the daily price file; the old hand-built file is only a fallback if that one can't be loaded.
+const getT=f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()});
+let tLoad=null;const loadT=()=>tLoad||(tLoad=getT('ck-text-daily.json').catch(()=>getT('ck-text.json')).then(j=>T=j));
 function calc(){let lo=0,hi=0,q=0,miss=0,missQ=0,rl=0,ck=0,ckAll=0,ckLow=0,ckMid=0,qLow=0,ck510=0,ckRed=0,qRed=0,ckNL=0,qNL=0;const by={},D={lo:0,hi:0,q:0},B={lo:0,hi:0,q:0};
  const missed=[];for(const c of cards){q+=c.qty;const p=c.src==='text'?c.ck:lookup(c,idx),r=priceCard(p,c,S);
   if(!r){miss++;missQ+=c.qty;missed.push(c);continue}

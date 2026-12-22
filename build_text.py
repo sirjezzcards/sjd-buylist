@@ -8,7 +8,8 @@ Same shape as ck-text.json (which was built once by hand on 4 Dec 2026 and is no
 Prices come from ck-prices.json (built just before this in the daily job); MTGJSON's AllIdentifiers gives
 each Scryfall id its set code, number, name and rarity. Name prices ignore printings that are not
 tournament legal (World Championship decks, Collectors' Edition, 30th Anniversary).
-Used by the SJD hub's "Price a buy" box. The public calculator still reads ck-text.json.
+Used by the public calculator for pasted lists (since 22 Dec 2026; ck-text.json is only its fallback) and by
+the SJD hub's "Price a buy" tab.
 """
 import ijson, json, lzma, re, sys, datetime
 
@@ -44,6 +45,14 @@ with lzma.open(IDS, "rb") as f:
         for i, x in ((1, pr[0]), (2, pr[1] if pr[1] is not None else pr[2])):
             if x is not None and (e[i] is None or x < e[i]):
                 e[i] = x
+
+# A two-faced card is also listed under its front face alone ("delver of secrets"), as the hand-built file did,
+# so a pasted list matches whichever way it writes the name. A real card with that exact name keeps its own entry.
+for k in list(n):
+    if " // " in k:
+        front = k.split(" // ")[0]
+        if front and front not in n:
+            n[front] = n[k]
 
 def trim(e):
     while len(e) > 2 and e[-1] is None:
