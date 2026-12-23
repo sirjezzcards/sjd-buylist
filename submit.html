@@ -94,6 +94,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 40px
 button.themebtn{margin-left:auto;flex:none;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:1px solid #ffffff38;background:transparent;color:#e9dcff;cursor:pointer;display:grid;place-items:center;box-shadow:none}button.themebtn:hover{border-color:#e8b53e;color:#e8b53e;background:transparent}button.themebtn svg{width:18px;height:18px}:root[data-theme=dark] .ico-moon,:root[data-theme=light] .ico-sun{display:none}
 .condh{font-size:16px;margin:14px 0 2px}
 .chip small{font-weight:400;opacity:.75;margin-left:4px;font-size:12px}
+#ftCard.off{background:transparent;border-style:dashed}#ftCard.off h2,#ftCard.off .hint{opacity:.5}#ftCard.off .n{filter:grayscale(1)}.ftoff{font-weight:600;margin:8px 0 6px;color:var(--mute);text-wrap:balance}
 .ftok{color:var(--gold);font-weight:700;margin:0 0 8px;text-wrap:balance}.ftmsg{margin:0 0 14px;text-wrap:balance}.miss,.hint{text-wrap:pretty}.check span{text-wrap:balance}.addr{border:1px solid var(--gold);border-radius:12px;padding:14px 18px;margin:10px auto 6px;max-width:340px;text-align:center;font-size:18px;font-weight:600;line-height:1.5}
 </style>
 <script>try{const r=new URLSearchParams(location.search).get('ref');if(r)localStorage.setItem('sjd_ref',r.trim().slice(0,40))}catch(e){}</script>
@@ -211,7 +212,7 @@ p a,li a,small a,label a,footer a,p b,li b,p strong,li strong,label[for=email] s
  <div style="margin-top:14px"><label class="f" for="notes">Notes <small>(optional)</small></label><textarea id="notes" name="notes" placeholder="Anything we should know, how you'd like to split cash and trade, best times to meet"></textarea></div>
 </section>
 
-<section class="card">
+<section class="card" id="ftCard">
  <h2><span class="n">6</span>Fast track</h2>
  <div id="ftYes" hidden>
   <p class="ftok">&#10003; Your list is eligible for fast&nbsp;track</p>
@@ -220,6 +221,7 @@ p a,li a,small a,label a,footer a,p b,li b,p strong,li strong,label[for=email] s
   <p class="miss">We pay to this PayID within 2 business days of checking your cards. We will never ask you for a password.</p></div>
   <p class="miss">If your cards' condition doesn't match your list, the price may still change. If that makes your offer lower, we'll contact&nbsp;you.</p>
  </div>
+ <p class="ftoff" id="ftOff" hidden>This offer isn't eligible for our fast track.</p>
  <p class="hint" id="ftNo" style="margin:0 0 12px">We'll check your list first and email you within 2 business days. Larger or more specialised lists get a quick look before you post.</p>
  <label class="check" style="margin-top:14px"><input type="checkbox" id="review" name="review" value="Yes"><span>I'd like a review anyway. <small>(This adds up to 2 business days.)</small></span></label>
 </section>
@@ -318,7 +320,7 @@ function fastTrack(){const r=[];if(!sell){r.push('no calculator list');return{ok
  if(FT.state==='loading')r.push('checking fast track');else if(!FT.on)r.push(FT.state==='error'?'fast track unavailable':'fast track paused');else if(nc>0&&FT.used+nc>FT_CAP)r.push('fast track budget reached');
  if($('review').checked)r.push('seller asked for a check');
  return{ok:!r.length,why:r,red:base?red/base:0,org:base?org/base:0,nc}}
-function renderFt(){const f=fastTrack();$('sendTxt').textContent=f.ok?'Submit my cards':'Submit for review';$('review').closest('label').hidden=!(f.ok||$('review').checked);$('ftYes').hidden=!f.ok;$('ftNo').hidden=f.ok;$('payBox').hidden=!(f.ok&&netCash()>0);$('ftPay').hidden=$('payBox').hidden;$('ftPostOnly').hidden=!$('payBox').hidden;
+function renderFt(){const f=fastTrack();$('sendTxt').textContent=f.ok?'Submit my cards':'Submit for review';$('review').closest('label').hidden=!(f.ok||$('review').checked);const off=!f.ok&&!$('review').checked&&!f.why.includes('checking fast track');$('ftCard').classList.toggle('off',off);$('ftOff').hidden=!off;$('ftYes').hidden=!f.ok;$('ftNo').hidden=f.ok;$('payBox').hidden=!(f.ok&&netCash()>0);$('ftPay').hidden=$('payBox').hidden;$('ftPostOnly').hidden=!$('payBox').hidden;
  $('ftNo').textContent=$('review').checked?"We'll check your list first and email you within 2 business days.":"We'll check your list first and email you within 2 business days. Larger or more specialised lists get a quick look before you post."}
 
 function renderSell(){
