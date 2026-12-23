@@ -144,7 +144,7 @@ p a,li a,small a,label a,footer a,p b,li b,p strong,li strong,label[for=email] s
   <div class="chips" role="radiogroup" aria-label="Share of played cards">
    <button type="button" class="chip" data-p="0" aria-pressed="true">Fresh from the pack</button><button type="button" class="chip" data-p="0.1" aria-pressed="false">A little loved <small>~10%</small></button><button type="button" class="chip" data-p="0.25" aria-pressed="false">Well played <small>~25%</small></button><button type="button" class="chip" data-p="0.5" aria-pressed="false">Battle-worn <small>~50%</small></button><button type="button" class="chip" data-p="0.85" aria-pressed="false">I play unsleeved</button><button type="button" class="chip" data-p="-1" aria-pressed="false">Not sure</button>
   </div>
-  <p class="miss" style="margin-top:4px">Lightly Played takes 10% off that card's offer, Moderately Played 20% and Heavily Played 35%. This estimate assumes your played cards average Lightly to Moderately Played. See our <a href="how-it-works.html#condition">condition guide</a>.</p>
+  <p class="miss" style="margin-top:4px">Lightly Played takes 10% off that card's offer, Moderately Played 20% and Heavily Played 35%. This estimate assumes your played cards average Lightly to Moderately Played. A very small number of imperfect cards in a collection won't change the price we pay. See our <a href="how-it-works.html#condition">condition guide</a>.</p>
   <details class="adv" id="adv"><summary>Set condition of cards individually <span class="chev" aria-hidden="true"></span></summary>
   <div class="bar">
    <label>Set all to <select id="allCond"><option value="">Choose…</option></select></label>
@@ -215,10 +215,10 @@ p a,li a,small a,label a,footer a,p b,li b,p strong,li strong,label[for=email] s
  <h2><span class="n">6</span>Fast track</h2>
  <div id="ftYes" hidden>
   <p class="ftok">&#10003; Your list is eligible for fast&nbsp;track</p>
-  <p class="ftmsg">Happy with the offer range? <span id="ftPay">Add your PayID and post</span><span id="ftPostOnly" hidden>Post</span> your cards straight&nbsp;away.</p>
+  <p class="ftmsg">Happy with your offer? <span id="ftPay">Add your PayID and post</span><span id="ftPostOnly" hidden>Post</span> your cards straight&nbsp;away.</p>
   <div id="payBox"><label class="f" for="payid">Your PayID <small>(phone number, email or ABN)</small></label><input type="text" id="payid" name="payid" maxlength="80" autocomplete="off">
   <p class="miss">We pay to this PayID within 2 business days of checking your cards. We will never ask you for a password.</p></div>
-  <p class="miss">If your cards' condition doesn't match your list, the price may still change. If that takes it below the offer range, we'll contact&nbsp;you.</p>
+  <p class="miss">If your cards' condition doesn't match your list, the price may still change. If that makes your offer lower, we'll contact&nbsp;you.</p>
  </div>
  <p class="hint" id="ftNo" style="margin:0 0 12px">We'll check your list first and email you within 2 business days. Larger or more specialised lists get a quick look before you post.</p>
  <label class="check" style="margin-top:14px"><input type="checkbox" id="review" name="review" value="Yes"><span>I'd like a review anyway. <small>(This adds up to 2 business days.)</small></span></label>
@@ -243,8 +243,8 @@ p a,li a,small a,label a,footer a,p b,li b,p strong,li strong,label[for=email] s
   <ol>
    <li id="ftPost">Post within 5 business days, and put your reference number inside the parcel.</li>
    <li>Add your tracking number on the <a class="stl" href="status.html">submission page</a>. Tracked postage is recommended.</li>
-   <li>We grade your cards when they arrive. If your final offer is within your range or higher, we pay you within 2 business days.</li>
-   <li>If any cards grade lower and the offer drops below your range, we'll email you first so you can accept or get those cards back.</li>
+   <li>We grade your cards when they arrive. If your final offer matches your estimate or is higher, we pay you within 2 business days.</li>
+   <li>If any cards grade lower and your offer drops, we'll email you first so you can accept or get those cards back.</li>
   </ol>
  </div>
  <ol id="doneRv">
@@ -286,6 +286,8 @@ const condF=k=>(CONDS.find(c=>c[0]===k)||CONDS[0])[2];
 const condL=k=>(CONDS.find(c=>c[0]===k)||CONDS[0])[1];
 
 let sell=load('sjd_sell'),want=load('sjd_want')||[];
+// Lists saved while offers were a range need pricing again.
+if(sell&&sell.cards.some(c=>c.lo!==c.hi)){sell=null;save('sjd_sell',null)}
 const p=new URLSearchParams(location.search);
 if(p.get('mode')==='trade')document.querySelector('input[name=payout][value=Trade]').checked=true;
 else if(want.length&&!sell)document.querySelector('input[name=payout][value=Trade]').checked=true;
@@ -299,7 +301,7 @@ function totals(){let lo=0,hi=0,manual=0;if(sell)for(const c of sell.cards){cons
 function playedLabel(){if(custom())return'Set per card';const p=sell&&sell.played;return p==null||p===0?'All Near Mint':p<0?'Not sure':p===0.85?'Most of it played':p===0.5?'About half played':'About '+Math.round(p*100)+'% played'}
 function wantTotal(){return want.reduce((a,w)=>a+w.p*w.qty,0)}
 function payoutV(){return(document.querySelector('input[name=payout]:checked')||{}).value||'Cash'}
-// Net cash we'd pay out: nothing for trades, otherwise the top of the cash range less any inventory cards taken.
+// Net cash we'd pay out: nothing for trades, otherwise the cash offer less any inventory cards taken.
 function netCash(){const t=totals();return payoutV()==='Trade'?0:Math.max(0,t.hi-wantTotal()/TRADE_HI)}
 function fastTrack(){const r=[];if(!sell){r.push('no calculator list');return{ok:false,why:r}}
  const t=totals();let base=0,red=0,org=0,orgSlow=0;
@@ -357,7 +359,7 @@ function replyBy(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-AU',{t
  const d=new Date(Date.UTC(+p.year,+p.month-1,+p.day,12));let n=0;while(n<2){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w!==0&&w!==6)n++}
  return{long:d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),short:d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})}}
 function buildText(ref,F,rb){const t=totals(),L=[];
- L.push(F.ft.ok?'FAST TRACK - no reply needed before posting':`REPLY BY: ${rb.long} (2 business days)`,'',`Reference: ${ref}`,`Name: ${F.name}`,`Email: ${F.email}`,`Phone: ${F.phone||'-'}`,`Location: ${F.state}`,`Referral code: ${F.ref||'-'}`,`Wants: ${F.payout}`,`Delivery: ${F.delivery}`,...(F.ft.ok?['FAST TRACK: approved on submit, seller told to post now',`PayID: ${F.payid||'- (trade only)'}`]:['NEEDS REVIEW: '+F.ft.why.join('; ')]),`Net cash outlay (top of range): ${offer(F.ft.nc||netCash())}`,'');
+ L.push(F.ft.ok?'FAST TRACK - no reply needed before posting':`REPLY BY: ${rb.long} (2 business days)`,'',`Reference: ${ref}`,`Name: ${F.name}`,`Email: ${F.email}`,`Phone: ${F.phone||'-'}`,`Location: ${F.state}`,`Referral code: ${F.ref||'-'}`,`Wants: ${F.payout}`,`Delivery: ${F.delivery}`,...(F.ft.ok?['FAST TRACK: approved on submit, seller told to post now',`PayID: ${F.payid||'- (trade only)'}`]:['NEEDS REVIEW: '+F.ft.why.join('; ')]),`Net cash outlay (estimate): ${offer(F.ft.nc||netCash())}`,'');
  if(sell){const nc=sell.cards.reduce((a,c)=>a+c.qty,0)+(sell.missed||[]).reduce((a,c)=>a+c.qty,0);
   L.push(`YOUR CARDS: ${nc} cards from ${sell.source||'list'}`,`Played share: ${playedLabel()}`,`Cash estimate: ${range(t.lo,t.hi)}${t.manual?' + damaged cards by hand':''}`,`Trade estimate: ${range(t.lo*TRADE_LO,t.hi*TRADE_HI)}`,'');
   L.push('--- CARDS CSV (copy from the next line down to END CSV into a .csv file) ---');
@@ -424,7 +426,7 @@ $('pdfBtn').onclick=async()=>{if(!snap)return;const m=$('pdfMsg');m.textContent=
  if(S.F.extra){y+=2;line('Anything else',12,true);line(S.F.extra,9)}
  if(S.want.length){y+=2;rule();line(`Cards you want: ${money(S.wt)}`,12,true);row(['Qty','Card','Set','Cond','Price'],[M,M+12,M+118,M+140,-(W-M)],9,true);
   for(const w of S.want)row([w.qty,cut(w.n,58),cut(w.s,12),w.c,money(w.p*w.qty)],[M,M+12,M+118,M+140,-(W-M)])}
- y+=4;rule();line(S.F.ft.ok?'This is an estimate. We finalise your offer after grading your cards, and pay within 2 business days if it\'s within your range or higher. If it drops below your range, we\'ll email you first. sirjezzcards.com.au':'This is an estimate. We confirm your offer by email and finalise it after grading your cards. Please don\'t post anything until we reply, and include your reference number when you do. sirjezzcards.com.au',8.5,false,[110,100,130]);
+ y+=4;rule();line(S.F.ft.ok?'This is an estimate. We finalise your offer after grading your cards, and pay within 2 business days if it matches your estimate or is higher. If it\'s lower, we\'ll email you first. sirjezzcards.com.au':'This is an estimate. We confirm your offer by email and finalise it after grading your cards. Please don\'t post anything until we reply, and include your reference number when you do. sirjezzcards.com.au',8.5,false,[110,100,130]);
  doc.save(`SJD Cards submission ${S.ref}.pdf`);m.textContent=''};
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(lastText);$('copyMsg').textContent='Copied.'}catch(e){$('copyMsg').textContent='Your browser blocked copying.'}};
 
