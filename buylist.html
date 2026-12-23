@@ -191,7 +191,7 @@ const PROMO_CARDS=new Set(["2x2|578","2x2|579","2xm|383","2xm|384","40k|181","ac
 /* BUY RATES: % of the Card Kingdom price. g / a / r = green, amber, red: how fast the card sells (demand.json); cards with no flag pay amber.
    Under $5 is one flat rate. ln is the GROUPS line the tier shows under. Promos and other Reserved List cards use these tiers.
    Printings that aren't tournament legal pay the red rate. Each card has one price (lo and hi are the same, so there is no range). */
-const DEFAULTS={rl90:{rate:90},tiers:[{min:50,g:75,a:72.5,r:65,ln:3},{min:20,g:72.5,a:70,r:62.5,ln:4},{min:5,g:70,a:65,r:60,ln:5},{min:3,a:40,ln:6},{min:1.5,a:30,ln:7}],rareFlat:0.20,bulkFlat:0.015};
+const DEFAULTS={rl90:{rate:90},tiers:[{min:50,g:75,a:72.5,r:65,ln:3},{min:20,g:72.5,a:70,r:62.5,ln:4},{min:5,g:70,a:65,r:60,ln:5},{min:3,a:40,ln:6},{min:1.5,a:30,ln:6}],rareFlat:0.20,bulkFlat:0.015};
 function parseCSV(t){const rows=[];let r=[],f='',q=false;t=t.replace(/^﻿/,'');for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x!==''))rows.push(r);r=[]}else f+=c}r.push(f);if(r.some(x=>x!==''))rows.push(r);return rows}
 const norm=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
 function buildIndex(json){const sl=(json&&json.slow)||{},slow={sf:new Set(sl.sf||[]),nm:new Set(sl.nm||[]),names:new Set(sl.names||[])};
@@ -221,7 +221,7 @@ function isSlow(c){if(!idx||!idx.slow)return false;const f=c.foilType?1:0,et=c.f
 const isRL=name=>RESERVED.has(name)||RESERVED.has(String(name).split(' // ')[0]);
 const isDual=name=>DUALS.has(name);
 const isPromo=c=>{const s=norm(c.code);return PROMO_SETS.has(s)||PROMO_CARDS.has(s+'|'+norm(c.cn))||/\bpromos?\b/i.test(c.set||'')};
-const GROUPS=['Reserved List staples','Priority Reserved List','Promos over $25','$50+','$20 – $49.99','$5 – $19.99','$3 – $4.99','$1.50 – $2.99','Bulk rares & mythics','Bulk commons & uncommons'];
+const GROUPS=['Reserved List staples','Priority Reserved List','Promos over $25','$50+','$20 – $49.99','$5 – $19.99','$1.50 – $4.99','Bulk rares & mythics','Bulk commons & uncommons'];
 const BULK=new Set(GROUPS.slice(6));
 // Printings that aren't tournament legal (World Championship decks, Pro Tour Collector Set, Collectors' Edition, 30th Anniversary) pay the red rate.
 const NOT_LEGAL=new Set('wc97 wc98 wc99 wc00 wc01 wc02 wc03 wc04 ptc ced cei 30a'.split(' '));
@@ -230,7 +230,7 @@ function priceCard(p,c,S){if(p==null||!(p>=0))return null;
  if(!c.foilType&&RL_STAPLES.has(norm(c.code)+'|'+norm(c.cn)))return at(S.rl90.rate,0);
  const t=S.tiers.find(t=>p>=t.min);
  if(t){const f=!t.g?'':NOT_LEGAL.has(norm(c.code))?'r':(demandOf(c)||' ')[0].trim();const r=at(f==='g'?t.g:f==='r'?t.r:t.a,t.ln);r.dmf=f;return r}
- const bulk=c.rar==='common'||c.rar==='uncommon',v=bulk?S.bulkFlat:S.rareFlat;return{g:GROUPS[bulk?9:8],lo:v,hi:v}}
+ const bulk=c.rar==='common'||c.rar==='uncommon',v=bulk?S.bulkFlat:S.rareFlat;return{g:GROUPS[bulk?8:7],lo:v,hi:v}}
 
 const S=DEFAULTS;
 const $=id=>document.getElementById(id);
