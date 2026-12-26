@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){var t="dark";try{t=localStorage.getItem("list_theme")||"dark"}catch(e){}document.documentElement.dataset.theme=t})()</script>
-<title>MTG singles at Card Kingdom price</title>
+<title>MTG singles for sale</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -63,7 +63,7 @@ header p{margin:8px 0 0;color:#d6c6e8;max-width:60ch}
 <script>(function(){var b=document.getElementById("themeBtn"),r=document.documentElement;function lab(){b.setAttribute("aria-label",r.dataset.theme==="dark"?"Switch to light mode":"Switch to dark mode")}lab();b.onclick=function(){r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("list_theme",r.dataset.theme)}catch(e){}lab()}})()</script>
 <header><div class="wrap">
 <h1>Singles for sale</h1>
-<p>Magic: The Gathering singles at Card Kingdom price, 1:1 in AUD. Add the cards you want to your list, copy it and send it to me.</p>
+<p>Magic: The Gathering singles priced from Card Kingdom, 1:1 in AUD. Reserved List, Secret Lair and cards Card Kingdom is out of stock of are priced higher. Add the cards you want to your list, copy it and send it to me.</p>
 <p class="updated" id="upd">Very occasionally a card may have just sold.</p>
 <div class="stats"><div><b id="stCards">…</b><span>cards available</span></div><div><b id="stFoil">…</b><span>foils</span></div></div>
 </div></header>
@@ -196,15 +196,25 @@ $('colors').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=
 $('reset').onclick=()=>{Object.assign(st,{q:'',set:'',cond:'',sort:'pd',foil:false,rl:false,sl:false});st.col.clear();$('q').value='';for(const k of ['set','cond'])$(k).value='';$('sort').value='pd';
   document.querySelectorAll('.bar [aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'));apply()};
 const COND={'NM':1,'SP/LP':.9,'LP':.9,'SP':.9,'MP':.8,'HP':.7,'DMG':.6,'Damaged':.6};
-/* only cards whose eBay net is 1.05x Card Kingdom or less, priced at Card Kingdom */
-function market(cards,ck){const out=[];for(const c of cards){if(c.x||c.e==null||!c.sf)continue;const f=c.f?1:0,et=/etched/i.test(c.t)?1:0;
-  const nm=ck[`${c.sf}|${f}|${et}`]??ck[`${c.sf}|${f}|${1-et}`];if(!nm)continue;const p=nm*(COND[c.c]??1);
-  if(c.e<=p*1.05+1e-9)out.push({...c,p:Math.round(p*100)/100})}return out}
+/* Listed: eBay net no more than 105% of Card Kingdom (Secret Lair 120%, Reserved List 130%) and CK price over $2.
+   Price: 100% of CK for the card's condition, 110% if CK is out of stock, Secret Lair 120%, Reserved List 130%.
+   Japanese cards count as 60% of CK. */
+const GRADE={'NM':0,'SP/LP':1,'LP':1,'SP':1,'MP':2,'HP':3,'DMG':3,'Damaged':3};
+function market(cards,ck,stock){const out=[];for(const c of cards){if(c.x||c.e==null||!c.sf)continue;const f=c.f?1:0,et=/etched/i.test(c.t)?1:0;
+  const keys=[`${c.sf}|${f}|${et}`,`${c.sf}|${f}|${1-et}`],g=GRADE[c.c]??0,row=stock[keys[0]]??stock[keys[1]];
+  let base,oos=false;
+  if(row&&row[g*2]>0){base=row[g*2];oos=row[g*2+1]<1}
+  else{const nm=ck[keys[0]]??ck[keys[1]];if(!nm)continue;base=nm*(COND[c.c]??1)}
+  if(c.l==='Japanese')base*=.6;
+  const cap=c.rl?1.3:isSL(c)?1.2:1.05;
+  if(base<=2||c.e>base*cap+1e-9)continue;
+  const mult=c.rl?1.3:isSL(c)?1.2:oos?1.1:1;
+  out.push({...c,p:Math.round(base*mult*100+1e-6)/100,ck:Math.round(base*100)/100,oos})}return out}
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
-Promise.all([get('https://sirjezzcards.com.au/inventory/cards.json'),get('https://sirjezzcards.com.au/market/ck.json')]).then(([d,ck])=>{
+Promise.all([get('https://sirjezzcards.com.au/inventory/cards.json'),get('https://sirjezzcards.com.au/market/ck.json'),get('https://sirjezzcards.com.au/market/stock.json').catch(()=>({sf:{}}))]).then(([d,ck,stk])=>{
   {const f=t=>t.toLocaleString('en-AU',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Australia/Adelaide'}),st=d.updated?new Date(d.updated):null,pr=d.prices_updated?new Date(d.prices_updated.replace(' ','T')+'Z'):null;
    if(st&&!isNaN(st))$('upd').textContent='Updated '+f(st)+'. Very occasionally a card may have just sold.'}
-  all=market(d.cards,ck.sf);all.forEach(c=>c.k=[c.n,c.s,c.cn,c.t,c.f?1:0,c.c,c.l].join('|'));
+  all=market(d.cards,ck.sf,stk.sf);all.forEach(c=>c.k=[c.n,c.s,c.cn,c.t,c.f?1:0,c.c,c.l].join('|'));
   {const ks=new Set(all.map(c=>c.k));for(const k of [...want.keys()])if(!ks.has(k))want.delete(k);lsSet([...want.values()]);tray()}
   for(const c of all)if(c.i)rows[c.i[0]]=Math.max(rows[c.i[0]]||0,c.i[2]+1);
   $('stCards').textContent=all.reduce((a,c)=>a+c.q,0).toLocaleString();

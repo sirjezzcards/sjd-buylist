@@ -38,8 +38,11 @@ jobs:
           python3 build_text.py AllIdentifiers.json.xz ck-prices.json ck-text-daily.json
       - name: Re-price the inventory (eBay net + 5%, with Card Kingdom cap and floors)
         run: python3 reprice_inventory.py inventory/cards.json ck-prices.json
+      - name: Build market/stock.json (Card Kingdom stock by condition for the singles list)
+        continue-on-error: true
+        run: python3 build_market.py pricelist.json inventory/cards.json market/stock.json
       - name: Save the new prices
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: Refresh Card Kingdom prices
-          file_pattern: ck-prices.json inventory/cards.json market/ck.json demand.json ck-text-daily.json
+          file_pattern: ck-prices.json inventory/cards.json market/ck.json market/stock.json demand.json ck-text-daily.json
