@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vendor price calculator | SJD Cards</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="SJD Cards pay rates and a card-by-card price calculator for vendors.">
+<meta property="og:title" content="Vendor price calculator | SJD Cards">
+<meta property="og:description" content="Our pay rates, and what we'd pay for each card on your list.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Standalone page to send to vendors: no links to or from the rest of the site.
+     The pay rates below are a copy of the ones in buylist.html. Change both together. -->
+<style>
+:root{color-scheme:dark;--bg:#140c22;--panel:#1f1433;--ink:#efe9fa;--mute:#b3a6cc;--line:#3a2b55;--deep:#2b1748;--gold:#e0b44c;--g:#2fae66;--a:#f0932b;--r:#e5483d}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,.hero{font-family:Cinzel,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+p,li{text-wrap:pretty}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:var(--deep);padding:28px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:Cinzel,serif;font-weight:700;margin-bottom:16px}.brand img{width:36px;height:36px;object-fit:contain}
+h1{font-size:clamp(28px,6vw,42px)}header p{margin:10px 0 0;color:#cbbbe6;max-width:62ch}
+section{padding:28px 0 0}h2{font-size:clamp(21px,4vw,28px);margin-bottom:12px}
+.key{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}.key li{display:flex;gap:10px;align-items:baseline}
+.pill{flex:none;display:inline-block;min-width:68px;text-align:center;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#150b22}
+.pill.g{background:var(--g)}.pill.a{background:var(--a)}.pill.r{background:var(--r);color:#fff}.pill.s{background:var(--gold)}.pill.f{background:#51406f;color:#fff}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.rates th,.rates td{padding:10px 8px;border-top:1px solid var(--line);text-align:center}.rates thead th{border:0;font-size:14px}
+.rates th:first-child{text-align:left;padding-left:14px;font-weight:600}.rates td{font-weight:700}.rates td.flat{color:var(--mute)}.rates td.flat b{color:var(--ink)}
+.rates td.g{color:#62d695}.rates td.a{color:#ffb35c}.rates td.r{color:#ff8a80}
+.notes{margin:14px 0 0;padding-left:20px;color:var(--mute);font-size:15px;display:grid;gap:5px}.notes b{color:var(--ink)}
+.drop{display:block;border:2px dashed #7b5bb0;border-radius:14px;padding:22px 16px;text-align:center;cursor:pointer;background:#3a2160;font-weight:600}.drop.on{border-color:var(--gold)}
+.drop small{display:block;font-weight:400;color:#cbbbe6}.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.plbl{display:block;margin:16px 0 6px;font-weight:600}.plbl small{display:block;font-weight:400;color:var(--mute)}
+textarea{width:100%;min-height:130px;font:16px/1.45 ui-monospace,Consolas,monospace;padding:12px;border-radius:12px;border:1px solid #57388a;background:#1f1433;color:var(--ink);resize:vertical}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--gold);background:var(--gold);color:#241232;cursor:pointer}
+#go{width:100%;margin-top:8px}button.ghost{background:transparent;color:var(--gold)}
+:focus-visible,.drop:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+#stat{margin:10px 0 0;color:var(--mute)}#stat.bad{color:#ff9a6b}
+.ticket{border-top:5px solid var(--gold);padding:18px}.hero{font-size:clamp(34px,9vw,52px)}.ticket p{margin:2px 0 0;color:var(--mute)}.ticket p b{color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.tools button{min-height:40px;padding:0 14px;font-size:14px;border-radius:999px;background:transparent;color:var(--ink);border-color:var(--line)}.tools button[aria-pressed=true]{background:var(--gold);color:#241232;border-color:var(--gold)}
+.cards th,.cards td{padding:10px 8px;border-top:1px solid var(--line);text-align:right;vertical-align:middle}.cards thead th{border:0;font-size:13px;color:var(--mute);font-weight:600}
+.cards th:first-child,.cards td:first-child{text-align:left;padding-left:14px;border-left:5px solid transparent}.cards td:last-child,.cards th:last-child{padding-right:14px}
+.cards tr.g td:first-child{border-left-color:var(--g)}.cards tr.a td:first-child{border-left-color:var(--a)}.cards tr.r td:first-child{border-left-color:var(--r)}.cards tr.s td:first-child{border-left-color:var(--gold)}
+.cards small{display:block;color:var(--mute);font-size:13px}.cards .n{font-weight:600}.cards .pay{font-weight:700}
+@media(max-width:640px){.cards thead{display:none}.cards tr{display:grid;grid-template-columns:1.35fr .75fr 1fr 1fr;border-top:1px solid var(--line);border-left:5px solid transparent;padding:10px 12px}.cards tr.g{border-left-color:var(--g)}.cards tr.a{border-left-color:var(--a)}.cards tr.r{border-left-color:var(--r)}.cards tr.s{border-left-color:var(--gold)}
+.cards td,.cards td:first-child,.cards td:last-child{border:0;padding:0;text-align:left}.cards td:first-child{grid-column:1/4}.cards td:nth-child(2){text-align:right}.cards td:nth-child(n+3){margin-top:8px}.cards td:nth-child(n+3)::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:400}.cards td:last-child{text-align:right}}
+.miss{padding:14px 18px;margin-top:14px}.miss ul{margin:6px 0 0;padding-left:20px;color:var(--mute);font-size:15px}
+footer{padding:32px 16px;text-align:center;color:var(--mute);font-size:13px}
+</style></head><body>
+<header><div class="wrap"><div class="brand"><img src="/img/bossdog-head.png" alt="">SJD Cards</div>
+<h1>Vendor price calculator</h1>
+<p>Our pay rates, and what we'd pay for each card on your list. Nothing is sent to us when you price a list.</p></div></header>
+<main class="wrap">
+<section><h2>What we pay</h2>
+<ul class="key"><li><span class="pill g">Green</span><span>Sells fast. Our best rate.</span></li><li><span class="pill a">Orange</span><span>Sells steadily, or we don't have enough sales data yet.</span></li><li><span class="pill r">Red</span><span>Sells slowly. Our lowest rate.</span></li></ul>
+<div class="box"><table class="rates"><thead><tr><th scope="col">Card Kingdom price</th><th scope="col"><span class="pill g">Green</span></th><th scope="col"><span class="pill a">Orange</span></th><th scope="col"><span class="pill r">Red</span></th></tr></thead><tbody id="rates"></tbody></table></div>
+<ul class="notes"><li>Rates are a share of Card Kingdom's current Near Mint retail price. We use their US dollar figure as Australian dollars, with <b>no currency conversion</b>.</li>
+<li>The 90% rate is for the most-traded printing of popular Reserved List cards, such as Revised dual lands and Gaea's Cradle. Other printings use the normal rates.</li>
+<li>Printings that aren't tournament legal are paid at the red rate.</li>
+<li>Prices assume <b>Near Mint, English</b> cards. Played cards get less than their Near Mint price: Lightly Played <b>10% less</b>, Moderately Played <b>20% less</b>, Heavily Played <b>35% less</b>.</li></ul></section>
+<section><h2>Price your cards</h2>
+<label class="drop" id="drop"><input type="file" id="file" accept=".csv,text/csv">Upload ManaBox CSV<small>Tap to choose a file, or drag it here</small></label>
+<label class="plbl" for="txt">Or paste a Moxfield list<small>Each line needs its set code and number. Add *F* for foil.</small></label>
+<textarea id="txt" spellcheck="false" placeholder="1 Sol Ring (CMM) 410&#10;1 Expedition Map (M3C) 292 *F*&#10;1 Ancient Tomb (UMA) 236"></textarea>
+<button id="go" type="button">Price this list</button><p id="stat" role="status"></p></section>
+<section id="out" hidden><div class="box ticket"><p>Total for this list</p><div class="hero" id="total"></div><p id="sub"></p></div>
+<div class="tools" id="tools"></div>
+<div class="box"><table class="cards"><thead><tr><th scope="col">Card</th><th scope="col">Flag</th><th scope="col">Card Kingdom</th><th scope="col">Rate</th><th scope="col">We pay each</th><th scope="col">Total</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="box miss" id="miss" hidden><b>Not priced</b><ul id="missList"></ul></div>
+<button id="dl" type="button" class="ghost" style="margin-top:14px;width:100%">Download this list as CSV</button></section>
+</main><footer>SJD Cards · Southern Adelaide<br><span id="upd"></span></footer>
+<script>
+{
+const RL_RATE=90,TIERS=[{min:50,l:'$50 and up',g:75,a:72.5,r:65},{min:20,l:'$20 – $49.99',g:72.5,a:70,r:62.5},{min:5,l:'$5 – $19.99',g:70,a:65,r:60},{min:3,l:'$3 – $4.99',flat:40},{min:1.5,l:'$1.50 – $2.99',flat:30}],RARE=0.20,BULK=0.015;
+const RL_STAPLES=new Set("3ed|282 3ed|283 3ed|284 3ed|285 3ed|286 3ed|287 3ed|288 3ed|289 3ed|290 3ed|291 mir|307 usg|330 usg|321 sth|138 ulg|126 wth|154 sth|129 exo|129 usg|171 tmp|222 uds|135 uds|15 sth|143 exo|72 uds|1 uds|136 exo|64 3ed|185 usg|76 all|140 usg|103 ulg|101 uds|143 tmp|224 tmp|24 atq|16 wth|166".split(" "));
+const NOT_LEGAL=new Set('wc97 wc98 wc99 wc00 wc01 wc02 wc03 wc04 ptc ced cei 30a'.split(' '));
+function parseCSV(t){const rows=[];let r=[],f='',q=false;t=t.replace(/^﻿/,'');for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x!==''))rows.push(r);r=[]}else f+=c}r.push(f);if(r.some(x=>x!==''))rows.push(r);return rows}
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),low=s=>String(s||'').toLowerCase().trim();
+const LABEL={g:'Green',a:'Orange',r:'Red',s:'Staple',f:'Flat'},RAR={c:'common',u:'uncommon',r:'rare',m:'mythic'};
+const d2=v=>'$'+v.toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2}),each=v=>v<1?+(v*100).toFixed(1)+'c':d2(v);
+$('rates').innerHTML=TIERS.map(t=>`<tr><th scope="row">${t.l}</th>`+(t.flat?`<td class="flat" colspan="3"><b>${t.flat}%</b> for every card</td>`:`<td class="g">${t.g}%</td><td class="a">${t.a}%</td><td class="r">${t.r}%</td>`)+'</tr>').join('')
+ +`<tr><th scope="row">Under $1.50</th><td class="flat" colspan="3">Rares and mythics <b>${RARE*100}c</b>, commons and uncommons <b>${BULK*100}c</b></td></tr><tr><th scope="row">Reserved List staples</th><td class="flat" colspan="3"><b>${RL_RATE}%</b></td></tr>`;
+const load={},get=f=>load[f]||(load[f]=fetch('/'+f).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete load[f];throw e}));
+let rows=[],filter='all';
+// Price and flag always come from the exact printing. Anything else goes in the "Not priced" list.
+function find(c,P,T,D){const f=c.foil?1:0,e=c.foil==='etched'?1:0,b=low(c.code)+'|'+low(c.cn);let ck=null,rar=c.rar,fl='';
+ if(c.sf&&P){for(const k of [c.sf+'|'+f+'|'+e,c.sf+'|'+f+'|'+(1-e)])if(ck==null&&k in P.sf)ck=P.sf[k]}
+ else{const t=T&&T.p[b];if(t){ck=(e?(t[3]||t[2]):f?t[2]:t[1])||null;rar=RAR[t[0]]||'rare'}}
+ const ks=c.sf?[c.sf+'|'+f+'|'+e,c.sf+'|'+f+'|'+(1-e)]:[D.p[b+'|'+f+'|'+e],D.p[b+'|'+f+'|'+(1-e)]];for(const k of ks)if(k&&D.d[k]){fl=D.d[k][0];break}
+ return{ck,rar,fl}}
+function price(c,x){if(x.ck==null)return null;const p=x.ck,pc=(rate,k)=>({pay:p*rate/100,rate:rate+'%',k});
+ if(!c.foil&&RL_STAPLES.has(low(c.code)+'|'+low(c.cn)))return pc(RL_RATE,'s');
+ const t=TIERS.find(t=>p>=t.min);if(!t){const v=x.rar==='common'||x.rar==='uncommon'?BULK:RARE;return{pay:v,rate:'Bulk',k:'f'}}
+ if(t.flat)return pc(t.flat,'f');const k=NOT_LEGAL.has(low(c.code))||x.fl==='r'?'r':x.fl==='g'?'g':'a';return pc(t[k],k)}
+function readCSV(text){const R=parseCSV(text);if(!R.length)throw Error('That file is empty.');const h=R[0].map(low),i=k=>h.indexOf(k),v=(r,k)=>i(k)<0?'':r[i(k)]||'';
+ if(i('name')<0||i('scryfall id')<0)throw Error("This doesn't look like a ManaBox CSV. It needs Name and Scryfall ID columns.");
+ return R.slice(1).filter(r=>v(r,'name')).map(r=>{const q=parseInt(v(r,'quantity'),10),f=low(v(r,'foil'));return{name:v(r,'name'),code:v(r,'set code'),cn:v(r,'collector number'),foil:f==='foil'||f==='etched'?f:'',rar:low(v(r,'rarity')),qty:q>=0?q:1,sf:v(r,'scryfall id').trim()}})}
+function readText(text){const out=[],bad=[];for(let l of text.split(/\r?\n/)){l=l.trim();if(!l||l.startsWith('//')||/^(sideboard|maybeboard|commander|companion|deck|main)s?\b[^()]*:?$/i.test(l))continue;
+ const m=l.match(/^(?:(\d+)\s*x?\s+)?(.+?)\s+\(([A-Za-z0-9]+)\)\s+([^\s*]+)((?:\s+\*[A-Za-z]+\*)*)\s*$/);if(!m){bad.push(l);continue}
+ const t=(m[5]||'').toUpperCase();out.push({name:m[2],code:m[3].toUpperCase(),cn:m[4],foil:t.includes('*E*')?'etched':t.includes('*F*')?'foil':'',rar:'',qty:m[1]?+m[1]:1,sf:''})}
+ return{out,bad}}
+function say(t,bad){$('stat').textContent=t;$('stat').className=bad?'bad':''}
+async function run(cards,bad,src){say('Pricing your cards…');let P=null,T=null,D;
+ try{[P,T,D]=await Promise.all([cards.some(c=>c.sf)?get('ck-prices.json'):null,cards.some(c=>!c.sf)?get('ck-text-daily.json'):null,get('demand.json')])}catch(e){say("Prices couldn't load right now. Please try again.",1);return}
+ rows=[];const miss=bad.map(l=>l+' (needs a set code and number)');
+ for(const c of cards){const x=find(c,P,T,D),r=price(c,x),n=`${c.qty} × ${c.name} (${c.code}) ${c.cn}${c.foil?' '+c.foil:''}`;r?rows.push({...c,...r,ck:x.ck,tot:r.pay*c.qty}):miss.push(n)}
+ rows.sort((a,b)=>b.pay-a.pay);filter='all';const made=(P||T||{}),dt=new Date(String(made.prices||made.created||'').replace(' ','T'));
+ $('upd').textContent=isNaN(dt)?'':'Card Kingdom prices from '+dt.toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'});
+ $('miss').hidden=!miss.length;$('missList').innerHTML=miss.map(m=>`<li>${esc(m)}</li>`).join('');
+ const sum=rows.reduce((s,r)=>s+r.tot,0),q=rows.reduce((s,r)=>s+r.qty,0),ck=rows.reduce((s,r)=>s+r.ck*r.qty,0);
+ $('total').textContent=d2(sum);$('sub').innerHTML=`<b>${q.toLocaleString()}</b> card${q===1?'':'s'} priced as Near Mint${ck?`, <b>${Math.round(sum/ck*100)}%</b> of ${d2(ck)} on Card Kingdom`:''}`;
+ $('out').hidden=false;say(`${src}: ${q.toLocaleString()} card${q===1?'':'s'} priced${miss.length?`, ${miss.length} line${miss.length>1?'s':''} not priced (listed below the cards)`:''}.`);draw();$('out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function draw(){const n=k=>rows.filter(r=>k==='all'||r.k===k).reduce((s,r)=>s+r.qty,0);
+ $('tools').innerHTML=['all','g','a','r','s','f'].filter(k=>k==='all'||n(k)).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===filter}">${k==='all'?'All':LABEL[k]==='Flat'?'Under $5':LABEL[k]} (${n(k).toLocaleString()})</button>`).join('');
+ $('rows').innerHTML=rows.filter(r=>filter==='all'||r.k===filter).map(r=>`<tr class="${r.k}"><td><span class="n">${r.qty} × ${esc(r.name)}</span><small>${esc(r.code)} #${esc(r.cn)}${r.foil?' · '+r.foil:''}</small></td><td><span class="pill ${r.k}">${LABEL[r.k]}</span></td><td data-l="Card Kingdom">${d2(r.ck)}</td><td data-l="Rate">${r.rate}</td><td data-l="We pay each" class="pay">${each(r.pay)}</td><td data-l="Total" class="pay">${each(r.tot)}</td></tr>`).join('')}
+$('tools').onclick=e=>{const b=e.target.closest('button');if(b){filter=b.dataset.k;draw()}};
+$('go').onclick=()=>{const{out,bad}=readText($('txt').value);if(!out.length){say(bad.length?'Each line needs a set code and number, like "1 Sol Ring (CMM) 410". In Moxfield, use the plain text export.':'Paste a list first.',1);return}run(out,bad,'Pasted list')};
+async function file(f){if(!f)return;try{const c=readCSV(await f.text());if(!c.length)throw Error('No cards found in that file.');await run(c,[],f.name)}catch(e){say(e.message,1)}}
+$('file').onchange=e=>{file(e.target.files[0]);e.target.value=''};
+const Z=$('drop');Z.ondragover=e=>{e.preventDefault();Z.classList.add('on')};Z.ondragleave=()=>Z.classList.remove('on');Z.ondrop=e=>{e.preventDefault();Z.classList.remove('on');file(e.dataTransfer.files[0])};
+$('dl').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"',L=[['Quantity','Name','Set code','Collector number','Foil','Flag','Card Kingdom price','Rate','We pay each','Total'],...rows.map(r=>[r.qty,r.name,r.code,r.cn,r.foil,LABEL[r.k],r.ck,r.rate,+r.pay.toFixed(3),+r.tot.toFixed(3)])];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+L.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}));a.download='SJD Cards vendor prices.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+}
+</script>
+<script data-goatcounter="https://sirjezzcards.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
